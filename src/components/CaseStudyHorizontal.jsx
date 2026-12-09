@@ -228,67 +228,67 @@ export default function CaseStudyHorizontal({ onOpenWhatsApp }) {
             </div>
 
             {/* Elevated White Editorial Showcase Card */}
-            <div className="bg-white border border-[#E5DFD3] rounded-3xl p-6 sm:p-10 lg:p-12 shadow-[0_20px_60px_-24px_rgba(27,58,99,0.08)] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              {/* Left Visual: Sleek Frameless Browser Window + Floating Depth Toast */}
+            <div className="bg-white border border-[#E2DACB] rounded-3xl p-6 sm:p-10 lg:p-12 shadow-[0_20px_50px_-24px_rgba(27,58,99,0.12)] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Visual: Warm Showcase Pad + Deep Navy Browser Window + Floating Review Badge */}
               <div className="lg:col-span-7">
-                <div
-                  ref={windowRef}
-                  className="rounded-2xl border border-[#E5DFD3] bg-[#FAF8F5] shadow-lg overflow-hidden will-change-transform"
-                >
-                  {/* Minimal Browser Chrome */}
-                  <div className="bg-white border-b border-[#E5DFD3] px-4 py-2.5 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-1.5" aria-hidden="true">
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#E5DFD3]" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#E5DFD3]" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#E5DFD3]" />
+                <div className="bg-[#F3EFE7] border border-[#E2DACB] rounded-2xl p-4 sm:p-5">
+                  <div
+                    ref={windowRef}
+                    className="rounded-xl border border-[#1B3A63]/15 bg-white shadow-lg overflow-hidden will-change-transform"
+                  >
+                    {/* SCALE Deep Navy Browser Chrome */}
+                    <div className="bg-[#1B3A63] text-white px-4 py-2.5 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-1.5" aria-hidden="true">
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#B8252A]" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#F2B705]" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-white/40" />
+                      </div>
+
+                      <a
+                        href="https://skin-one-clinic.vercel.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white/90 hover:text-white text-xs font-medium transition-colors truncate"
+                      >
+                        <span className="truncate">skin-one-clinic.vercel.app</span>
+                        <ExternalLink className="w-3 h-3 shrink-0 opacity-80" aria-hidden="true" />
+                      </a>
+
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2B705] text-[#1B3A63] font-bold text-[11px] px-2.5 py-0.5 shrink-0">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#1B3A63]" aria-hidden="true" />
+                        Live
+                      </span>
                     </div>
 
-                    <a
-                      href="https://skin-one-clinic.vercel.app"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#E5DFD3]/80 hover:border-[#1B3A63]/40 text-[11px] font-medium text-[#4A5568] hover:text-[#1B3A63] transition-colors truncate"
-                    >
-                      <span className="truncate">skin-one-clinic.vercel.app</span>
-                      <ExternalLink className="w-3 h-3 shrink-0 opacity-70" aria-hidden="true" />
-                    </a>
-
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700 shrink-0">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      Live Site
-                    </span>
-                  </div>
-
-                  {/* Live Website Screenshot (Top Chrome Cropped Cleanly) */}
-                  <div className="overflow-hidden aspect-[16/9] bg-white relative">
-                    <img
-                      src="/case-studies/skinoneclinic.jpg"
-                      alt="Skin One Clinic — Dr. Ankita Agrawal Website"
-                      className="w-full h-full object-cover object-bottom block select-none"
-                    />
+                    {/* Live Website Screenshot (Top Chrome Cropped Cleanly) */}
+                    <div className="overflow-hidden aspect-[16/9] bg-white relative">
+                      <img
+                        src="/case-studies/skinoneclinic.jpg"
+                        alt="Skin One Clinic — Dr. Ankita Agrawal Website"
+                        className="w-full h-full object-cover object-bottom block select-none"
+                      />
+                    </div>
                   </div>
                 </div>
 
-                {/* Floating Depth Accent Notification Card */}
+                {/* Floating Deep Navy Google Reviews Badge */}
                 <div
                   ref={toastRef}
-                  className="hidden sm:flex items-center gap-2.5 bg-white border border-[#E5DFD3] rounded-xl px-4 py-3 shadow-xl -mt-6 mr-4 ml-auto relative z-10 w-fit will-change-transform"
+                  className="hidden sm:flex items-center gap-2.5 bg-[#1B3A63] text-white border border-white/15 rounded-xl px-4 py-3 shadow-xl -mt-6 mr-4 ml-auto relative z-10 w-fit will-change-transform"
                 >
-                  <span
+                  <Star
+                    className="w-4 h-4 fill-[#F2B705] text-[#F2B705] shrink-0"
                     aria-hidden="true"
-                    className="h-6 w-6 rounded-full bg-amber-50 border border-amber-200 text-amber-500 flex items-center justify-center shrink-0"
-                  >
-                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
-                  </span>
-                  <span className="text-xs font-semibold text-[#1B3A63]">
-                    4.9★ · 303+ Google Reviews · Live Site
+                  />
+                  <span className="text-xs font-semibold text-white">
+                    4.9★ · 303+ Google Reviews
                   </span>
                 </div>
               </div>
 
-              {/* Right Column: Structured Hierarchy & Metric Cards */}
+              {/* Right Column: Unified SCALE Hierarchy & Metric Cards */}
               <div className="lg:col-span-5">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#E5DFD3] text-xs font-semibold text-[#1B3A63]">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1B3A63]/8 border border-[#1B3A63]/15 text-xs font-semibold text-[#1B3A63]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#B8252A]" />
                   Healthcare · Bhopal, India
                 </span>
@@ -297,7 +297,7 @@ export default function CaseStudyHorizontal({ onOpenWhatsApp }) {
                   DR. ANKITA AGRAWAL CLINIC
                 </h2>
 
-                <p className="text-[#4A5568] text-base leading-relaxed mt-4">
+                <p className="text-[#1B3A63]/80 text-base leading-relaxed mt-4">
                   Replaced manual phone-call scheduling with a sub-1s clinic
                   website and a custom doctor appointment dashboard.
                 </p>
@@ -307,46 +307,46 @@ export default function CaseStudyHorizontal({ onOpenWhatsApp }) {
                   ref={metricsWrapRef}
                   className="grid grid-cols-3 gap-3 mt-8"
                 >
-                  <div className="case-metric-card bg-[#FAF8F5] border border-[#E5DFD3]/90 rounded-2xl p-4 will-change-transform">
+                  <div className="case-metric-card bg-[#FAF8F5] border border-[#E2DACB] border-t-2 border-t-[#1B3A63] rounded-xl p-4 will-change-transform">
                     <div
                       ref={bookingCountRef}
                       className="text-xl sm:text-2xl font-['Archivo_Black'] text-[#1B3A63] leading-none"
                     >
                       100%
                     </div>
-                    <div className="text-xs text-[#64748B] mt-2 leading-snug">
+                    <div className="text-xs font-medium text-[#1B3A63]/75 mt-2 leading-snug">
                       Digital Bookings
                     </div>
                   </div>
 
-                  <div className="case-metric-card bg-[#FAF8F5] border border-[#E5DFD3]/90 rounded-2xl p-4 will-change-transform">
+                  <div className="case-metric-card bg-[#FAF8F5] border border-[#E2DACB] border-t-2 border-t-[#B8252A] rounded-xl p-4 will-change-transform">
                     <div
                       ref={speedCountRef}
                       className="text-xl sm:text-2xl font-['Archivo_Black'] text-[#B8252A] leading-none"
                     >
                       &lt; 0.8s
                     </div>
-                    <div className="text-xs text-[#64748B] mt-2 leading-snug">
+                    <div className="text-xs font-medium text-[#1B3A63]/75 mt-2 leading-snug">
                       Mobile Load Speed
                     </div>
                   </div>
 
-                  <div className="case-metric-card bg-[#FAF8F5] border border-[#E5DFD3]/90 rounded-2xl p-4 will-change-transform">
+                  <div className="case-metric-card bg-[#FAF8F5] border border-[#E2DACB] border-t-2 border-t-[#1B3A63] rounded-xl p-4 will-change-transform">
                     <div className="text-xl sm:text-2xl font-['Archivo_Black'] text-[#1B3A63] leading-none">
                       Zero
                     </div>
-                    <div className="text-xs text-[#64748B] mt-2 leading-snug">
+                    <div className="text-xs font-medium text-[#1B3A63]/75 mt-2 leading-snug">
                       Manual Scheduling
                     </div>
                   </div>
                 </div>
 
                 {/* Clean Action + Scroll Footer */}
-                <div className="mt-8 pt-6 border-t border-[#E5DFD3] flex flex-wrap items-center justify-between gap-4">
+                <div className="mt-8 pt-6 border-t border-[#E2DACB] flex flex-wrap items-center justify-between gap-4">
                   <button
                     type="button"
                     onClick={handleBuildSimilar}
-                    className="cursor-pointer bg-[#1B3A63] text-white text-xs font-semibold px-4 py-2.5 rounded-full hover:bg-[#142C4C] transition"
+                    className="cursor-pointer bg-[#1B3A63] hover:bg-[#B8252A] text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-colors"
                   >
                     Build Something Similar →
                   </button>
