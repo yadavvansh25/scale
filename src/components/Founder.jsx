@@ -54,16 +54,33 @@ export default function Founder() {
   const pinWrapRef = useRef(null)
   const stageRef = useRef(null)
   const canvasRef = useRef(null)
-  const leftTypoRef = useRef(null)
-  const rightTypoRef = useRef(null)
+
+  const leftBlockRef = useRef(null)
+  const leftBarRef = useRef(null)
+  const leftTextRef = useRef(null)
+  const leftNameRef = useRef(null)
+
+  const rightBlockRef = useRef(null)
+  const rightBarRef = useRef(null)
+  const rightTextRef = useRef(null)
+  const rightNameRef = useRef(null)
 
   useEffect(() => {
     const section = sectionRef.current
     const pinWrap = pinWrapRef.current
     const stage = stageRef.current
     const canvas = canvasRef.current
-    const leftTypo = leftTypoRef.current
-    const rightTypo = rightTypoRef.current
+
+    const leftBlock = leftBlockRef.current
+    const leftBar = leftBarRef.current
+    const leftText = leftTextRef.current
+    const leftName = leftNameRef.current
+
+    const rightBlock = rightBlockRef.current
+    const rightBar = rightBarRef.current
+    const rightText = rightTextRef.current
+    const rightName = rightNameRef.current
+
     if (!section || !pinWrap || !stage || !canvas) return undefined
 
     let isDisposed = false
@@ -73,9 +90,9 @@ export default function Founder() {
     let targetFrame = 0
     let lastDrawnIndex = -1
 
-    // Smooth state for aggressive top-center slam entrance + downward momentum drive
-    const typoTarget = { progress: 0 }
-    const typoCurrent = { progress: 0 }
+    // Scrubbed timeline progress state
+    const animTarget = { progress: 0 }
+    const animCurrent = { progress: 0 }
 
     const findBestLoadedFrame = (desiredIdx) => {
       const clamped = Math.max(0, Math.min(total - 1, desiredIdx))
@@ -136,52 +153,59 @@ export default function Founder() {
     }
 
     const applyTypographyStyles = () => {
-      if (!leftTypo && !rightTypo) return
-      const p = typoCurrent.progress
+      const p = animCurrent.progress
 
-      // Phase 2 (0.72 -> 0.86): Fierce top-center slam outward to left/right
-      const enterT = clamp01((p - 0.72) / 0.14)
-      const enterEase = expoOut(enterT)
-      const clipT = clamp01(enterT * 2.1)
-      const clipX = 50 * (1 - clipT)
-      const clipBottom = 100 * (1 - clipT)
-      const clipVal = `inset(0% ${clipX.toFixed(2)}% ${clipBottom.toFixed(2)}% ${clipX.toFixed(2)}%)`
+      // Phase 2a (0.68 -> 0.74): Vertical Gold & Crimson bar ignition (scaleY 0 -> 1)
+      const barT = clamp01((p - 0.68) / 0.06)
+      const barScaleY = expoOut(barT)
+      const barOpacity = p >= 0.68 ? clamp01((p - 0.68) / 0.02) : 0
 
-      const opacity = p >= 0.72 ? Math.min(1, clamp01((p - 0.72) / 0.03)) : 0
+      // Phase 2b (0.71 -> 0.85): Outward clip-path wipe + kinetic tracking snap + scale lock-in
+      const textT = clamp01((p - 0.71) / 0.14)
+      const textEase = expoOut(textT)
+      const textOpacity = p >= 0.71 ? clamp01((p - 0.71) / 0.03) : 0
+      const textScale = 1.12 - 0.12 * textEase
+      const letterSpacingEm = 0.22 - 0.2 * textEase
 
-      // Aggressive two-stage scale settle: 1.35 -> 1.08 -> 1.0
-      const enterScale =
-        enterT < 0.55
-          ? 1.35 - 0.27 * expoOut(enterT / 0.55)
-          : 1.08 - 0.08 * clamp01((enterT - 0.55) / 0.45)
+      const leftClipPct = 100 * (1 - textEase)
+      const rightClipPct = 100 * (1 - textEase)
 
-      // Brief kinetic horizontal snap-jitter on initial strike
-      const jitterPx =
-        enterT > 0.01 && enterT < 0.38
-          ? Math.sin(enterT * Math.PI * 6) * (1 - enterT / 0.38) * 10
-          : 0
+      // Phase 3 (0.85 -> 1.0): Heavy downward scroll drive (y 0 -> +240px)
+      const downT = clamp01((p - 0.85) / 0.15)
+      const downY = 240 * Math.pow(downT, 1.08)
 
-      const vw = typeof window !== 'undefined' ? window.innerWidth : 1200
-      const centerShiftPx = Math.min(vw * 0.25, 360) * (1 - enterEase)
-
-      // Phase 3 (0.86 -> 1.0): Heavy downward momentum scroll (+240px, forward scale, subtle tilt)
-      const downT = clamp01((p - 0.86) / 0.14)
-      const downEase = Math.pow(downT, 1.1)
-      const downY = 240 * downEase
-      const finalScale = enterScale + 0.045 * downEase
-      const leftRot = -1.8 * downEase
-      const rightRot = 1.8 * downEase
-
-      if (leftTypo) {
-        leftTypo.style.opacity = opacity.toFixed(3)
-        leftTypo.style.clipPath = clipVal
-        leftTypo.style.transform = `translate3d(${(centerShiftPx + jitterPx).toFixed(1)}px, ${downY.toFixed(1)}px, 0) scale(${finalScale.toFixed(4)}) rotate(${leftRot.toFixed(2)}deg)`
+      if (leftBlock) {
+        leftBlock.style.opacity = barOpacity > 0 || textOpacity > 0 ? '1' : '0'
+        leftBlock.style.transform = `translate3d(0, ${downY.toFixed(1)}px, 0)`
+      }
+      if (leftBar) {
+        leftBar.style.opacity = barOpacity.toFixed(3)
+        leftBar.style.transform = `scaleY(${barScaleY.toFixed(4)})`
+      }
+      if (leftText) {
+        leftText.style.opacity = textOpacity.toFixed(3)
+        leftText.style.clipPath = `inset(0 0 0 ${leftClipPct.toFixed(2)}%)`
+        leftText.style.transform = `scale(${textScale.toFixed(4)})`
+      }
+      if (leftName) {
+        leftName.style.letterSpacing = `${letterSpacingEm.toFixed(4)}em`
       }
 
-      if (rightTypo) {
-        rightTypo.style.opacity = opacity.toFixed(3)
-        rightTypo.style.clipPath = clipVal
-        rightTypo.style.transform = `translate3d(${(-centerShiftPx - jitterPx).toFixed(1)}px, ${downY.toFixed(1)}px, 0) scale(${finalScale.toFixed(4)}) rotate(${rightRot.toFixed(2)}deg)`
+      if (rightBlock) {
+        rightBlock.style.opacity = barOpacity > 0 || textOpacity > 0 ? '1' : '0'
+        rightBlock.style.transform = `translate3d(0, ${downY.toFixed(1)}px, 0)`
+      }
+      if (rightBar) {
+        rightBar.style.opacity = barOpacity.toFixed(3)
+        rightBar.style.transform = `scaleY(${barScaleY.toFixed(4)})`
+      }
+      if (rightText) {
+        rightText.style.opacity = textOpacity.toFixed(3)
+        rightText.style.clipPath = `inset(0 ${rightClipPct.toFixed(2)}% 0 0)`
+        rightText.style.transform = `scale(${textScale.toFixed(4)})`
+      }
+      if (rightName) {
+        rightName.style.letterSpacing = `${letterSpacingEm.toFixed(4)}em`
       }
     }
 
@@ -189,9 +213,9 @@ export default function Founder() {
       if (isDisposed) return
       const dt = Math.min(0.05, (deltaTimeMs || 16.67) / 1000)
       const frameDamp = 1 - Math.exp(-dt * 8.5)
-      const typoDamp = 1 - Math.exp(-dt * 20)
+      const animDamp = 1 - Math.exp(-dt * 18)
 
-      // 1. Frame playhead smoothing across 0 -> 0.72
+      // 1. Frame playhead smoothing across 0 -> 0.68
       const diff = targetFrame - playhead.frame
       if (Math.abs(diff) > 0.05) {
         playhead.frame += diff * frameDamp
@@ -208,12 +232,12 @@ export default function Founder() {
         }
       }
 
-      // 2. Crisp responsive progress damping for aggressive brutalist reveal & downward drive
-      const pDiff = typoTarget.progress - typoCurrent.progress
+      // 2. Smooth timeline progress for bar ignition, tracking snap & downward drive
+      const pDiff = animTarget.progress - animCurrent.progress
       if (Math.abs(pDiff) > 0.0005) {
-        typoCurrent.progress += pDiff * typoDamp
+        animCurrent.progress += pDiff * animDamp
       } else {
-        typoCurrent.progress = typoTarget.progress
+        animCurrent.progress = animTarget.progress
       }
 
       applyTypographyStyles()
@@ -236,9 +260,9 @@ export default function Founder() {
           refreshPriority: 2,
           onUpdate: (self) => {
             const p = clamp01(self.progress)
-            const frameProgress = clamp01(p / 0.72)
+            const frameProgress = clamp01(p / 0.68)
             targetFrame = Math.round(frameProgress * (total - 1))
-            typoTarget.progress = p
+            animTarget.progress = p
           },
         })
 
@@ -271,57 +295,96 @@ export default function Founder() {
       />
       <div
         ref={pinWrapRef}
-        className="relative h-svh w-full flex items-center justify-center bg-black py-8 sm:py-12 px-4 sm:px-8 overflow-hidden"
+        className="relative h-svh w-full flex items-center justify-center bg-black py-8 sm:py-12 px-4 sm:px-8 overflow-hidden isolate"
       >
-        {/* Canvas Stage strictly on z-10 */}
+        {/* z-10: Typography Overlay Sitting Behind the Founders */}
+        <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+          {/* Left Block — Tucked Beside/Behind Vansh's Left Shoulder */}
+          <div className="absolute left-[3%] sm:left-[5%] top-[42%] sm:top-[44%] max-w-[44vw] sm:max-w-[30vw] text-left">
+            <div
+              ref={leftBlockRef}
+              className="opacity-0 motion-reduce:opacity-100 flex items-stretch gap-3 sm:gap-4 will-change-transform"
+            >
+              <span
+                ref={leftBarRef}
+                aria-hidden="true"
+                style={{ transformOrigin: 'center' }}
+                className="w-1.5 shrink-0 bg-[#F2B705] rounded-full will-change-transform"
+              />
+
+              <div
+                ref={leftTextRef}
+                className="origin-left will-change-transform py-0.5"
+              >
+                <p className="font-['Montserrat',sans-serif] text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#F2B705]">
+                  CO-FOUNDER
+                </p>
+
+                <h2
+                  ref={leftNameRef}
+                  className="font-['Bebas_Neue','Archivo_Black',sans-serif] uppercase whitespace-nowrap text-[clamp(2.25rem,5.4vw,5.4rem)] leading-[0.92] text-[#FAF8F5] mt-1"
+                >
+                  VANSH
+                  <span className="block text-[#F2B705]">YADAV</span>
+                </h2>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Block — Pushed Further Right & Higher Behind Utsav's Silhouette */}
+          <div className="absolute right-[2.5%] sm:right-[4%] top-[16%] sm:top-[18%] max-w-[44vw] sm:max-w-[30vw] text-right">
+            <div
+              ref={rightBlockRef}
+              className="opacity-0 motion-reduce:opacity-100 flex items-stretch justify-end gap-3 sm:gap-4 will-change-transform"
+            >
+              <div
+                ref={rightTextRef}
+                className="origin-right will-change-transform py-0.5"
+              >
+                <p className="font-['Montserrat',sans-serif] text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#D92B32]">
+                  FOUNDER
+                </p>
+
+                <h2
+                  ref={rightNameRef}
+                  className="font-['Bebas_Neue','Archivo_Black',sans-serif] uppercase whitespace-nowrap text-[clamp(2.25rem,5.4vw,5.4rem)] leading-[0.92] text-white mt-1"
+                >
+                  UTSAV
+                  <span className="block text-[#C8232C]">TRIPATHI</span>
+                </h2>
+              </div>
+
+              <span
+                ref={rightBarRef}
+                aria-hidden="true"
+                style={{ transformOrigin: 'center' }}
+                className="w-1.5 shrink-0 bg-[#D92B32] rounded-full will-change-transform"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* z-[15]: Subtle Silhouette Occlusion Mask Behind Utsav's Dark Blazer (Prevents Red Bleed Through Dark Jacket) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[15]"
+          style={{
+            background:
+              'radial-gradient(ellipse 17% 44% at 66% 68%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 55%, rgba(0,0,0,0) 100%)',
+          }}
+        />
+
+        {/* z-20: Canvas Stage with mix-blend-mode: lighten so Bright Text Shines Through Black Backdrop */}
         <div
           ref={stageRef}
-          className="relative z-10 w-full h-full flex items-center justify-center overflow-hidden"
+          style={{ mixBlendMode: 'lighten' }}
+          className="relative z-20 w-full h-full flex items-center justify-center overflow-hidden"
         >
           <canvas
             ref={canvasRef}
             aria-label="SCALE founders leadership showcase sequence"
             className="w-full h-full block"
           />
-        </div>
-
-        {/* Top-Layer Razor-Sharp Brutalist Typography Overlay strictly on z-30 */}
-        <div className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
-          {/* Left Block (Top-Center-Left): CO-FOUNDER / VANSH YADAV */}
-          <div className="absolute left-[4%] sm:left-[7%] lg:left-[9%] top-[11%] sm:top-[13%] max-w-[43vw] sm:max-w-[28vw] lg:max-w-[340px] text-left">
-            <div
-              ref={leftTypoRef}
-              className="opacity-0 motion-reduce:opacity-100 will-change-transform origin-center border-l-2 border-[#B8252A] pl-3 sm:pl-4"
-            >
-              <div className="h-[2px] w-10 sm:w-14 bg-[#B8252A] mb-2" />
-              <p className="font-['Montserrat',sans-serif] text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.28em] text-[#F2B705] [text-shadow:0_4px_16px_rgba(0,0,0,0.95)]">
-                CO-FOUNDER
-              </p>
-
-              <h2 className="font-['Bebas_Neue','Archivo_Black',sans-serif] uppercase text-[clamp(2.2rem,5.4vw,5.2rem)] leading-[0.84] tracking-[0.04em] text-white mt-1.5 [text-shadow:0_10px_30px_rgba(0,0,0,0.85)]">
-                VANSH
-                <span className="block text-[#F2B705]">YADAV</span>
-              </h2>
-            </div>
-          </div>
-
-          {/* Right Block (Top-Center-Right): FOUNDER / UTSAV TRIPATHI */}
-          <div className="absolute right-[4%] sm:right-[7%] lg:right-[9%] top-[11%] sm:top-[13%] max-w-[43vw] sm:max-w-[28vw] lg:max-w-[340px] text-right">
-            <div
-              ref={rightTypoRef}
-              className="opacity-0 motion-reduce:opacity-100 flex flex-col items-end will-change-transform origin-center border-r-2 border-[#F2B705] pr-3 sm:pr-4"
-            >
-              <div className="h-[2px] w-10 sm:w-14 bg-[#F2B705] mb-2" />
-              <p className="font-['Montserrat',sans-serif] text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.28em] text-[#FF2E36] [text-shadow:0_4px_16px_rgba(0,0,0,0.95)]">
-                FOUNDER
-              </p>
-
-              <h2 className="font-['Bebas_Neue','Archivo_Black',sans-serif] uppercase text-[clamp(2.2rem,5.4vw,5.2rem)] leading-[0.84] tracking-[0.04em] text-white mt-1.5 [text-shadow:0_10px_30px_rgba(0,0,0,0.85)]">
-                UTSAV
-                <span className="block text-[#FF2E36]">TRIPATHI</span>
-              </h2>
-            </div>
-          </div>
         </div>
       </div>
     </section>
