@@ -2,261 +2,52 @@ import { useEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import {
-  Activity,
-  ArrowRight,
-  CalendarCheck,
-  Mic,
-  Sparkles,
-  Stethoscope,
-} from 'lucide-react'
-import { COLLAGE_COLUMNS } from '../data/siteData'
+import { ArrowRight } from 'lucide-react'
+import { HERO_COLLAGE_COLUMNS } from '../data/projects'
 import { buildWhatsAppUrl, cn } from '../lib/utils'
+import ProjectMockup from './ProjectMockup'
 import TornPaperDivider from './TornPaperDivider'
 
 gsap.registerPlugin(ScrollTrigger)
 
-function StudioShowcaseCard({ card }) {
-  switch (card.variant) {
-    case 'clinic':
-      return (
-        <article className="rounded-2xl overflow-hidden shadow-lg bg-[#F3F0EA] text-[#1B3A63] p-5 min-h-[300px] sm:min-h-[330px] flex flex-col justify-between border border-black/10">
-          <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#B8252A]">
-              {card.category}
-            </span>
-            <h3 className="font-heading text-lg sm:text-xl font-extrabold leading-tight mt-1.5 text-[#1B3A63]">
-              {card.title}
-            </h3>
-          </div>
+function HeroCollageCard({ project }) {
+  return (
+    <article
+      style={{ backgroundColor: project.cardBg }}
+      className={cn(
+        'rounded-2xl overflow-hidden shadow-lg p-4 sm:p-5 min-h-[290px] sm:min-h-[320px] flex flex-col justify-between border',
+        project.isLight
+          ? 'border-[#1B3A63]/15 text-[#1B3A63]'
+          : 'border-white/10 text-white'
+      )}
+    >
+      <div>
+        <span
+          className={cn(
+            'inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider',
+            project.isLight
+              ? 'bg-[#5C2D16]/10 text-[#5C2D16]'
+              : 'bg-white/10 text-white/90'
+          )}
+        >
+          {project.category}
+        </span>
 
-          {/* Sleek Dark Laptop Mockup Frame */}
-          <div className="mt-4">
-            <div className="rounded-t-xl bg-[#111827] p-1.5 shadow-md">
-              <div className="flex items-center justify-center pb-1" aria-hidden="true">
-                <span className="h-1 w-1 rounded-full bg-slate-500" />
-              </div>
-              <div className="rounded-md bg-white p-2.5 space-y-2">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#1B3A63]">
-                    <Stethoscope className="w-3 h-3 text-[#B8252A]" aria-hidden="true" />
-                    Doctor Portal
-                  </span>
-                  <span className="text-[9px] font-semibold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">
-                    Live
-                  </span>
-                </div>
-                <div className="space-y-1">
-                  <div className="flex justify-between text-[9px] bg-[#FAF8F5] px-2 py-1 rounded">
-                    <span className="font-semibold text-[#111827]">10:30 AM · Priya S.</span>
-                    <span className="text-[#1B3A63] font-bold">Confirmed</span>
-                  </div>
-                  <div className="flex justify-between text-[9px] bg-[#FAF8F5] px-2 py-1 rounded">
-                    <span className="font-semibold text-[#111827]">10:45 AM · Rohan V.</span>
-                    <span className="text-emerald-700 font-bold">Checked In</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="mx-auto w-[106%] -ml-[3%] h-2 rounded-b-lg bg-[#9CA3AF]" />
-          </div>
-        </article>
-      )
+        <h3
+          className={cn(
+            'font-heading text-lg sm:text-xl font-extrabold leading-tight mt-2',
+            project.isLight ? 'text-[#5C2D16]' : 'text-white'
+          )}
+        >
+          {project.title}
+        </h3>
+      </div>
 
-    case 'hospitality':
-      return (
-        <article className="rounded-2xl overflow-hidden shadow-lg bg-[#8B1A1F] text-[#FAF8F5] p-5 min-h-[300px] sm:min-h-[330px] flex flex-col justify-between border border-black/15">
-          <div>
-            <span className="text-[10px] font-semibold uppercase tracking-widest text-[#F5D78E]/90">
-              {card.category}
-            </span>
-            <h3 className="font-['Playfair_Display'] text-xl sm:text-2xl font-bold leading-tight mt-1.5 text-[#F5D78E]">
-              {card.title}
-            </h3>
-          </div>
-
-          {/* Sleek Tablet Booking Preview */}
-          <div className="mt-4 rounded-xl border-2 border-[#F5D78E]/30 bg-[#1B1212] p-3 shadow-md space-y-2.5">
-            <div className="flex items-center justify-between text-[10px]">
-              <span className="font-semibold text-[#F5D78E]">Suite &amp; Wellness Pass</span>
-              <span className="px-2 py-0.5 rounded bg-[#F5D78E]/15 text-[#F5D78E] font-semibold">
-                Supabase
-              </span>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div className="rounded-lg bg-white/10 p-2">
-                <div className="text-[9px] text-white/70">Occupancy</div>
-                <div className="font-heading text-sm font-bold text-white">94%</div>
-              </div>
-              <div className="rounded-lg bg-white/10 p-2">
-                <div className="text-[9px] text-white/70">Active Passes</div>
-                <div className="font-heading text-sm font-bold text-[#F5D78E]">418</div>
-              </div>
-            </div>
-            <div className="h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
-              <div className="h-full w-11/12 rounded-full bg-[#F5D78E]" />
-            </div>
-          </div>
-        </article>
-      )
-
-    case 'agritech':
-      return (
-        <article className="rounded-2xl overflow-hidden shadow-lg bg-[#0F2537] text-white p-5 min-h-[300px] sm:min-h-[330px] flex flex-col justify-between border border-white/10">
-          <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#F2B705]">
-              {card.category}
-            </span>
-            <h3 className="font-heading text-lg sm:text-xl font-extrabold leading-tight mt-1.5 text-white">
-              {card.title}
-            </h3>
-          </div>
-
-          {/* Crisp Mobile Phone Mockup */}
-          <div className="mt-4 mx-auto w-40 rounded-2xl border-2 border-slate-500/50 bg-[#07131D] p-2.5 shadow-xl">
-            <div className="mx-auto h-1 w-8 rounded-full bg-white/25 mb-2" />
-            <div className="rounded-xl bg-[#13314A] p-2.5 space-y-2">
-              <div className="flex items-center justify-between text-[9px]">
-                <span className="inline-flex items-center gap-1 font-semibold text-[#F2B705]">
-                  <Mic className="w-3 h-3" aria-hidden="true" />
-                  Voice Assist
-                </span>
-                <span className="text-emerald-300 font-semibold">Offline OK</span>
-              </div>
-              <p className="text-[10px] leading-snug text-white/90 font-medium">
-                “Book Tractor + Rotavator for 7 AM”
-              </p>
-              <div className="rounded bg-[#F2B705] text-[#111827] text-center py-1 text-[9px] font-bold">
-                2 Units Nearby
-              </div>
-            </div>
-          </div>
-        </article>
-      )
-
-    case 'airquality':
-      return (
-        <article className="rounded-2xl overflow-hidden shadow-lg bg-[#9A3412] text-[#FAF8F5] p-5 min-h-[300px] sm:min-h-[330px] flex flex-col justify-between border border-black/15">
-          <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-amber-200">
-              {card.category}
-            </span>
-            <h3 className="font-heading text-lg sm:text-xl font-extrabold leading-tight mt-1.5 text-white">
-              {card.title}
-            </h3>
-          </div>
-
-          {/* Glowing Dark-Screen Laptop Mockup */}
-          <div className="mt-4">
-            <div className="rounded-t-xl bg-[#111827] p-1.5 shadow-lg">
-              <div className="rounded-md bg-[#0B1320] p-3 border border-white/10 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300">
-                    <Activity className="w-3 h-3" aria-hidden="true" />
-                    Live Telemetry
-                  </span>
-                  <span className="text-[9px] text-slate-300">FastAPI</span>
-                </div>
-                <div className="flex items-end justify-between">
-                  <div>
-                    <div className="text-[9px] text-slate-400">Urban Index</div>
-                    <div className="font-heading text-lg font-extrabold text-white">
-                      64 <span className="text-xs font-semibold text-emerald-400">AQI</span>
-                    </div>
-                  </div>
-                  <div className="flex items-end gap-1 h-8" aria-hidden="true">
-                    {[38, 60, 48, 82, 62, 45].map((h, i) => (
-                      <span
-                        key={i}
-                        style={{ height: `${h}%` }}
-                        className="w-1.5 rounded-t bg-emerald-400"
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="mx-auto w-[106%] -ml-[3%] h-2 rounded-b-lg bg-[#D6D3D1]" />
-          </div>
-        </article>
-      )
-
-    case 'eventcraft':
-      return (
-        <article className="rounded-2xl overflow-hidden shadow-lg bg-[#D99B26] text-[#1C1917] p-5 min-h-[300px] sm:min-h-[330px] flex flex-col justify-between border border-black/10">
-          <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#1C1917]/80">
-              {card.category}
-            </span>
-            <h3 className="font-heading text-lg sm:text-xl font-extrabold leading-tight mt-1.5 text-[#111827]">
-              {card.title}
-            </h3>
-          </div>
-
-          {/* Tilted Mobile UI Preview */}
-          <div className="mt-4 flex justify-center py-1">
-            <div className="w-40 -rotate-3 rounded-2xl border-2 border-[#1C1917]/80 bg-[#FAF8F5] p-2.5 shadow-xl space-y-2">
-              <div className="flex items-center justify-between text-[9px] font-bold text-[#1B3A63]">
-                <span className="inline-flex items-center gap-1">
-                  <CalendarCheck className="w-3 h-3" aria-hidden="true" />
-                  AI Schedule
-                </span>
-                <span className="bg-[#1B3A63] text-white px-1.5 py-0.5 rounded text-[8px]">
-                  GenAI
-                </span>
-              </div>
-              <div className="space-y-1 text-[9px]">
-                <div className="rounded bg-white border border-black/10 px-2 py-1 font-semibold text-[#111827]">
-                  01 · Vendor Shortlist
-                </div>
-                <div className="rounded bg-white border border-black/10 px-2 py-1 font-semibold text-[#111827]">
-                  02 · Run-of-Show
-                </div>
-                <div className="rounded bg-[#1B3A63] text-white px-2 py-1 font-semibold">
-                  Budget Balanced
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-      )
-
-    case 'beauty':
-    default:
-      return (
-        <article className="rounded-2xl overflow-hidden shadow-lg bg-[#5C2D16] text-[#FAF8F5] p-5 min-h-[300px] sm:min-h-[330px] flex flex-col justify-between border border-black/15">
-          <div>
-            <span className="text-[10px] font-semibold uppercase tracking-widest text-[#F5D78E]/90">
-              {card.category}
-            </span>
-            <h3 className="font-['Playfair_Display'] italic text-xl sm:text-2xl font-bold leading-tight mt-1.5 text-[#FAF8F5]">
-              {card.title}
-            </h3>
-          </div>
-
-          {/* Minimalist Luxury Website Preview */}
-          <div className="mt-4 rounded-xl bg-[#FAF8F5] text-[#5C2D16] p-3 shadow-md space-y-2">
-            <div className="flex items-center justify-between border-b border-[#5C2D16]/15 pb-1.5">
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold">
-                <Sparkles className="w-3 h-3 text-[#B8252A]" aria-hidden="true" />
-                Bridal &amp; Studio
-              </span>
-              <span className="text-[9px] font-semibold text-[#5C2D16]/75">0.6s Load</span>
-            </div>
-            <div className="space-y-1 text-[9px] font-semibold">
-              <div className="flex justify-between rounded bg-white px-2 py-1">
-                <span>Bridal Studio</span>
-                <span className="text-[#B8252A]">Book →</span>
-              </div>
-              <div className="flex justify-between rounded bg-white px-2 py-1">
-                <span>Skin &amp; Hair Care</span>
-                <span className="text-[#B8252A]">Book →</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      )
-  }
+      <div className="mt-4">
+        <ProjectMockup project={project} size="card" />
+      </div>
+    </article>
+  )
 }
 
 export default function Hero({ onScrollTo }) {
@@ -280,7 +71,7 @@ export default function Hero({ onScrollTo }) {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
 
-      // Infinite 3-column GSAP marquee loops (skip when reduced motion is active)
+      // Infinite 3-column GSAP marquee loops (Col 1 & 3 up, Col 2 down)
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         marqueeTweensRef.current = trackRefs.current.map((track, colIndex) => {
           if (!track) return null
@@ -293,7 +84,7 @@ export default function Hero({ onScrollTo }) {
                 yPercent: 0,
                 repeat: -1,
                 ease: 'none',
-                duration: 25,
+                duration: 28,
               }
             )
           }
@@ -302,7 +93,7 @@ export default function Hero({ onScrollTo }) {
             yPercent: -50,
             repeat: -1,
             ease: 'none',
-            duration: colIndex === 2 ? 27 : 25,
+            duration: colIndex === 0 ? 32 : 29,
           })
         })
       })
@@ -501,9 +292,9 @@ export default function Hero({ onScrollTo }) {
             style={{ transformOrigin: 'center center' }}
             className="relative h-[520px] sm:h-[600px] lg:h-[88vh] w-full overflow-hidden pr-3 pl-3 lg:pl-2 lg:pr-4 will-change-transform"
           >
-            {/* 3-Column Vertical Infinite GSAP Marquee */}
+            {/* 3-Column Vertical Infinite GSAP Marquee (4, 3, 3 cards duplicated x2) */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4 h-full">
-              {COLLAGE_COLUMNS.map((columnCards, colIndex) => (
+              {HERO_COLLAGE_COLUMNS.map((columnProjects, colIndex) => (
                 <div
                   key={colIndex}
                   className={cn(
@@ -517,17 +308,12 @@ export default function Hero({ onScrollTo }) {
                     }}
                     className="collage-track gap-3.5 sm:gap-4 pb-3.5 sm:pb-4"
                   >
-                    {[
-                      ...columnCards,
-                      ...columnCards,
-                      ...columnCards,
-                      ...columnCards,
-                    ].map((card, idx) => (
+                    {[...columnProjects, ...columnProjects].map((project, idx) => (
                       <div
-                        key={`${card.id}-${idx}`}
-                        aria-hidden={idx >= columnCards.length ? 'true' : undefined}
+                        key={`${project.id}-${idx}`}
+                        aria-hidden={idx >= columnProjects.length ? 'true' : undefined}
                       >
-                        <StudioShowcaseCard card={card} />
+                        <HeroCollageCard project={project} />
                       </div>
                     ))}
                   </div>

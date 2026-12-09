@@ -3,37 +3,18 @@ import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/reac
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight } from 'lucide-react'
+import { PROJECTS } from '../data/projects'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const LEFT_CARDS = [
-  {
-    title: 'Dr. Ankita Clinic',
-    tag: 'Healthcare Portal',
-    bg: 'bg-[#F3F0EA] text-[#1B3A63]',
-    pos: 'top-8 -left-6 lg:left-6 opacity-35',
-  },
-  {
-    title: 'KissanOps YUKTI',
-    tag: 'AgriTech Mobile',
-    bg: 'bg-[#0F2537] text-white border border-white/15',
-    pos: 'bottom-10 left-2 lg:left-14 opacity-30',
-  },
+const LEFT_FLANK = [
+  { project: PROJECTS[0], pos: 'top-8 -left-6 lg:left-6 opacity-35' }, // The Postcard Manor
+  { project: PROJECTS[6], pos: 'bottom-10 left-2 lg:left-14 opacity-30' }, // AtherFlow D2C
 ]
 
-const RIGHT_CARDS = [
-  {
-    title: 'Panchwati Hotel',
-    tag: 'Supabase Ticketing',
-    bg: 'bg-[#8B1A1F] text-[#FAF8F5]',
-    pos: 'top-10 -right-6 lg:right-8 opacity-35',
-  },
-  {
-    title: 'VayuMitra AI',
-    tag: 'Live AQI Telemetry',
-    bg: 'bg-[#9A3412] text-white',
-    pos: 'bottom-8 right-2 lg:right-14 opacity-30',
-  },
+const RIGHT_FLANK = [
+  { project: PROJECTS[2], pos: 'top-10 -right-6 lg:right-8 opacity-35' }, // PulseRing Health
+  { project: PROJECTS[9], pos: 'bottom-8 right-2 lg:right-14 opacity-30' }, // VowCraft Royal
 ]
 
 export default function ParallaxCTA({ onOpenWhatsApp }) {
@@ -165,38 +146,46 @@ export default function ParallaxCTA({ onOpenWhatsApp }) {
 
       {/* Floating Parallax Project Cards — Left & Right Flanks */}
       <div aria-hidden="true" className="hidden md:block pointer-events-none">
-        {LEFT_CARDS.map((card) => (
+        {LEFT_FLANK.map(({ project, pos }) => (
           <div
-            key={card.title}
-            className={`parallax-left-card absolute w-52 lg:w-60 rounded-2xl p-4 shadow-2xl will-change-transform ${card.bg} ${card.pos}`}
+            key={project.id}
+            style={{ backgroundColor: project.cardBg }}
+            className={`parallax-left-card absolute w-52 lg:w-60 rounded-2xl p-4 shadow-2xl border border-white/15 text-white will-change-transform ${pos}`}
           >
-            <span className="text-[10px] font-bold uppercase tracking-widest opacity-75">
-              {card.tag}
+            <span
+              className="text-[10px] font-bold uppercase tracking-widest"
+              style={{ color: project.accentColor }}
+            >
+              {project.category}
             </span>
             <div className="font-heading text-base font-bold mt-1">
-              {card.title}
+              {project.title}
             </div>
             <div className="mt-3 space-y-1.5 opacity-80">
-              <div className="h-2 w-4/5 rounded bg-current/25" />
-              <div className="h-2 w-3/5 rounded bg-current/20" />
+              <div className="h-2 w-4/5 rounded bg-white/25" />
+              <div className="h-2 w-3/5 rounded bg-white/15" />
             </div>
           </div>
         ))}
 
-        {RIGHT_CARDS.map((card) => (
+        {RIGHT_FLANK.map(({ project, pos }) => (
           <div
-            key={card.title}
-            className={`parallax-right-card absolute w-52 lg:w-60 rounded-2xl p-4 shadow-2xl will-change-transform ${card.bg} ${card.pos}`}
+            key={project.id}
+            style={{ backgroundColor: project.cardBg }}
+            className={`parallax-right-card absolute w-52 lg:w-60 rounded-2xl p-4 shadow-2xl border border-white/15 text-white will-change-transform ${pos}`}
           >
-            <span className="text-[10px] font-bold uppercase tracking-widest opacity-75">
-              {card.tag}
+            <span
+              className="text-[10px] font-bold uppercase tracking-widest"
+              style={{ color: project.accentColor }}
+            >
+              {project.category}
             </span>
             <div className="font-heading text-base font-bold mt-1">
-              {card.title}
+              {project.title}
             </div>
             <div className="mt-3 space-y-1.5 opacity-80">
-              <div className="h-2 w-4/5 rounded bg-current/25" />
-              <div className="h-2 w-3/5 rounded bg-current/20" />
+              <div className="h-2 w-4/5 rounded bg-white/25" />
+              <div className="h-2 w-3/5 rounded bg-white/15" />
             </div>
           </div>
         ))}
