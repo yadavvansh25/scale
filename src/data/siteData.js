@@ -3,21 +3,21 @@ export const MEGA_MENU_SERVICES = [
     id: 'websites-software',
     title: 'Websites & Custom Software',
     description: 'Custom-coded sites, dashboards, SaaS',
-    href: '#services',
+    href: '#facilities',
     previewType: 'software',
   },
   {
     id: 'mobile-apps',
     title: 'Mobile Applications',
     description: 'React Native, Jetpack Compose, Play Store apps',
-    href: '#services',
+    href: '#facilities',
     previewType: 'mobile',
   },
   {
     id: 'ai-cloud',
     title: 'AI & Cloud Automation',
     description: 'FastAPI, Supabase, AI assistants, cloud scale',
-    href: '#services',
+    href: '#facilities',
     previewType: 'cloud',
   },
 ]
@@ -70,53 +70,76 @@ export const COLLAGE_COLUMNS = [
   ],
 ]
 
-export const GLOBAL_REGIONS = [
-  { id: 'in', flag: '🇮🇳', name: 'India', coords: [23.2599, 77.4126] },
-  { id: 'us', flag: '🇺🇸', name: 'United States', coords: [37.7749, -122.4194] },
-  { id: 'uk', flag: '🇬🇧', name: 'United Kingdom', coords: [51.5072, -0.1276] },
-  { id: 'ae', flag: '🇦🇪', name: 'UAE', coords: [25.2048, 55.2708] },
-  { id: 'ie', flag: '🇮🇪', name: 'Ireland', coords: [53.3498, -6.2603] },
-  { id: 'sg', flag: '🇸🇬', name: 'Singapore', coords: [1.3521, 103.8198] },
+export const SCALE_PILLARS = [
+  {
+    badge: 'S',
+    title: 'Software',
+    description: 'Custom web apps, booking portals, billing & admin dashboards.',
+  },
+  {
+    badge: 'C',
+    title: 'Cloud',
+    description: 'Fast, secure backends, Supabase/AWS architecture & API integrations.',
+  },
+  {
+    badge: 'A',
+    title: 'Apps',
+    description: 'High-performance Android & cross-platform mobile applications.',
+  },
+  {
+    badge: 'L·E',
+    title: 'Leading Engineering',
+    description: 'Clean, maintainable code built for long-term scale.',
+  },
 ]
 
-export const SERVICES_CARDS = [
+export const FACILITY_CARDS = [
   {
-    id: 'websites-software',
-    title: 'Websites & Custom Software',
+    num: '01',
+    title: 'Business Websites & Landing Pages',
     description:
-      'Custom-coded websites, booking systems, and dashboards built to load fast and bring in business.',
-    items: [
-      { num: '01', label: 'Custom-coded websites' },
-      { num: '02', label: 'Booking & admin dashboards' },
-      { num: '03', label: 'E-commerce platforms' },
-      { num: '04', label: 'Custom SaaS & MVPs' },
-    ],
-    theme: 'navy',
+      'High-converting, SEO-ready, mobile-first websites engineered to bring inquiries.',
+    variant: 'navy',
+    icon: 'globe',
   },
   {
-    id: 'mobile-apps',
-    title: 'Mobile Applications',
+    num: '02',
+    title: 'Custom Software & Admin Dashboards',
     description:
-      'High-performance Android and cross-platform apps engineered for speed and real-world usability.',
-    items: [
-      { num: '01', label: 'Android & cross-platform apps' },
-      { num: '02', label: 'React Native & Jetpack Compose' },
-      { num: '03', label: 'Voice & offline-first UX' },
-      { num: '04', label: 'Play Store deployment' },
-    ],
-    theme: 'crimson',
+      'Tailored booking systems, CRM portals, ticketing, and business automation tools.',
+    variant: 'crimson',
+    icon: 'layout',
   },
   {
-    id: 'ai-cloud',
-    title: 'AI & Cloud Systems',
+    num: '03',
+    title: 'Mobile App Development',
     description:
-      'Intelligent AI workflows, scalable APIs, and rock-solid cloud deployments that automate growth.',
-    items: [
-      { num: '01', label: 'AI assistants & automation' },
-      { num: '02', label: 'FastAPI & Supabase backends' },
-      { num: '03', label: 'Third-party API integrations' },
-      { num: '04', label: 'Cloud hosting & monthly AMC' },
-    ],
-    theme: 'cream',
+      'Smooth React Native & Android apps with offline-first UX and Play Store launch support.',
+    variant: 'cream',
+    icon: 'smartphone',
+  },
+  {
+    num: '04',
+    title: 'AI & Smart Automation',
+    description:
+      'Custom AI assistants, WhatsApp workflows, and real-time data integrations for modern teams.',
+    variant: 'white',
+    icon: 'bot',
+  },
+  {
+    num: '05',
+    title: 'UI/UX Design & Prototyping',
+    description:
+      'Clean, uncluttered, conversion-focused interfaces approved by you before a single line of code is written.',
+    variant: 'white',
+    icon: 'pen',
+  },
+  {
+    num: '06',
+    title: 'Hosting, Security & Monthly AMC',
+    description:
+      'SSL, cloud deployment, backups, uptime monitoring, and fast post-launch updates.',
+    variant: 'white',
+    icon: 'shield',
   },
 ]

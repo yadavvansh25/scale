@@ -6,8 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MessageCircle } from 'lucide-react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import GlobalReach from './components/GlobalReach'
-import Services from './components/Services'
+import AboutAndFacilities from './components/AboutAndFacilities'
 import { buildWhatsAppUrl } from './lib/utils'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -88,8 +87,7 @@ function ScaleStudio() {
 
       <main id="main-content" className="flex-1">
         <Hero onScrollTo={handleScrollTo} />
-        <GlobalReach />
-        <Services />
+        <AboutAndFacilities id="services" />
       </main>
 
       {/* Fixed Bottom-Right Floating WhatsApp Button */}
