@@ -15,28 +15,28 @@ import { buildWhatsAppUrl, cn } from '../lib/utils'
 function MegaMenuThumbnail({ type }) {
   if (type === 'software') {
     return (
-      <div className="h-28 rounded-xl border border-slate-200/90 bg-[#F8F9FA] p-3 flex flex-col justify-between overflow-hidden">
+      <div className="h-28 rounded-xl border border-[#1B3A63]/15 bg-[#FAF8F5] p-3 flex flex-col justify-between overflow-hidden">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1" aria-hidden="true">
-            <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
-            <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
-            <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#1B3A63]/30" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#1B3A63]/30" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#1B3A63]/30" />
           </div>
-          <LayoutDashboard className="w-3.5 h-3.5 text-[#1E3A8A]" aria-hidden="true" />
+          <LayoutDashboard className="w-3.5 h-3.5 text-[#1B3A63]" aria-hidden="true" />
         </div>
         <div className="grid grid-cols-3 gap-1.5 items-end pt-2">
-          <div className="col-span-2 rounded-lg bg-white border border-slate-200/80 p-2">
-            <div className="h-1.5 w-10 rounded bg-slate-200 mb-1.5" />
+          <div className="col-span-2 rounded-lg bg-white border border-[#1B3A63]/10 p-2">
+            <div className="h-1.5 w-10 rounded bg-[#1B3A63]/20 mb-1.5" />
             <div className="flex items-end gap-1 h-7" aria-hidden="true">
-              <span className="w-2 h-3 rounded-t bg-slate-200" />
-              <span className="w-2 h-5 rounded-t bg-slate-300" />
-              <span className="w-2 h-4 rounded-t bg-slate-200" />
-              <span className="w-2 h-7 rounded-t bg-[#1E3A8A]" />
+              <span className="w-2 h-3 rounded-t bg-[#C8A878]/50" />
+              <span className="w-2 h-5 rounded-t bg-[#C8A878]" />
+              <span className="w-2 h-4 rounded-t bg-[#B8252A]/80" />
+              <span className="w-2 h-7 rounded-t bg-[#1B3A63]" />
             </div>
           </div>
-          <div className="rounded-lg bg-[#1E3A8A] p-2 text-white">
-            <div className="text-[9px] text-blue-100">LCP</div>
-            <div className="font-display text-xs font-bold">0.7s</div>
+          <div className="rounded-lg bg-[#1B3A63] p-2 text-white">
+            <div className="text-[9px] text-white/75">LCP</div>
+            <div className="font-heading text-xs font-bold">0.7s</div>
           </div>
         </div>
       </div>
@@ -45,50 +45,50 @@ function MegaMenuThumbnail({ type }) {
 
   if (type === 'mobile') {
     return (
-      <div className="h-28 rounded-xl border border-slate-200/90 bg-[#F8F9FA] p-3 flex items-center justify-center gap-3 overflow-hidden">
-        <div className="w-20 h-full rounded-xl border border-slate-300 bg-white p-2 flex flex-col justify-between shadow-2xs">
-          <div className="mx-auto h-1 w-6 rounded-full bg-slate-200" />
+      <div className="h-28 rounded-xl border border-[#1B3A63]/15 bg-[#FAF8F5] p-3 flex items-center justify-center gap-3 overflow-hidden">
+        <div className="w-20 h-full rounded-xl border border-[#1B3A63]/25 bg-[#0F2537] p-2 flex flex-col justify-between shadow-2xs">
+          <div className="mx-auto h-1 w-6 rounded-full bg-white/25" />
           <div className="space-y-1">
-            <div className="h-2 w-full rounded bg-[#1E3A8A]/15" />
-            <div className="h-2 w-4/5 rounded bg-slate-100" />
+            <div className="h-2 w-full rounded bg-[#F2B705]/80" />
+            <div className="h-2 w-4/5 rounded bg-white/20" />
           </div>
-          <div className="h-3.5 w-full rounded-md bg-[#1E3A8A] flex items-center justify-center">
+          <div className="h-3.5 w-full rounded bg-white/15 flex items-center justify-center">
             <span className="h-1 w-4 rounded-full bg-white/80" />
           </div>
         </div>
         <div className="flex-1 space-y-1.5">
-          <div className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#1E3A8A]">
+          <div className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#1B3A63]">
             <Smartphone className="w-3 h-3" aria-hidden="true" />
             Native UX
           </div>
-          <div className="h-2 w-full rounded bg-white border border-slate-200" />
-          <div className="h-2 w-3/4 rounded bg-white border border-slate-200" />
+          <div className="h-2 w-full rounded bg-white border border-[#1B3A63]/10" />
+          <div className="h-2 w-3/4 rounded bg-white border border-[#1B3A63]/10" />
         </div>
       </div>
     )
   }
 
   return (
-    <div className="h-28 rounded-xl border border-slate-200/90 bg-[#F8F9FA] p-3 flex flex-col justify-between overflow-hidden">
+    <div className="h-28 rounded-xl border border-[#1B3A63]/15 bg-[#FAF8F5] p-3 flex flex-col justify-between overflow-hidden">
       <div className="flex items-center justify-between">
-        <span className="inline-flex items-center gap-1 rounded-full bg-white border border-slate-200 px-2 py-0.5 text-[10px] font-semibold text-[#1E3A8A]">
+        <span className="inline-flex items-center gap-1 rounded bg-white border border-[#1B3A63]/15 px-2 py-0.5 text-[10px] font-semibold text-[#1B3A63]">
           <Cpu className="w-3 h-3" aria-hidden="true" />
           FastAPI + AI
         </span>
-        <span className="text-[10px] font-semibold text-emerald-700">99.98%</span>
+        <span className="text-[10px] font-semibold text-[#B8252A]">Live Sync</span>
       </div>
       <div className="grid grid-cols-3 gap-1.5 items-center pt-1">
-        <div className="rounded-lg bg-white border border-slate-200 p-2 text-center">
-          <div className="text-[9px] text-slate-500">Trigger</div>
-          <div className="text-[10px] font-bold text-[#0F172A]">Webhook</div>
+        <div className="rounded-lg bg-white border border-[#1B3A63]/10 p-2 text-center">
+          <div className="text-[9px] text-[#475569]">Trigger</div>
+          <div className="text-[10px] font-bold text-[#1B3A63]">Webhook</div>
         </div>
-        <div className="rounded-lg bg-[#1E3A8A] p-2 text-center text-white">
-          <div className="text-[9px] text-blue-100">Agent</div>
+        <div className="rounded-lg bg-[#1B3A63] p-2 text-center text-white">
+          <div className="text-[9px] text-white/75">Agent</div>
           <div className="text-[10px] font-bold">LLM Sync</div>
         </div>
-        <div className="rounded-lg bg-white border border-slate-200 p-2 text-center">
-          <div className="text-[9px] text-slate-500">Store</div>
-          <div className="text-[10px] font-bold text-[#0F172A]">Supabase</div>
+        <div className="rounded-lg bg-white border border-[#1B3A63]/10 p-2 text-center">
+          <div className="text-[9px] text-[#475569]">Store</div>
+          <div className="text-[10px] font-bold text-[#1B3A63]">Supabase</div>
         </div>
       </div>
     </div>
@@ -97,6 +97,7 @@ function MegaMenuThumbnail({ type }) {
 
 export default function Navbar({ onScrollTo }) {
   const shouldReduceMotion = useReducedMotion()
+  const [bannerVisible, setBannerVisible] = useState(true)
   const [megaMenuOpen, setMegaMenuOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
@@ -167,42 +168,56 @@ export default function Navbar({ onScrollTo }) {
         Skip to main content
       </a>
 
-      {/* Slim Top Announcement Bar */}
-      <div className="bg-[#0F172A] text-white text-xs sm:text-[13px] py-2 px-4">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
-          <span className="text-slate-200 font-medium">
-            Limited slots — We take on a limited number of projects each month.
-          </span>
-          <a
-            href={startProjectUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors"
-          >
-            Start Your Project →
-          </a>
-        </div>
-      </div>
+      {/* Top Announcement Bar */}
+      {bannerVisible && (
+        <div className="relative bg-[#1B3A63] text-white py-2 px-10">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center">
+            <span className="bg-[#F2B705] text-[#111827] font-semibold px-2.5 py-0.5 rounded text-xs">
+              Limited projects
+            </span>
+            <span className="text-xs sm:text-[13px] text-white/95 font-medium">
+              We take on a limited number of projects at a time
+            </span>
+            <a
+              href={startProjectUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-full text-xs font-semibold transition-colors"
+            >
+              Start Your Project →
+            </a>
+          </div>
 
-      {/* Main Sticky Translucent Navbar */}
+          <button
+            type="button"
+            onClick={() => setBannerVisible(false)}
+            aria-label="Dismiss announcement"
+            className="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 h-7 w-7 inline-flex items-center justify-center rounded text-white/75 hover:text-white hover:bg-white/10 transition-colors"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      {/* Main Sticky Warm Off-White Navbar */}
       <div
         className={cn(
-          'relative w-full bg-white/85 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-200',
-          isScrolled && 'shadow-[0_4px_20px_rgba(15,23,42,0.04)]'
+          'relative w-full bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#1B3A63]/15 transition-shadow duration-200',
+          isScrolled && 'shadow-[0_6px_24px_rgba(27,58,99,0.08)]'
         )}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
-          {/* Left Wordmark with Clean Geometric Accent Dot */}
+          {/* Left Wordmark */}
           <a
             href="#top"
             onClick={(e) => handleAnchor(e, '#top')}
             className="inline-flex items-center gap-2 shrink-0 group"
           >
-            <span className="font-display text-xl sm:text-[22px] font-extrabold tracking-tight text-[#0F172A]">
+            <span className="font-['Archivo_Black'] text-xl sm:text-[22px] tracking-tight text-[#1B3A63]">
               SCALE
             </span>
             <span
-              className="h-2 w-2 rounded-[2px] bg-[#1E3A8A] transition-transform duration-200 group-hover:rotate-45"
+              className="h-2 w-2 rounded-[2px] bg-[#B8252A] transition-transform duration-200 group-hover:rotate-45"
               aria-hidden="true"
             />
           </a>
@@ -212,7 +227,7 @@ export default function Navbar({ onScrollTo }) {
             <a
               href="#work"
               onClick={(e) => handleAnchor(e, '#work')}
-              className="px-3.5 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0F172A] hover:bg-slate-100/70 transition-colors"
+              className="px-3.5 py-2 rounded-md text-sm font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8 transition-colors"
             >
               Our Portfolio
             </a>
@@ -229,17 +244,17 @@ export default function Navbar({ onScrollTo }) {
                 aria-expanded={megaMenuOpen}
                 aria-controls="services-mega-menu"
                 className={cn(
-                  'cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors',
+                  'cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-sm font-medium text-[#1B3A63] transition-colors',
                   megaMenuOpen
-                    ? 'text-[#0F172A] bg-slate-100/80'
-                    : 'text-[#475569] hover:text-[#0F172A] hover:bg-slate-100/70'
+                    ? 'bg-[#1B3A63]/10'
+                    : 'hover:bg-[#1B3A63]/8'
                 )}
               >
                 Our Services
                 <ChevronDown
                   className={cn(
                     'w-4 h-4 transition-transform duration-200',
-                    megaMenuOpen && 'rotate-180 text-[#1E3A8A]'
+                    megaMenuOpen && 'rotate-180 text-[#B8252A]'
                   )}
                   aria-hidden="true"
                 />
@@ -249,7 +264,7 @@ export default function Navbar({ onScrollTo }) {
             <a
               href="#industries"
               onClick={(e) => handleAnchor(e, '#industries')}
-              className="px-3.5 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0F172A] hover:bg-slate-100/70 transition-colors"
+              className="px-3.5 py-2 rounded-md text-sm font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8 transition-colors"
             >
               Who We Work With
             </a>
@@ -257,23 +272,23 @@ export default function Navbar({ onScrollTo }) {
             <a
               href="#founder"
               onClick={(e) => handleAnchor(e, '#founder')}
-              className="px-3.5 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0F172A] hover:bg-slate-100/70 transition-colors"
+              className="px-3.5 py-2 rounded-md text-sm font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8 transition-colors"
             >
               Founder
             </a>
           </nav>
 
-          {/* Right Pill CTA + Mobile Hamburger */}
+          {/* Right Rectangular CTA + Mobile Hamburger */}
           <div className="flex items-center gap-2.5">
             <a
               href={startProjectUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1E3A8A] hover:bg-[#0F172A] text-white text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
+              className="group hidden sm:inline-flex items-center gap-2 bg-[#1B3A63] hover:bg-[#132B4A] text-white px-5 py-2.5 rounded-md text-sm font-medium transition-all duration-200 shadow-xs"
             >
               <span>Start Your Project</span>
               <ArrowRight
-                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </a>
@@ -284,7 +299,7 @@ export default function Navbar({ onScrollTo }) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-              className="cursor-pointer md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2 rounded-lg border border-[#E5E7EB] bg-white text-[#0F172A] hover:bg-[#F8F9FA] transition-colors"
+              className="cursor-pointer md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2 rounded-md border border-[#1B3A63]/20 bg-white text-[#1B3A63] hover:bg-[#FAF8F5] transition-colors"
             >
               {mobileOpen ? (
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -317,14 +332,14 @@ export default function Navbar({ onScrollTo }) {
                     : { opacity: 0, y: -6, scale: 0.99 }
                 }
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="pointer-events-auto max-w-5xl mx-auto rounded-2xl shadow-2xl border border-slate-200/80 bg-white p-6"
+                className="pointer-events-auto max-w-5xl mx-auto rounded-2xl shadow-2xl border border-[#1B3A63]/15 bg-[#FAF8F5] p-6"
               >
-                <div className="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#1B3A63]/10">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-widest text-[#1E3A8A]">
+                    <p className="text-xs font-bold uppercase tracking-widest text-[#B8252A]">
                       Engineering Capabilities
                     </p>
-                    <p className="text-xs text-[#475569] mt-0.5">
+                    <p className="text-xs text-[#2C251D] mt-0.5">
                       Custom-engineered systems built for speed, reliability, and revenue.
                     </p>
                   </div>
@@ -332,7 +347,7 @@ export default function Navbar({ onScrollTo }) {
                     href={startProjectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-semibold text-[#1E3A8A] hover:underline underline-offset-4"
+                    className="text-xs font-semibold text-[#1B3A63] hover:underline underline-offset-4"
                   >
                     Book a discovery call →
                   </a>
@@ -344,16 +359,16 @@ export default function Navbar({ onScrollTo }) {
                       key={item.id}
                       href={item.href}
                       onClick={(e) => handleAnchor(e, item.href)}
-                      className="group rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#F8F9FA] hover:border-slate-300 p-3.5 transition-all duration-200 flex flex-col justify-between"
+                      className="group rounded-xl border border-[#1B3A63]/12 bg-white hover:border-[#1B3A63]/35 p-3.5 transition-all duration-200 flex flex-col justify-between shadow-2xs"
                     >
                       <div>
                         <MegaMenuThumbnail type={item.previewType} />
                         <div className="mt-3.5 flex items-center justify-between gap-2">
-                          <h3 className="font-display text-sm font-bold text-[#0F172A] group-hover:text-[#1E3A8A] transition-colors">
+                          <h3 className="font-heading text-sm font-bold text-[#1B3A63] group-hover:text-[#B8252A] transition-colors">
                             {item.title}
                           </h3>
                           <ArrowRight
-                            className="w-4 h-4 shrink-0 text-[#475569] group-hover:text-[#1E3A8A] transition-transform duration-200 group-hover:translate-x-1"
+                            className="w-4 h-4 shrink-0 text-[#1B3A63] group-hover:text-[#B8252A] transition-transform duration-200 group-hover:translate-x-1"
                             aria-hidden="true"
                           />
                         </div>
@@ -374,12 +389,12 @@ export default function Navbar({ onScrollTo }) {
           <nav
             id="mobile-navigation"
             aria-label="Mobile navigation"
-            className="md:hidden border-t border-slate-200/80 bg-white px-4 py-4 space-y-1.5"
+            className="md:hidden border-t border-[#1B3A63]/15 bg-[#FAF8F5] px-4 py-4 space-y-1.5"
           >
             <a
               href="#work"
               onClick={(e) => handleAnchor(e, '#work')}
-              className="block px-3 py-2.5 rounded-lg text-base font-medium text-[#0F172A] hover:bg-[#F8F9FA]"
+              className="block px-3 py-2.5 rounded-md text-base font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8"
             >
               Our Portfolio
             </a>
@@ -389,7 +404,7 @@ export default function Navbar({ onScrollTo }) {
                 type="button"
                 onClick={() => setMobileServicesOpen((prev) => !prev)}
                 aria-expanded={mobileServicesOpen}
-                className="cursor-pointer w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-base font-medium text-[#0F172A] hover:bg-[#F8F9FA]"
+                className="cursor-pointer w-full flex items-center justify-between px-3 py-2.5 rounded-md text-base font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8"
               >
                 <span>Our Services</span>
                 <ChevronDown
@@ -402,7 +417,7 @@ export default function Navbar({ onScrollTo }) {
               </button>
 
               {mobileServicesOpen && (
-                <div className="mt-1 ml-3 pl-3 border-l border-[#E5E7EB] space-y-2 py-1">
+                <div className="mt-1 ml-3 pl-3 border-l border-[#1B3A63]/20 space-y-2 py-1">
                   {MEGA_MENU_SERVICES.map((item) => (
                     <a
                       key={item.id}
@@ -410,7 +425,7 @@ export default function Navbar({ onScrollTo }) {
                       onClick={(e) => handleAnchor(e, item.href)}
                       className="block py-1.5"
                     >
-                      <div className="text-sm font-semibold text-[#0F172A]">
+                      <div className="text-sm font-semibold text-[#1B3A63]">
                         {item.title}
                       </div>
                       <div className="text-xs text-[#475569]">
@@ -425,7 +440,7 @@ export default function Navbar({ onScrollTo }) {
             <a
               href="#industries"
               onClick={(e) => handleAnchor(e, '#industries')}
-              className="block px-3 py-2.5 rounded-lg text-base font-medium text-[#0F172A] hover:bg-[#F8F9FA]"
+              className="block px-3 py-2.5 rounded-md text-base font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8"
             >
               Who We Work With
             </a>
@@ -433,7 +448,7 @@ export default function Navbar({ onScrollTo }) {
             <a
               href="#founder"
               onClick={(e) => handleAnchor(e, '#founder')}
-              className="block px-3 py-2.5 rounded-lg text-base font-medium text-[#0F172A] hover:bg-[#F8F9FA]"
+              className="block px-3 py-2.5 rounded-md text-base font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8"
             >
               Founder
             </a>
@@ -443,7 +458,7 @@ export default function Navbar({ onScrollTo }) {
                 href={startProjectUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-[#1E3A8A] text-white text-sm font-semibold"
+                className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-md bg-[#1B3A63] hover:bg-[#132B4A] text-white text-sm font-semibold"
               >
                 Start Your Project
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

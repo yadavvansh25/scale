@@ -3,12 +3,14 @@ import { BrowserRouter } from 'react-router-dom'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { MessageCircle } from 'lucide-react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import { buildWhatsAppUrl } from './lib/utils'
 
 gsap.registerPlugin(ScrollTrigger)
 
-function ScalePhaseOne() {
+function ScaleStudio() {
   const lenisRef = useRef(null)
 
   useEffect(() => {
@@ -54,11 +56,9 @@ function ScalePhaseOne() {
       return
     }
 
-    if (selector === '#work') {
-      const heroEl = document.querySelector('#top')
-      if (heroEl && lenisRef.current) {
-        const expandOffset = Math.round(heroEl.offsetHeight * 0.42)
-        lenisRef.current.scrollTo(expandOffset)
+    if (selector === '#work' || selector === '#collage-showcase') {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(460)
         return
       }
       const collageEl = document.querySelector('#collage-showcase')
@@ -76,12 +76,28 @@ function ScalePhaseOne() {
     }
   }, [])
 
+  const whatsAppUrl = buildWhatsAppUrl(
+    'Hi SCALE team, I would like to discuss a project for my business.'
+  )
+
   return (
-    <div className="min-h-screen bg-white text-[#0F172A] flex flex-col">
+    <div className="min-h-screen bg-[#D8CEBC] text-[#1B3A63] flex flex-col">
       <Navbar onScrollTo={handleScrollTo} />
+
       <main id="main-content" className="flex-1">
         <Hero onScrollTo={handleScrollTo} />
       </main>
+
+      {/* Fixed Bottom-Right Floating WhatsApp Button */}
+      <a
+        href={whatsAppUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with SCALE on WhatsApp"
+        className="fixed bottom-5 right-5 z-50 bg-[#1B3A63] hover:bg-[#132B4A] text-white w-12 h-12 rounded-xl shadow-xl flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
+      >
+        <MessageCircle className="w-5 h-5" aria-hidden="true" />
+      </a>
     </div>
   )
 }
@@ -89,7 +105,7 @@ function ScalePhaseOne() {
 export default function App() {
   return (
     <BrowserRouter>
-      <ScalePhaseOne />
+      <ScaleStudio />
     </BrowserRouter>
   )
 }
