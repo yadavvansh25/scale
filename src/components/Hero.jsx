@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { HERO_COLLAGE_COLUMNS } from '../data/projects'
 import { buildWhatsAppUrl } from '../lib/utils'
 import TornPaperDivider from './TornPaperDivider'
@@ -11,11 +11,16 @@ gsap.registerPlugin(ScrollTrigger)
 
 const COLUMN_DURATIONS = [32, 27, 30, 25, 33, 28]
 
-function HeroCollageCard({ project }) {
+function HeroCollageCard({ project, isDuplicate = false }) {
   return (
-    <article
+    <a
+      href={project.liveUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={isDuplicate ? -1 : undefined}
+      aria-label={`Visit ${project.title} website`}
       style={{ backgroundColor: project.cardBg }}
-      className="aspect-[3/4] rounded-2xl overflow-hidden shadow-lg relative group"
+      className="group relative block overflow-hidden rounded-2xl aspect-[3/4] shadow-lg cursor-pointer pointer-events-auto"
     >
       <img
         src={project.portraitCover}
@@ -24,7 +29,18 @@ function HeroCollageCard({ project }) {
         decoding="async"
         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 select-none"
       />
-    </article>
+
+      {/* Sleek Hover Scrim & Centered "Visit ↗" Pill */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#1B3A63]/35 backdrop-blur-[1.5px] opacity-0 group-hover:opacity-100 transition-all duration-300"
+      >
+        <span className="bg-[#1B3A63] text-white border border-white/20 shadow-lg rounded-full px-3.5 py-2 flex items-center gap-1.5 text-xs font-semibold tracking-wide transform scale-90 group-hover:scale-100 transition-transform duration-300">
+          <span>Visit</span>
+          <ArrowUpRight className="w-3.5 h-3.5 text-[#F2B705]" />
+        </span>
+      </div>
+    </a>
   )
 }
 
@@ -109,6 +125,12 @@ export default function Hero({ onScrollTo }) {
               scrub: 0.55,
               invalidateOnRefresh: true,
               refreshPriority: 10,
+              onUpdate: (self) => {
+                if (leftColRef.current) {
+                  leftColRef.current.style.pointerEvents =
+                    self.progress > 0.25 ? 'none' : 'auto'
+                }
+              },
             },
           })
 
@@ -173,7 +195,10 @@ export default function Hero({ onScrollTo }) {
     }
   }, [])
 
+  const isHoveringCollageRef = useRef(false)
+
   const handleCollageMouseEnter = () => {
+    isHoveringCollageRef.current = true
     marqueeTweensRef.current.forEach((tween) => {
       if (tween) {
         gsap.to(tween, {
@@ -187,6 +212,7 @@ export default function Hero({ onScrollTo }) {
   }
 
   const handleCollageMouseLeave = () => {
+    isHoveringCollageRef.current = false
     marqueeTweensRef.current.forEach((tween) => {
       if (tween) {
         gsap.to(tween, {
@@ -197,6 +223,30 @@ export default function Hero({ onScrollTo }) {
         })
       }
     })
+  }
+
+  const handleColumnMouseEnter = (colIndex) => {
+    const tween = marqueeTweensRef.current[colIndex]
+    if (tween) {
+      gsap.to(tween, {
+        timeScale: 0.05,
+        duration: 0.35,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      })
+    }
+  }
+
+  const handleColumnMouseLeave = (colIndex) => {
+    const tween = marqueeTweensRef.current[colIndex]
+    if (tween) {
+      gsap.to(tween, {
+        timeScale: isHoveringCollageRef.current ? 0.25 : 1,
+        duration: 0.45,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      })
+    }
   }
 
   return (
@@ -288,13 +338,15 @@ export default function Hero({ onScrollTo }) {
           ref={collageRef}
           onMouseEnter={handleCollageMouseEnter}
           onMouseLeave={handleCollageMouseLeave}
-          className="relative z-10 w-full h-[500px] sm:h-[580px] px-3 pb-10 overflow-hidden lg:absolute lg:top-0 lg:bottom-0 lg:h-full lg:w-[100vw] lg:px-4 lg:pb-0 will-change-transform"
+          className="pointer-events-auto relative z-10 w-full h-[500px] sm:h-[580px] px-3 pb-10 overflow-hidden lg:absolute lg:top-0 lg:bottom-0 lg:h-full lg:w-[100vw] lg:px-4 lg:pb-0 will-change-transform"
         >
-          <div className="flex gap-3.5 sm:gap-4 lg:grid lg:grid-cols-6 lg:gap-4 h-full">
+          <div className="flex gap-3.5 sm:gap-4 lg:grid lg:grid-cols-6 lg:gap-4 h-full pointer-events-auto">
             {HERO_COLLAGE_COLUMNS.map((columnProjects, colIndex) => (
               <div
                 key={colIndex}
-                className="w-[190px] sm:w-[215px] lg:w-auto shrink-0 overflow-hidden h-full"
+                onMouseEnter={() => handleColumnMouseEnter(colIndex)}
+                onMouseLeave={() => handleColumnMouseLeave(colIndex)}
+                className="pointer-events-auto w-[190px] sm:w-[215px] lg:w-auto shrink-0 overflow-hidden h-full"
               >
                 <div
                   ref={(el) => {
@@ -309,7 +361,10 @@ export default function Hero({ onScrollTo }) {
                         idx >= columnProjects.length ? 'true' : undefined
                       }
                     >
-                      <HeroCollageCard project={project} />
+                      <HeroCollageCard
+                        project={project}
+                        isDuplicate={idx >= columnProjects.length}
+                      />
                     </div>
                   ))}
                 </div>
