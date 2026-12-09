@@ -206,8 +206,10 @@ export const HERO_COLLAGE_COLUMNS = [
   [PROJECTS[1], PROJECTS[4], PROJECTS[7]],
   // Col 3 (Up): 3 cards
   [PROJECTS[2], PROJECTS[5], PROJECTS[8]],
-  // Col 4 (Down): 3 cards (revealed briefly on scroll)
+  // Col 4 (Down): 3 cards (edge visible at rest, revealed fully on scroll)
   [PROJECTS[9], PROJECTS[0], PROJECTS[4]],
-  // Col 5 (Up): 3 cards (revealed briefly on scroll)
-  [PROJECTS[3], PROJECTS[7], PROJECTS[9]],
+  // Col 5 (Up): 3 cards (revealed on scroll)
+  [PROJECTS[3], PROJECTS[7], PROJECTS[1]],
+  // Col 6 (Down): 3 cards (revealed on scroll)
+  [PROJECTS[5], PROJECTS[8], PROJECTS[2]],
 ]

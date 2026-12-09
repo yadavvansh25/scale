@@ -4,12 +4,12 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight } from 'lucide-react'
 import { HERO_COLLAGE_COLUMNS } from '../data/projects'
-import { buildWhatsAppUrl, cn } from '../lib/utils'
+import { buildWhatsAppUrl } from '../lib/utils'
 import TornPaperDivider from './TornPaperDivider'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const COLUMN_DURATIONS = [32, 27, 30, 25, 33]
+const COLUMN_DURATIONS = [32, 27, 30, 25, 33, 28]
 
 function HeroCollageCard({ project }) {
   return (
@@ -48,7 +48,7 @@ export default function Hero({ onScrollTo }) {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
 
-      // Infinite 5-column GSAP marquee loops (Col 1, 3, 5 Up · Col 2, 4 Down)
+      // Infinite 6-column GSAP marquee loops (Col 1, 3, 5 Up · Col 2, 4, 6 Down)
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         marqueeTweensRef.current = trackRefs.current.map((track, colIndex) => {
           if (!track) return null
@@ -78,7 +78,7 @@ export default function Hero({ onScrollTo }) {
         })
       })
 
-      // Desktop resting offset (3 visible columns) + brief scroll reveal of Columns 4 & 5
+      // Desktop short pinned scroll reveal: left text fades left, 6-col track glides across full screen
       mm.add(
         {
           isDesktop: '(min-width: 1024px)',
@@ -86,23 +86,16 @@ export default function Hero({ onScrollTo }) {
         },
         (context) => {
           const { isDesktop, noReduce } = context.conditions
-          if (!isDesktop) return
-
-          if (!noReduce) {
-            if (collageRef.current) {
-              gsap.set(collageRef.current, { xPercent: 45 })
-            }
-            return
-          }
-
-          gsap.set(collageRef.current, { xPercent: 45 })
+          if (!isDesktop || !noReduce) return
 
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: heroSectionRef.current,
-              start: 'top 85px',
-              end: '+=45%',
-              scrub: 0.4,
+              start: 'top top',
+              end: '+=55%',
+              pin: true,
+              pinSpacing: true,
+              scrub: 0.45,
               invalidateOnRefresh: true,
               refreshPriority: 10,
             },
@@ -112,7 +105,7 @@ export default function Hero({ onScrollTo }) {
             leftColRef.current,
             { x: 0, opacity: 1 },
             {
-              x: -40,
+              x: -60,
               opacity: 0,
               ease: 'power2.out',
             },
@@ -121,9 +114,13 @@ export default function Hero({ onScrollTo }) {
 
           tl.fromTo(
             collageRef.current,
-            { xPercent: 45 },
+            { x: 0 },
             {
-              xPercent: 0,
+              x: () => {
+                const trackEl = collageRef.current
+                if (!trackEl) return 0
+                return -(trackEl.offsetLeft - 16)
+              },
               ease: 'power2.out',
             },
             0
@@ -132,7 +129,10 @@ export default function Hero({ onScrollTo }) {
       )
     }, heroSectionRef)
 
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh())
+
     return () => {
+      cancelAnimationFrame(raf)
       marqueeTweensRef.current = []
       ctx.revert()
     }
@@ -180,7 +180,7 @@ export default function Hero({ onScrollTo }) {
     <section
       id="top"
       ref={heroSectionRef}
-      className="hero-bg relative overflow-hidden min-h-[88vh]"
+      className="hero-bg relative w-full min-h-[88svh] overflow-hidden"
     >
       {/* Subtle translucent light overlay for crisp headline & sub-text legibility */}
       <div
@@ -188,11 +188,11 @@ export default function Hero({ onScrollTo }) {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full min-h-[88vh] flex flex-col lg:block">
-        {/* Left Editorial Column (stays fixed to left 44% at rest on desktop) */}
+      <div className="relative z-10 w-full min-h-[88svh] flex flex-col lg:block">
+        {/* Left Editorial Column (positioned cleanly on left 42%) */}
         <div
           ref={leftColRef}
-          className="relative z-20 lg:w-[45%] lg:min-h-[88vh] flex flex-col justify-center px-4 sm:px-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-8 pt-14 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-32 will-change-transform"
+          className="relative z-20 w-full lg:w-[42%] lg:min-h-[88svh] flex flex-col justify-center px-4 sm:px-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-6 pt-14 pb-12 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-28 will-change-transform"
         >
           <motion.h1
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
@@ -201,7 +201,7 @@ export default function Hero({ onScrollTo }) {
               duration: 0.55,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="font-['Archivo_Black'] uppercase text-4xl sm:text-5xl lg:text-[54px] leading-[1.08] tracking-tight text-[#1B3A63]"
+            className="font-['Archivo_Black'] uppercase text-4xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tight text-[#1B3A63]"
           >
             WEBSITES, SOFTWARE &amp; APPS THAT BRING YOU{' '}
             <span className="text-[#B8252A]">BUSINESS.</span>
@@ -259,29 +259,25 @@ export default function Hero({ onScrollTo }) {
           </motion.p>
         </div>
 
-        {/* 5-Column Full-Width Studio Cover Collage (shifted right at rest so Cols 1-3 show; slides to xPercent 0 on scroll) */}
+        {/* Right 6-Column Studio Collage Track (Starts at left-[43%] showing Cols 1-3 + edge of Col 4 at rest) */}
         <div
           id="collage-showcase"
           ref={collageRef}
           onMouseEnter={handleCollageMouseEnter}
           onMouseLeave={handleCollageMouseLeave}
-          className="relative z-10 w-full h-[520px] sm:h-[600px] lg:absolute lg:inset-y-0 lg:left-0 lg:h-full px-3 sm:px-4 lg:px-5 overflow-hidden will-change-transform"
+          className="relative z-10 w-full h-[500px] sm:h-[580px] px-3 pb-10 overflow-hidden lg:absolute lg:top-0 lg:bottom-0 lg:left-[43%] lg:h-full lg:w-max lg:px-0 lg:pb-0 lg:overflow-visible will-change-transform"
         >
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4 h-full">
+          <div className="flex gap-4 h-full">
             {HERO_COLLAGE_COLUMNS.map((columnProjects, colIndex) => (
               <div
                 key={colIndex}
-                className={cn(
-                  'overflow-hidden h-full',
-                  colIndex === 2 && 'hidden sm:block',
-                  colIndex >= 3 && 'hidden lg:block'
-                )}
+                className="w-[190px] sm:w-[215px] lg:w-[max(210px,calc((100vw-112px)/6))] shrink-0 overflow-hidden h-full"
               >
                 <div
                   ref={(el) => {
                     trackRefs.current[colIndex] = el
                   }}
-                  className="collage-track gap-3.5 sm:gap-4 pb-3.5 sm:pb-4"
+                  className="collage-track gap-4 pb-4"
                 >
                   {[...columnProjects, ...columnProjects].map((project, idx) => (
                     <div
