@@ -11,34 +11,13 @@ const SEQUENCE_CONFIG = {
     `/founder-frames/ezgif-frame-${String(index).padStart(3, '0')}.jpg`,
 }
 
-const EXTRUDED_3D_STYLE_LEFT = {
-  textShadow: [
-    '-1px 1px 0 #E05246',
-    '-2px 2px 0 #E05246',
-    '-3px 3px 0 #D13A34',
-    '-4px 4px 0 #B8252A',
-    '-5px 5px 0 #B8252A',
-    '-6px 6px 0 #8F181D',
-    '-7px 7px 0 #660F13',
-    '-12px 14px 24px rgba(0, 0, 0, 0.92)',
-  ].join(', '),
-}
-
-const EXTRUDED_3D_STYLE_RIGHT = {
-  textShadow: [
-    '1px 1px 0 #E05246',
-    '2px 2px 0 #E05246',
-    '3px 3px 0 #D13A34',
-    '4px 4px 0 #B8252A',
-    '5px 5px 0 #B8252A',
-    '6px 6px 0 #8F181D',
-    '7px 7px 0 #660F13',
-    '12px 14px 24px rgba(0, 0, 0, 0.92)',
-  ].join(', '),
-}
-
 function clamp01(v) {
   return Math.max(0, Math.min(1, v))
+}
+
+function expoOut(t) {
+  const c = clamp01(t)
+  return c === 1 ? 1 : 1 - Math.pow(2, -10 * c)
 }
 
 function drawFrameWithHeadroom(canvas, img) {
@@ -94,9 +73,9 @@ export default function Founder() {
     let targetFrame = 0
     let lastDrawnIndex = -1
 
-    // Smooth state for top-center outward emergence + upward scroll travel
+    // Smooth state for aggressive top-center slam entrance + downward momentum drive
     const typoTarget = { progress: 0 }
-    const typoCurrent = { enter: 0, opacity: 0, liftY: 0 }
+    const typoCurrent = { progress: 0 }
 
     const findBestLoadedFrame = (desiredIdx) => {
       const clamped = Math.max(0, Math.min(total - 1, desiredIdx))
@@ -158,23 +137,51 @@ export default function Founder() {
 
     const applyTypographyStyles = () => {
       if (!leftTypo && !rightTypo) return
-      const e = typoCurrent.enter
-      const op = typoCurrent.opacity
-      const liftY = typoCurrent.liftY
+      const p = typoCurrent.progress
 
-      // Start tucked near top-center (inward offset) and emerge outward to top-center-left & top-center-right
+      // Phase 2 (0.72 -> 0.86): Fierce top-center slam outward to left/right
+      const enterT = clamp01((p - 0.72) / 0.14)
+      const enterEase = expoOut(enterT)
+      const clipT = clamp01(enterT * 2.1)
+      const clipX = 50 * (1 - clipT)
+      const clipBottom = 100 * (1 - clipT)
+      const clipVal = `inset(0% ${clipX.toFixed(2)}% ${clipBottom.toFixed(2)}% ${clipX.toFixed(2)}%)`
+
+      const opacity = p >= 0.72 ? Math.min(1, clamp01((p - 0.72) / 0.03)) : 0
+
+      // Aggressive two-stage scale settle: 1.35 -> 1.08 -> 1.0
+      const enterScale =
+        enterT < 0.55
+          ? 1.35 - 0.27 * expoOut(enterT / 0.55)
+          : 1.08 - 0.08 * clamp01((enterT - 0.55) / 0.45)
+
+      // Brief kinetic horizontal snap-jitter on initial strike
+      const jitterPx =
+        enterT > 0.01 && enterT < 0.38
+          ? Math.sin(enterT * Math.PI * 6) * (1 - enterT / 0.38) * 10
+          : 0
+
       const vw = typeof window !== 'undefined' ? window.innerWidth : 1200
-      const centerShiftPx = Math.min(vw * 0.24, 340) * (1 - e)
-      const scale = 0.88 + 0.12 * e
+      const centerShiftPx = Math.min(vw * 0.25, 360) * (1 - enterEase)
+
+      // Phase 3 (0.86 -> 1.0): Heavy downward momentum scroll (+240px, forward scale, subtle tilt)
+      const downT = clamp01((p - 0.86) / 0.14)
+      const downEase = Math.pow(downT, 1.1)
+      const downY = 240 * downEase
+      const finalScale = enterScale + 0.045 * downEase
+      const leftRot = -1.8 * downEase
+      const rightRot = 1.8 * downEase
 
       if (leftTypo) {
-        leftTypo.style.opacity = op.toFixed(3)
-        leftTypo.style.transform = `translate3d(${centerShiftPx.toFixed(1)}px, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`
+        leftTypo.style.opacity = opacity.toFixed(3)
+        leftTypo.style.clipPath = clipVal
+        leftTypo.style.transform = `translate3d(${(centerShiftPx + jitterPx).toFixed(1)}px, ${downY.toFixed(1)}px, 0) scale(${finalScale.toFixed(4)}) rotate(${leftRot.toFixed(2)}deg)`
       }
 
       if (rightTypo) {
-        rightTypo.style.opacity = op.toFixed(3)
-        rightTypo.style.transform = `translate3d(${(-centerShiftPx).toFixed(1)}px, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`
+        rightTypo.style.opacity = opacity.toFixed(3)
+        rightTypo.style.clipPath = clipVal
+        rightTypo.style.transform = `translate3d(${(-centerShiftPx - jitterPx).toFixed(1)}px, ${downY.toFixed(1)}px, 0) scale(${finalScale.toFixed(4)}) rotate(${rightRot.toFixed(2)}deg)`
       }
     }
 
@@ -182,7 +189,7 @@ export default function Founder() {
       if (isDisposed) return
       const dt = Math.min(0.05, (deltaTimeMs || 16.67) / 1000)
       const frameDamp = 1 - Math.exp(-dt * 8.5)
-      const typoDamp = 1 - Math.exp(-dt * 12)
+      const typoDamp = 1 - Math.exp(-dt * 20)
 
       // 1. Frame playhead smoothing across 0 -> 0.72
       const diff = targetFrame - playhead.frame
@@ -201,17 +208,13 @@ export default function Founder() {
         }
       }
 
-      // 2. Phase 2 (0.72 -> 0.86): Emerge from top-center to top-center-left / top-center-right
-      //    Phase 3 (0.86 -> 1.0): Travel smoothly upward as page scroll continues
-      const p = typoTarget.progress
-      const enterLinear = clamp01((p - 0.72) / 0.14)
-      const targetEnter = 1 - Math.pow(1 - enterLinear, 3)
-      const targetOpacity = p >= 0.72 ? Math.min(1, clamp01((p - 0.72) / 0.06)) : 0
-      const targetLiftY = p > 0.86 ? -200 * clamp01((p - 0.86) / 0.14) : 0
-
-      typoCurrent.enter += (targetEnter - typoCurrent.enter) * typoDamp
-      typoCurrent.opacity += (targetOpacity - typoCurrent.opacity) * typoDamp
-      typoCurrent.liftY += (targetLiftY - typoCurrent.liftY) * typoDamp
+      // 2. Crisp responsive progress damping for aggressive brutalist reveal & downward drive
+      const pDiff = typoTarget.progress - typoCurrent.progress
+      if (Math.abs(pDiff) > 0.0005) {
+        typoCurrent.progress += pDiff * typoDamp
+      } else {
+        typoCurrent.progress = typoTarget.progress
+      }
 
       applyTypographyStyles()
     }
@@ -282,44 +285,40 @@ export default function Founder() {
           />
         </div>
 
-        {/* Guaranteed Top-Layer 3D Isometric Typography Overlay strictly on z-30 */}
+        {/* Top-Layer Razor-Sharp Brutalist Typography Overlay strictly on z-30 */}
         <div className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
           {/* Left Block (Top-Center-Left): CO-FOUNDER / VANSH YADAV */}
-          <div className="absolute left-[4%] sm:left-[7%] lg:left-[10%] top-[11%] sm:top-[13%] max-w-[42vw] sm:max-w-[26vw] lg:max-w-[300px] text-left">
+          <div className="absolute left-[4%] sm:left-[7%] lg:left-[9%] top-[11%] sm:top-[13%] max-w-[43vw] sm:max-w-[28vw] lg:max-w-[340px] text-left">
             <div
               ref={leftTypoRef}
-              className="opacity-0 motion-reduce:opacity-100 will-change-transform origin-center"
+              className="opacity-0 motion-reduce:opacity-100 will-change-transform origin-center border-l-2 border-[#B8252A] pl-3 sm:pl-4"
             >
-              <p className="font-['Montserrat','Plus_Jakarta_Sans',sans-serif] text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.26em] text-[#E05246] drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
+              <div className="h-[2px] w-10 sm:w-14 bg-[#B8252A] mb-2" />
+              <p className="font-['Montserrat',sans-serif] text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.28em] text-[#F2B705] [text-shadow:0_4px_16px_rgba(0,0,0,0.95)]">
                 CO-FOUNDER
               </p>
 
-              <h2
-                style={EXTRUDED_3D_STYLE_LEFT}
-                className="font-['Montserrat','Archivo_Black',sans-serif] font-black uppercase text-[clamp(1.35rem,3.6vw,3.5rem)] leading-[0.9] tracking-[-0.02em] text-[#FAF8F5] mt-1.5"
-              >
+              <h2 className="font-['Bebas_Neue','Archivo_Black',sans-serif] uppercase text-[clamp(2.2rem,5.4vw,5.2rem)] leading-[0.84] tracking-[0.04em] text-white mt-1.5 [text-shadow:0_10px_30px_rgba(0,0,0,0.85)]">
                 VANSH
-                <span className="block">YADAV</span>
+                <span className="block text-[#F2B705]">YADAV</span>
               </h2>
             </div>
           </div>
 
           {/* Right Block (Top-Center-Right): FOUNDER / UTSAV TRIPATHI */}
-          <div className="absolute right-[4%] sm:right-[7%] lg:right-[10%] top-[11%] sm:top-[13%] max-w-[42vw] sm:max-w-[26vw] lg:max-w-[300px] text-right">
+          <div className="absolute right-[4%] sm:right-[7%] lg:right-[9%] top-[11%] sm:top-[13%] max-w-[43vw] sm:max-w-[28vw] lg:max-w-[340px] text-right">
             <div
               ref={rightTypoRef}
-              className="opacity-0 motion-reduce:opacity-100 will-change-transform origin-center"
+              className="opacity-0 motion-reduce:opacity-100 flex flex-col items-end will-change-transform origin-center border-r-2 border-[#F2B705] pr-3 sm:pr-4"
             >
-              <p className="font-['Montserrat','Plus_Jakarta_Sans',sans-serif] text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.26em] text-[#E05246] drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
+              <div className="h-[2px] w-10 sm:w-14 bg-[#F2B705] mb-2" />
+              <p className="font-['Montserrat',sans-serif] text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.28em] text-[#FF2E36] [text-shadow:0_4px_16px_rgba(0,0,0,0.95)]">
                 FOUNDER
               </p>
 
-              <h2
-                style={EXTRUDED_3D_STYLE_RIGHT}
-                className="font-['Montserrat','Archivo_Black',sans-serif] font-black uppercase text-[clamp(1.35rem,3.6vw,3.5rem)] leading-[0.9] tracking-[-0.02em] text-[#FAF8F5] mt-1.5"
-              >
+              <h2 className="font-['Bebas_Neue','Archivo_Black',sans-serif] uppercase text-[clamp(2.2rem,5.4vw,5.2rem)] leading-[0.84] tracking-[0.04em] text-white mt-1.5 [text-shadow:0_10px_30px_rgba(0,0,0,0.85)]">
                 UTSAV
-                <span className="block">TRIPATHI</span>
+                <span className="block text-[#FF2E36]">TRIPATHI</span>
               </h2>
             </div>
           </div>
