@@ -325,6 +325,7 @@ export default function Hero({ onScrollTo }) {
               pin: true,
               scrub: 1,
               invalidateOnRefresh: true,
+              refreshPriority: 10,
             },
           })
 

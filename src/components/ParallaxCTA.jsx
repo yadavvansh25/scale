@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight } from 'lucide-react'
@@ -10,13 +11,13 @@ const LEFT_CARDS = [
     title: 'Dr. Ankita Clinic',
     tag: 'Healthcare Portal',
     bg: 'bg-[#F3F0EA] text-[#1B3A63]',
-    pos: 'top-8 -left-6 lg:left-6 -rotate-6 opacity-35',
+    pos: 'top-8 -left-6 lg:left-6 opacity-35',
   },
   {
     title: 'KissanOps YUKTI',
     tag: 'AgriTech Mobile',
     bg: 'bg-[#0F2537] text-white border border-white/15',
-    pos: 'bottom-10 left-2 lg:left-14 rotate-6 opacity-30',
+    pos: 'bottom-10 left-2 lg:left-14 opacity-30',
   },
 ]
 
@@ -25,18 +26,26 @@ const RIGHT_CARDS = [
     title: 'Panchwati Hotel',
     tag: 'Supabase Ticketing',
     bg: 'bg-[#8B1A1F] text-[#FAF8F5]',
-    pos: 'top-10 -right-6 lg:right-8 rotate-6 opacity-35',
+    pos: 'top-10 -right-6 lg:right-8 opacity-35',
   },
   {
     title: 'VayuMitra AI',
     tag: 'Live AQI Telemetry',
     bg: 'bg-[#9A3412] text-white',
-    pos: 'bottom-8 right-2 lg:right-14 -rotate-6 opacity-30',
+    pos: 'bottom-8 right-2 lg:right-14 opacity-30',
   },
 ]
 
 export default function ParallaxCTA({ onOpenWhatsApp }) {
+  const shouldReduceMotion = useReducedMotion()
   const sectionRef = useRef(null)
+  const headlineRef = useRef(null)
+  const buttonRef = useRef(null)
+
+  const rawX = useMotionValue(0)
+  const rawY = useMotionValue(0)
+  const magX = useSpring(rawX, { stiffness: 260, damping: 20, mass: 0.4 })
+  const magY = useSpring(rawY, { stiffness: 260, damping: 20, mass: 0.4 })
 
   useEffect(() => {
     const section = sectionRef.current
@@ -44,6 +53,30 @@ export default function ParallaxCTA({ onOpenWhatsApp }) {
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
+
+      // Headline Scale-In on Scroll
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        if (headlineRef.current) {
+          gsap.fromTo(
+            headlineRef.current,
+            { scale: 0.92, opacity: 0.4 },
+            {
+              scale: 1,
+              opacity: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top 85%',
+                end: 'center center',
+                scrub: 1,
+                refreshPriority: 1,
+              },
+            }
+          )
+        }
+      })
+
+      // Dramatic Multi-Speed Opposing Card Parallax (Tablet/Desktop)
       mm.add(
         {
           isDesktopOrTablet: '(min-width: 768px)',
@@ -53,35 +86,66 @@ export default function ParallaxCTA({ onOpenWhatsApp }) {
           const { isDesktopOrTablet, noReduce } = context.conditions
           if (!isDesktopOrTablet || !noReduce) return
 
-          gsap.to('.parallax-left-card', {
-            y: -60,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1,
-              invalidateOnRefresh: true,
-            },
-          })
+          gsap.fromTo(
+            '.parallax-left-card',
+            { y: 100, rotate: -12 },
+            {
+              y: -100,
+              rotate: -4,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.2,
+                invalidateOnRefresh: true,
+                refreshPriority: 1,
+              },
+            }
+          )
 
-          gsap.to('.parallax-right-card', {
-            y: 60,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1,
-              invalidateOnRefresh: true,
-            },
-          })
+          gsap.fromTo(
+            '.parallax-right-card',
+            { y: -80, rotate: 10 },
+            {
+              y: 90,
+              rotate: 2,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.2,
+                invalidateOnRefresh: true,
+                refreshPriority: 1,
+              },
+            }
+          )
         }
       )
     }, sectionRef)
 
     return () => ctx.revert()
   }, [])
+
+  const canMagnetize = () => {
+    if (shouldReduceMotion || typeof window === 'undefined') return false
+    return window.matchMedia('(pointer: fine)').matches
+  }
+
+  const handleButtonMove = (e) => {
+    if (!canMagnetize() || !buttonRef.current) return
+    const rect = buttonRef.current.getBoundingClientRect()
+    const offsetX = e.clientX - (rect.left + rect.width / 2)
+    const offsetY = e.clientY - (rect.top + rect.height / 2)
+    rawX.set(offsetX * 0.22)
+    rawY.set(offsetY * 0.25)
+  }
+
+  const handleButtonLeave = () => {
+    rawX.set(0)
+    rawY.set(0)
+  }
 
   return (
     <section
@@ -99,7 +163,7 @@ export default function ParallaxCTA({ onOpenWhatsApp }) {
         }}
       />
 
-      {/* Floating Parallax Project Cards — Left Flank */}
+      {/* Floating Parallax Project Cards — Left & Right Flanks */}
       <div aria-hidden="true" className="hidden md:block pointer-events-none">
         {LEFT_CARDS.map((card) => (
           <div
@@ -119,7 +183,6 @@ export default function ParallaxCTA({ onOpenWhatsApp }) {
           </div>
         ))}
 
-        {/* Floating Parallax Project Cards — Right Flank */}
         {RIGHT_CARDS.map((card) => (
           <div
             key={card.title}
@@ -145,7 +208,10 @@ export default function ParallaxCTA({ onOpenWhatsApp }) {
           READY TO SCALE?
         </p>
 
-        <h2 className="font-['Archivo_Black'] uppercase text-4xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-tight mt-4">
+        <h2
+          ref={headlineRef}
+          className="font-['Archivo_Black'] uppercase text-4xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-tight mt-4 will-change-transform"
+        >
           LET&apos;S BUILD SOMETHING{' '}
           <span className="text-[#F2B705]">THAT WORKS.</span>
         </h2>
@@ -155,14 +221,22 @@ export default function ParallaxCTA({ onOpenWhatsApp }) {
           — no fluff, no bloated quotes.
         </p>
 
-        <button
+        <motion.button
+          ref={buttonRef}
           type="button"
           onClick={() => onOpenWhatsApp?.()}
-          className="cursor-pointer bg-[#B8252A] hover:bg-[#991B1F] text-white px-8 py-4 rounded-md font-semibold text-base mt-8 inline-flex items-center gap-2 transition-transform duration-200 hover:-translate-y-0.5 shadow-lg"
+          onPointerMove={handleButtonMove}
+          onPointerLeave={handleButtonLeave}
+          style={{
+            x: shouldReduceMotion ? 0 : magX,
+            y: shouldReduceMotion ? 0 : magY,
+          }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+          className="cursor-pointer bg-[#B8252A] hover:bg-[#991B1F] text-white px-8 py-4 rounded-md font-semibold text-base mt-8 inline-flex items-center gap-2 transition-colors duration-200 shadow-lg will-change-transform"
         >
           <span>Start Your Project</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </button>
+        </motion.button>
       </div>
     </section>
   )

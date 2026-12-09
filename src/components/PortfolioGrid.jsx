@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
   Activity,
+  ArrowRight,
   Building2,
   CalendarCheck,
   Mic,
@@ -14,12 +15,16 @@ import { PORTFOLIO_PROJECTS } from '../data/siteData'
 
 gsap.registerPlugin(ScrollTrigger)
 
-function ProjectPreviewFrame({ variant }) {
+function ProjectPreviewFrame({ variant, isHovered }) {
+  const innerZoomClass = isHovered ? 'scale-[1.08]' : 'scale-100'
+
   switch (variant) {
     case 'clinic':
       return (
-        <div className="h-52 rounded-xl overflow-hidden bg-[#F3F0EA] p-4 border border-black/5">
-          <div className="w-full h-full flex flex-col justify-between transition-transform duration-500 ease-out group-hover:scale-105">
+        <div className="relative h-52 rounded-xl overflow-hidden bg-[#F3F0EA] p-4 border border-black/5">
+          <div
+            className={`w-full h-full flex flex-col justify-between transition-transform duration-500 ease-out will-change-transform ${innerZoomClass}`}
+          >
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-bold uppercase tracking-widest text-[#B8252A]">
                 Clinic Portal
@@ -54,8 +59,10 @@ function ProjectPreviewFrame({ variant }) {
 
     case 'hospitality':
       return (
-        <div className="h-52 rounded-xl overflow-hidden bg-[#8B1A1F] p-4">
-          <div className="w-full h-full flex flex-col justify-between transition-transform duration-500 ease-out group-hover:scale-105">
+        <div className="relative h-52 rounded-xl overflow-hidden bg-[#8B1A1F] p-4">
+          <div
+            className={`w-full h-full flex flex-col justify-between transition-transform duration-500 ease-out will-change-transform ${innerZoomClass}`}
+          >
             <div className="flex items-center justify-between text-[10px] text-[#F5D78E]">
               <span className="inline-flex items-center gap-1 font-bold uppercase tracking-widest">
                 <Building2 className="w-3 h-3" aria-hidden="true" />
@@ -87,8 +94,10 @@ function ProjectPreviewFrame({ variant }) {
 
     case 'agritech':
       return (
-        <div className="h-52 rounded-xl overflow-hidden bg-[#0F2537] p-4">
-          <div className="w-full h-full flex items-center justify-between gap-3 transition-transform duration-500 ease-out group-hover:scale-105">
+        <div className="relative h-52 rounded-xl overflow-hidden bg-[#0F2537] p-4">
+          <div
+            className={`w-full h-full flex items-center justify-between gap-3 transition-transform duration-500 ease-out will-change-transform ${innerZoomClass}`}
+          >
             <div className="w-36 rounded-2xl border-2 border-slate-500/50 bg-[#07131D] p-2.5 shadow-xl mx-auto">
               <div className="mx-auto h-1 w-7 rounded-full bg-white/25 mb-2" />
               <div className="rounded-lg bg-[#13314A] p-2.5 space-y-2">
@@ -113,8 +122,10 @@ function ProjectPreviewFrame({ variant }) {
 
     case 'airquality':
       return (
-        <div className="h-52 rounded-xl overflow-hidden bg-[#9A3412] p-4">
-          <div className="w-full h-full flex flex-col justify-between transition-transform duration-500 ease-out group-hover:scale-105">
+        <div className="relative h-52 rounded-xl overflow-hidden bg-[#9A3412] p-4">
+          <div
+            className={`w-full h-full flex flex-col justify-between transition-transform duration-500 ease-out will-change-transform ${innerZoomClass}`}
+          >
             <div className="flex items-center justify-between text-[10px] text-amber-200">
               <span className="inline-flex items-center gap-1 font-bold uppercase tracking-widest">
                 <Activity className="w-3 h-3" aria-hidden="true" />
@@ -148,8 +159,10 @@ function ProjectPreviewFrame({ variant }) {
 
     case 'eventcraft':
       return (
-        <div className="h-52 rounded-xl overflow-hidden bg-[#D99B26] p-4">
-          <div className="w-full h-full flex items-center justify-center transition-transform duration-500 ease-out group-hover:scale-105">
+        <div className="relative h-52 rounded-xl overflow-hidden bg-[#D99B26] p-4">
+          <div
+            className={`w-full h-full flex items-center justify-center transition-transform duration-500 ease-out will-change-transform ${innerZoomClass}`}
+          >
             <div className="w-44 -rotate-3 rounded-2xl border-2 border-[#1C1917]/80 bg-[#FAF8F5] p-3 shadow-xl space-y-2">
               <div className="flex items-center justify-between text-[9px] font-bold text-[#1B3A63]">
                 <span className="inline-flex items-center gap-1">
@@ -179,8 +192,10 @@ function ProjectPreviewFrame({ variant }) {
     case 'beauty':
     default:
       return (
-        <div className="h-52 rounded-xl overflow-hidden bg-[#5C2D16] p-4">
-          <div className="w-full h-full flex flex-col justify-between transition-transform duration-500 ease-out group-hover:scale-105">
+        <div className="relative h-52 rounded-xl overflow-hidden bg-[#5C2D16] p-4">
+          <div
+            className={`w-full h-full flex flex-col justify-between transition-transform duration-500 ease-out will-change-transform ${innerZoomClass}`}
+          >
             <div className="flex items-center justify-between text-[10px] text-[#F5D78E]">
               <span className="inline-flex items-center gap-1 font-bold uppercase tracking-widest">
                 <Sparkles className="w-3 h-3" aria-hidden="true" />
@@ -205,9 +220,107 @@ function ProjectPreviewFrame({ variant }) {
   }
 }
 
-export default function PortfolioGrid() {
+function PortfolioTiltCard({ project }) {
   const shouldReduceMotion = useReducedMotion()
+  const cardRef = useRef(null)
+  const [hovered, setHovered] = useState(false)
+
+  const rawX = useMotionValue(0)
+  const rawY = useMotionValue(0)
+  const rotateX = useSpring(rawX, { stiffness: 260, damping: 24, mass: 0.5 })
+  const rotateY = useSpring(rawY, { stiffness: 260, damping: 24, mass: 0.5 })
+
+  const canTilt = () => {
+    if (shouldReduceMotion || typeof window === 'undefined') return false
+    return window.matchMedia('(pointer: fine)').matches
+  }
+
+  const handlePointerMove = (e) => {
+    if (!canTilt() || !cardRef.current) return
+    const rect = cardRef.current.getBoundingClientRect()
+    const px = (e.clientX - rect.left) / rect.width
+    const py = (e.clientY - rect.top) / rect.height
+    rawY.set((px - 0.5) * 14) // ±7 deg
+    rawX.set((0.5 - py) * 14) // ±7 deg
+  }
+
+  const handlePointerEnter = () => {
+    setHovered(true)
+  }
+
+  const handlePointerLeave = () => {
+    setHovered(false)
+    rawX.set(0)
+    rawY.set(0)
+  }
+
+  return (
+    <div style={{ perspective: 1100 }} className="h-full">
+      <motion.article
+        ref={cardRef}
+        onPointerMove={handlePointerMove}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
+        style={{
+          rotateX: shouldReduceMotion ? 0 : rotateX,
+          rotateY: shouldReduceMotion ? 0 : rotateY,
+          transformStyle: 'preserve-3d',
+        }}
+        className="group relative h-full rounded-2xl border border-[#E5DFD3] bg-white p-5 flex flex-col justify-between shadow-xs hover:border-[#1B3A63]/40 hover:shadow-[0_20px_48px_rgba(27,58,99,0.12)] transition-shadow duration-300 will-change-transform"
+      >
+        <div>
+          <div className="relative">
+            <ProjectPreviewFrame variant={project.variant} isHovered={hovered} />
+
+            {/* Floating "View Case →" Pill Badge */}
+            <motion.div
+              initial={false}
+              animate={
+                hovered && !shouldReduceMotion
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: 8, scale: 0.94 }
+              }
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              className="pointer-events-none absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#1B3A63] text-white px-3 py-1.5 text-[11px] font-semibold shadow-lg"
+            >
+              <span>View Case</span>
+              <ArrowRight className="w-3 h-3" aria-hidden="true" />
+            </motion.div>
+          </div>
+
+          <div className="mt-5">
+            <span className="inline-block bg-[#1B3A63]/8 text-[#1B3A63] px-2.5 py-1 rounded-md text-[11px] font-semibold">
+              {project.category}
+            </span>
+
+            <h3 className="font-heading text-xl font-bold text-[#1B3A63] mt-3 leading-snug">
+              {project.title}
+            </h3>
+
+            <p className="text-sm text-slate-600 leading-relaxed mt-1.5">
+              {project.summary}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5 pt-4 border-t border-[#E5DFD3] flex flex-wrap gap-1.5">
+          {project.stack.map((tech) => (
+            <span
+              key={tech}
+              className="px-2.5 py-1 rounded-md bg-[#FAF8F5] border border-[#E5DFD3] text-[11px] font-medium text-[#1B3A63]"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </motion.article>
+    </div>
+  )
+}
+
+export default function PortfolioGrid() {
   const sectionRef = useRef(null)
+  const headingWrapRef = useRef(null)
   const gridRef = useRef(null)
 
   useEffect(() => {
@@ -217,21 +330,46 @@ export default function PortfolioGrid() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const headingLines = gsap.utils.toArray(
+          '.portfolio-heading-line',
+          headingWrapRef.current
+        )
+        if (headingLines.length > 0) {
+          gsap.fromTo(
+            headingLines,
+            { yPercent: 100 },
+            {
+              yPercent: 0,
+              duration: 0.75,
+              stagger: 0.08,
+              ease: 'power4.out',
+              scrollTrigger: {
+                trigger: headingWrapRef.current,
+                start: 'top 86%',
+                once: true,
+                refreshPriority: 3,
+              },
+            }
+          )
+        }
+
         const cards = gsap.utils.toArray('.portfolio-card-reveal', gridRef.current)
         if (cards.length > 0) {
           gsap.fromTo(
             cards,
-            { y: 50, opacity: 0 },
+            { y: 80, scale: 0.94, opacity: 0 },
             {
               y: 0,
+              scale: 1,
               opacity: 1,
-              duration: 0.65,
-              stagger: 0.1,
+              duration: 0.75,
+              stagger: 0.12,
               ease: 'power3.out',
               scrollTrigger: {
                 trigger: gridRef.current,
                 start: 'top 82%',
                 once: true,
+                refreshPriority: 3,
               },
             }
           )
@@ -249,18 +387,26 @@ export default function PortfolioGrid() {
       className="py-20 sm:py-24 bg-[#FAF8F5] border-b border-[#E5DFD3]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B8252A]">
-            SELECTED WORK
-          </p>
-          <h2 className="font-['Archivo_Black'] uppercase text-4xl sm:text-5xl text-[#1B3A63] leading-[1.08] tracking-tight mt-3">
-            PROJECTS WE&apos;VE <span className="text-[#B8252A]">BUILT.</span>
+        {/* Section Header with Mask-Slide Reveal */}
+        <div ref={headingWrapRef} className="max-w-3xl">
+          <div className="overflow-hidden">
+            <p className="portfolio-heading-line text-xs font-bold uppercase tracking-[0.2em] text-[#B8252A]">
+              SELECTED WORK
+            </p>
+          </div>
+
+          <h2 className="font-['Archivo_Black'] uppercase text-4xl sm:text-5xl text-[#1B3A63] leading-[1.08] tracking-tight mt-3 overflow-hidden">
+            <span className="portfolio-heading-line block">
+              PROJECTS WE&apos;VE <span className="text-[#B8252A]">BUILT.</span>
+            </span>
           </h2>
-          <p className="text-slate-600 text-base sm:text-lg mt-4 max-w-2xl leading-relaxed">
-            Websites, custom dashboards, mobile apps, and AI systems engineered
-            for real businesses.
-          </p>
+
+          <div className="overflow-hidden mt-4">
+            <p className="portfolio-heading-line text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed">
+              Websites, custom dashboards, mobile apps, and AI systems
+              engineered for real businesses.
+            </p>
+          </div>
         </div>
 
         {/* 3-Column Studio Card Grid */}
@@ -270,40 +416,7 @@ export default function PortfolioGrid() {
         >
           {PORTFOLIO_PROJECTS.map((project) => (
             <div key={project.id} className="portfolio-card-reveal h-full">
-              <motion.article
-                whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-                transition={{ duration: 0.2, ease: 'easeOut' }}
-                className="group h-full rounded-2xl border border-[#E5DFD3] bg-white p-5 flex flex-col justify-between shadow-xs hover:border-[#1B3A63]/40 hover:shadow-[0_18px_40px_rgba(27,58,99,0.08)] transition-all duration-200"
-              >
-                <div>
-                  <ProjectPreviewFrame variant={project.variant} />
-
-                  <div className="mt-5">
-                    <span className="inline-block bg-[#1B3A63]/8 text-[#1B3A63] px-2.5 py-1 rounded-md text-[11px] font-semibold">
-                      {project.category}
-                    </span>
-
-                    <h3 className="font-heading text-xl font-bold text-[#1B3A63] mt-3 leading-snug">
-                      {project.title}
-                    </h3>
-
-                    <p className="text-sm text-slate-600 leading-relaxed mt-1.5">
-                      {project.summary}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-[#E5DFD3] flex flex-wrap gap-1.5">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 rounded-md bg-[#FAF8F5] border border-[#E5DFD3] text-[11px] font-medium text-[#1B3A63]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </motion.article>
+              <PortfolioTiltCard project={project} />
             </div>
           ))}
         </div>

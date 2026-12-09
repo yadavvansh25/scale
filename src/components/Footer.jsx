@@ -1,4 +1,48 @@
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
+
+const SCALE_LETTERS = ['S', 'C', 'A', 'L', 'E']
+
 export default function Footer({ onScrollTo, onOpenWhatsApp }) {
+  const footerRef = useRef(null)
+  const wordmarkRef = useRef(null)
+
+  useEffect(() => {
+    const footer = footerRef.current
+    const wordmark = wordmarkRef.current
+    if (!footer || !wordmark) return undefined
+
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia()
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const letters = gsap.utils.toArray('.footer-scale-letter', wordmark)
+        if (letters.length > 0) {
+          gsap.fromTo(
+            letters,
+            { yPercent: 110 },
+            {
+              yPercent: 0,
+              duration: 0.85,
+              stagger: 0.08,
+              ease: 'power4.out',
+              scrollTrigger: {
+                trigger: wordmark,
+                start: 'top 92%',
+                once: true,
+                refreshPriority: 0,
+              },
+            }
+          )
+        }
+      })
+    }, footerRef)
+
+    return () => ctx.revert()
+  }, [])
+
   const handleAnchor = (e, href) => {
     e.preventDefault()
     if (href === '#contact') {
@@ -9,7 +53,10 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
   }
 
   return (
-    <footer className="bg-[#FAF8F5] pt-20 pb-8 border-t border-[#E5DFD3] overflow-hidden">
+    <footer
+      ref={footerRef}
+      className="bg-[#FAF8F5] pt-20 pb-8 border-t border-[#E5DFD3] overflow-hidden"
+    >
       {/* 4-Column Navigation Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-10 max-w-7xl mx-auto px-6">
         <div>
@@ -213,22 +260,32 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
         </div>
       </div>
 
-      {/* Giant Full-Width Cutout "SCALE" Wordmark */}
+      {/* Giant Letter-by-Letter Cutout "SCALE" Wordmark */}
       <div
+        ref={wordmarkRef}
         aria-hidden="true"
-        className="font-['Archivo_Black'] uppercase text-[clamp(5rem,22vw,18rem)] leading-[0.82] tracking-tighter text-center select-none mt-10 px-2"
-        style={{
-          color: 'transparent',
-          backgroundClip: 'text',
-          WebkitBackgroundClip: 'text',
-          backgroundImage:
-            "linear-gradient(125deg, rgba(27, 58, 99, 0.92) 0%, rgba(184, 37, 42, 0.88) 52%, rgba(27, 58, 99, 0.95) 100%), url('/hero-bg.avif')",
-          backgroundBlendMode: 'multiply',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
+        className="overflow-hidden mt-10 px-2"
       >
-        SCALE
+        <div className="font-['Archivo_Black'] uppercase text-[clamp(5rem,22vw,18rem)] leading-[0.86] tracking-tighter text-center select-none flex justify-center">
+          {SCALE_LETTERS.map((letter, idx) => (
+            <span
+              key={`${letter}-${idx}`}
+              className="footer-scale-letter inline-block will-change-transform"
+              style={{
+                color: 'transparent',
+                backgroundClip: 'text',
+                WebkitBackgroundClip: 'text',
+                backgroundImage:
+                  "linear-gradient(125deg, rgba(27, 58, 99, 0.92) 0%, rgba(184, 37, 42, 0.88) 52%, rgba(27, 58, 99, 0.95) 100%), url('/hero-bg.avif')",
+                backgroundBlendMode: 'multiply',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }}
+            >
+              {letter}
+            </span>
+          ))}
+        </div>
       </div>
     </footer>
   )

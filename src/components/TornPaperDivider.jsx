@@ -28,6 +28,7 @@ export default function TornPaperDivider({ triggerRef }) {
             end: '+=250',
             scrub: true,
             invalidateOnRefresh: true,
+            refreshPriority: 9,
           },
         })
       })

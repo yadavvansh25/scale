@@ -24,8 +24,29 @@ function ScaleStudio() {
       '(prefers-reduced-motion: reduce)'
     ).matches
 
+    let refreshTimer = null
+    const triggerRefresh = () => {
+      if (refreshTimer) clearTimeout(refreshTimer)
+      refreshTimer = setTimeout(() => {
+        ScrollTrigger.refresh()
+      }, 150)
+    }
+
+    const resizeObserver = new ResizeObserver(triggerRefresh)
+    resizeObserver.observe(document.body)
+
+    const onLoad = () => ScrollTrigger.refresh()
+    window.addEventListener('load', onLoad)
+    document.fonts?.ready.then(() => {
+      ScrollTrigger.refresh()
+    })
+
     if (prefersReducedMotion) {
-      return undefined
+      return () => {
+        if (refreshTimer) clearTimeout(refreshTimer)
+        resizeObserver.disconnect()
+        window.removeEventListener('load', onLoad)
+      }
     }
 
     const lenis = new Lenis({
@@ -51,6 +72,9 @@ function ScaleStudio() {
 
     return () => {
       cancelAnimationFrame(rafRefresh)
+      if (refreshTimer) clearTimeout(refreshTimer)
+      resizeObserver.disconnect()
+      window.removeEventListener('load', onLoad)
       gsap.ticker.remove(updateLenis)
       lenis.destroy()
       lenisRef.current = null
