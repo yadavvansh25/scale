@@ -125,7 +125,7 @@ export default function Founder() {
     const stepSequence = (_time, deltaTimeMs) => {
       if (isDisposed) return
       const dt = Math.min(0.05, (deltaTimeMs || 16.67) / 1000)
-      const damping = 1 - Math.exp(-dt * 24)
+      const damping = 1 - Math.exp(-dt * 8.5)
       const diff = targetFrame - playhead.frame
 
       if (Math.abs(diff) > 0.05) {
@@ -161,10 +161,10 @@ export default function Founder() {
           scrollTrigger: {
             trigger: pinWrap,
             start: 'top top',
-            end: '+=2200',
+            end: '+=1750',
             pin: true,
             pinSpacing: true,
-            scrub: 0.7,
+            scrub: 0.45,
             invalidateOnRefresh: true,
             refreshPriority: 2,
           },
