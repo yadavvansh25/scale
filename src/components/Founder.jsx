@@ -11,8 +11,6 @@ const SEQUENCE_CONFIG = {
     `/founder-frames/ezgif-frame-${String(index).padStart(3, '0')}.jpg`,
 }
 
-const FOUNDER_PILLARS = ['Clean Engineering', 'Fast Delivery', 'Revenue First']
-
 function drawFrameCover(canvas, img) {
   if (!canvas || !img || !img.complete || img.naturalWidth === 0) return
   const ctx = canvas.getContext('2d')
@@ -37,16 +35,12 @@ function drawFrameCover(canvas, img) {
 
 export default function Founder() {
   const sectionRef = useRef(null)
-  const textColRef = useRef(null)
-  const cardWrapRef = useRef(null)
   const canvasRef = useRef(null)
-  const sigPathRef = useRef(null)
 
   useEffect(() => {
     const section = sectionRef.current
     const canvas = canvasRef.current
-    const cardWrap = cardWrapRef.current
-    if (!section || !canvas || !cardWrap) return undefined
+    if (!section || !canvas) return undefined
 
     let isDisposed = false
     const total = SEQUENCE_CONFIG.totalFrames
@@ -76,8 +70,8 @@ export default function Founder() {
     }
 
     const syncCanvasSize = () => {
-      if (!cardWrap || !canvas) return
-      const rect = cardWrap.getBoundingClientRect()
+      if (!section || !canvas) return
+      const rect = section.getBoundingClientRect()
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       const nextW = Math.max(1, Math.round(rect.width * dpr))
       const nextH = Math.max(1, Math.round(rect.height * dpr))
@@ -91,9 +85,9 @@ export default function Founder() {
 
     syncCanvasSize()
     const resizeObserver = new ResizeObserver(syncCanvasSize)
-    resizeObserver.observe(cardWrap)
+    resizeObserver.observe(section)
 
-    // Preload JPG image sequence (1-based frame_001..frame_N)
+    // Preload JPG image sequence (ezgif-frame-001.jpg .. ezgif-frame-107.jpg)
     for (let i = 0; i < total; i++) {
       const img = new Image()
       img.decoding = 'async'
@@ -135,29 +129,12 @@ export default function Founder() {
       const mm = gsap.matchMedia()
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // 1. Curtain Wipe Reveal on Sequence Card
-        gsap.fromTo(
-          cardWrap,
-          { clipPath: 'inset(100% 0% 0% 0%)' },
-          {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            duration: 1.0,
-            ease: 'power4.inOut',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 78%',
-              once: true,
-              refreshPriority: 2,
-            },
-          }
-        )
-
-        // 2. Scroll-Scrubbed 20 FPS Image-Sequence Playhead
         ScrollTrigger.create({
           trigger: section,
-          start: 'top 82%',
-          end: 'bottom 20%',
+          start: 'top bottom',
+          end: 'bottom top',
           scrub: true,
+          invalidateOnRefresh: true,
           refreshPriority: 2,
           onUpdate: (self) => {
             targetFrame = Math.round(self.progress * (total - 1))
@@ -165,54 +142,14 @@ export default function Founder() {
         })
 
         gsap.ticker.add(stepSequence)
-
-        // 3. Line-by-Line Leadership Text Stagger
-        const lines = gsap.utils.toArray('.founder-line', textColRef.current)
-        if (lines.length > 0) {
-          gsap.fromTo(
-            lines,
-            { y: 32, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.7,
-              stagger: 0.1,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: section,
-                start: 'top 78%',
-                once: true,
-                refreshPriority: 2,
-              },
-            }
-          )
-        }
-
-        // 4. SVG Signature Draw-On Effect
-        if (sigPathRef.current) {
-          const totalLength = sigPathRef.current.getTotalLength()
-          gsap.set(sigPathRef.current, {
-            strokeDasharray: totalLength,
-            strokeDashoffset: totalLength,
-          })
-          gsap.to(sigPathRef.current, {
-            strokeDashoffset: 0,
-            duration: 1.25,
-            delay: 0.3,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 74%',
-              once: true,
-              refreshPriority: 2,
-            },
-          })
-        }
       })
     }, sectionRef)
 
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh())
+
     return () => {
       isDisposed = true
+      cancelAnimationFrame(raf)
       gsap.ticker.remove(stepSequence)
       resizeObserver.disconnect()
       ctx.revert()
@@ -221,92 +158,20 @@ export default function Founder() {
 
   return (
     <section
-      id="founder"
+      id="founders"
       ref={sectionRef}
-      className="py-24 bg-white border-t border-[#E5DFD3]"
+      className="w-full h-svh min-h-svh relative overflow-hidden bg-black"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Left Editorial Leadership Column */}
-        <div ref={textColRef} className="lg:col-span-7">
-          <p className="founder-line text-xs font-bold uppercase tracking-[0.2em] text-[#B8252A]">
-            LEADERSHIP · SCALE
-          </p>
-
-          <div className="mt-4 space-y-4">
-            {/* Founder Block */}
-            <div className="founder-line">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#B8252A]">
-                FOUNDER
-              </p>
-              <h2 className="font-['Archivo_Black'] uppercase text-4xl sm:text-5xl text-[#1B3A63] leading-[1.05] tracking-tight mt-1">
-                UTSAV TRIPATHI
-              </h2>
-            </div>
-
-            {/* Co-Founder Block */}
-            <div className="founder-line">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#1B3A63]/70">
-                CO-FOUNDER
-              </p>
-              <h3 className="font-['Archivo_Black'] uppercase text-3xl sm:text-4xl text-[#1B3A63] leading-[1.05] tracking-tight mt-1">
-                VANSH YADAV
-              </h3>
-            </div>
-          </div>
-
-          <blockquote className="founder-line text-xl sm:text-2xl text-[#2C251D] font-medium leading-relaxed mt-6 max-w-2xl">
-            “We believe your website and software should be your hardest-working
-            salesperson — not just an online brochure.”
-          </blockquote>
-
-          <div className="founder-line flex flex-wrap gap-3 mt-8">
-            {FOUNDER_PILLARS.map((pillar) => (
-              <span
-                key={pillar}
-                className="bg-[#FAF8F5] border border-[#E5DFD3] text-[#1B3A63] px-4 py-2 rounded-md text-sm font-semibold"
-              >
-                {pillar}
-              </span>
-            ))}
-          </div>
-
-          {/* Dual Credit + Animated SVG Signature Stroke */}
-          <div className="founder-line mt-8 flex flex-wrap items-center gap-4">
-            <svg
-              viewBox="0 0 260 56"
-              fill="none"
-              aria-hidden="true"
-              className="w-44 sm:w-52 h-11 text-[#1B3A63]"
-            >
-              <path
-                ref={sigPathRef}
-                d="M12 16 C18 32 23 44 27 46 C31 48 41 18 52 10 C55 24 53 38 56 42 C60 46 68 30 75 28 C82 26 82 39 88 39 C95 39 101 25 108 26 C113 27 113 38 118 38 C124 38 130 25 137 26 C144 27 143 39 150 38 C158 37 166 13 172 10 C176 22 174 37 179 38 C185 39 194 25 202 27 C209 29 211 39 219 37 C227 35 236 27 248 28"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#475569]">
-              Utsav Tripathi · Vansh Yadav
-            </span>
-          </div>
-        </div>
-
-        {/* Right Scroll-Scrubbed 20 FPS Image-Sequence Canvas Card */}
-        <div className="lg:col-span-5">
-          <div
-            ref={cardWrapRef}
-            className="rounded-2xl overflow-hidden bg-[#FAF8F5] border border-[#E5DFD3] shadow-xl aspect-[4/5] relative will-change-transform"
-          >
-            <canvas
-              ref={canvasRef}
-              aria-label="SCALE founders leadership showcase sequence"
-              className="w-full h-full block"
-            />
-          </div>
-        </div>
-      </div>
+      <div
+        id="founder"
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 h-px w-px"
+      />
+      <canvas
+        ref={canvasRef}
+        aria-label="SCALE founders leadership showcase sequence"
+        className="w-full h-full block"
+      />
     </section>
   )
 }
