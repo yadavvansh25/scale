@@ -153,7 +153,7 @@ export default function ParallaxCTA({ onOpenWhatsApp }) {
             className={`parallax-left-card absolute w-44 lg:w-52 aspect-[3/4] rounded-2xl p-1.5 shadow-2xl border border-white/15 will-change-transform ${pos}`}
           >
             <img
-              src={project.coverImage}
+              src={project.portraitCover}
               alt=""
               loading="lazy"
               decoding="async"
@@ -169,7 +169,7 @@ export default function ParallaxCTA({ onOpenWhatsApp }) {
             className={`parallax-right-card absolute w-44 lg:w-52 aspect-[3/4] rounded-2xl p-1.5 shadow-2xl border border-white/15 will-change-transform ${pos}`}
           >
             <img
-              src={project.coverImage}
+              src={project.portraitCover}
               alt=""
               loading="lazy"
               decoding="async"

@@ -88,6 +88,7 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
   {
     cards = [],
     depth = 5,
+    aspect = 16 / 9,
     onActiveChange,
     onInspectActive,
     className,
@@ -327,21 +328,22 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
       {/* 3D Perspective Stage */}
       <div
         ref={stageRef}
-        className="relative mx-auto w-full h-[470px] sm:h-[530px] lg:h-[570px] flex items-center justify-center overflow-hidden rounded-3xl border border-[#E5DFD3] bg-[#F3EFE6]/75"
+        className="relative mx-auto w-full h-[410px] sm:h-[490px] lg:h-[550px] flex items-center justify-center overflow-hidden rounded-3xl border border-[#E5DFD3] bg-[#F3EFE6]/75"
         style={{
-          perspective: '1300px',
-          perspectiveOrigin: '50% 42%',
+          perspective: '1400px',
+          perspectiveOrigin: '50% 44%',
         }}
       >
         {/* Subtle Editorial Floor Shadow & Horizon */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#E5DFD3]/70 via-[#E5DFD3]/20 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#E5DFD3]/70 via-[#E5DFD3]/20 to-transparent"
         />
 
-        {/* Deck Stack Anchor */}
+        {/* Deck Stack Anchor (sized for 16:9 landscape covers) */}
         <div
-          className="relative w-[240px] sm:w-[270px] lg:w-[290px] aspect-[3/4] -mt-8 sm:-mt-10 [transform-style:preserve-3d]"
+          style={{ aspectRatio: String(aspect) }}
+          className="relative w-[290px] sm:w-[460px] lg:w-[580px] -mt-6 sm:-mt-8 [transform-style:preserve-3d]"
         >
           {slots.map(({ poolSlot, card, virtualIndex }) => (
             <div

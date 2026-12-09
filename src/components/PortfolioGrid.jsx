@@ -62,70 +62,70 @@ function ProjectPreviewModal({ project, onClose }) {
         }
         transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl rounded-2xl bg-white border border-[#E5DFD3] shadow-2xl overflow-hidden my-auto"
+        className="relative w-full max-w-3xl rounded-2xl bg-white border border-[#E5DFD3] shadow-2xl overflow-hidden my-auto"
       >
         <button
           ref={closeBtnRef}
           type="button"
           onClick={onClose}
           aria-label="Close project preview"
-          className="cursor-pointer absolute top-4 right-4 z-20 h-9 w-9 rounded-lg bg-[#FAF8F5] border border-[#E5DFD3] text-[#1B3A63] hover:bg-[#1B3A63] hover:text-white flex items-center justify-center transition-colors"
+          className="cursor-pointer absolute top-4 right-4 z-20 h-9 w-9 rounded-lg bg-white/95 border border-[#E5DFD3] text-[#1B3A63] hover:bg-[#1B3A63] hover:text-white flex items-center justify-center transition-colors shadow-sm"
         >
           <X className="w-4 h-4" aria-hidden="true" />
         </button>
 
-        <div className="grid grid-cols-1 md:grid-cols-12">
-          {/* Left Side: Full High-Res 3:4 Studio Cover Image */}
-          <div
-            style={{ backgroundColor: project.cardBg }}
-            className="md:col-span-5 p-5 sm:p-6 flex items-center justify-center"
-          >
-            <div className="w-full max-w-[300px] md:max-w-none aspect-[3/4] rounded-xl overflow-hidden shadow-xl">
-              <img
-                src={project.coverImage}
-                alt={project.title}
-                className="w-full h-full object-cover block"
-              />
-            </div>
+        {/* Top: Full High-Res 16:9 Landscape Studio Cover */}
+        <div
+          style={{ backgroundColor: project.cardBg }}
+          className="p-4 sm:p-6 border-b border-[#E5DFD3]"
+        >
+          <div className="w-full aspect-video rounded-xl overflow-hidden shadow-xl">
+            <img
+              src={project.landscapeCover}
+              alt={project.title}
+              className="w-full h-full object-cover block"
+            />
           </div>
+        </div>
 
-          {/* Right Side: Project Details, Motion Style, Metrics, Stack & CTA */}
-          <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6">
-            <div className="space-y-5">
-              <div className="pr-10">
-                <span className="inline-block bg-[#1B3A63]/8 text-[#1B3A63] px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider">
-                  {project.category} · {project.filterGroup}
-                </span>
-                <h3
-                  id="modal-project-title"
-                  className="font-['Archivo_Black'] uppercase text-2xl sm:text-3xl text-[#1B3A63] mt-3 tracking-tight leading-tight"
-                >
-                  {project.title}
-                </h3>
-              </div>
+        {/* Bottom: Project Details, Motion Style, Metrics, Stack & CTA */}
+        <div className="p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div className="space-y-5">
+            <div>
+              <span className="inline-block bg-[#1B3A63]/8 text-[#1B3A63] px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider">
+                {project.category} · {project.filterGroup}
+              </span>
+              <h3
+                id="modal-project-title"
+                className="font-['Archivo_Black'] uppercase text-2xl sm:text-3xl text-[#1B3A63] mt-3 tracking-tight leading-tight"
+              >
+                {project.title}
+              </h3>
+            </div>
 
-              {/* Motion Style Highlight */}
-              <div className="rounded-xl bg-[#FAF8F5] border border-[#E5DFD3] p-4 flex items-start gap-3">
-                <Sparkles
-                  className="w-5 h-5 text-[#B8252A] shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <div>
-                  <div className="text-[11px] font-bold uppercase tracking-widest text-[#B8252A]">
-                    3D &amp; Scroll Motion Architecture
-                  </div>
-                  <div className="text-sm font-semibold text-[#1B3A63] mt-0.5">
-                    {project.motionStyle}
-                  </div>
+            {/* Motion Style Highlight */}
+            <div className="rounded-xl bg-[#FAF8F5] border border-[#E5DFD3] p-4 flex items-start gap-3">
+              <Sparkles
+                className="w-5 h-5 text-[#B8252A] shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-widest text-[#B8252A]">
+                  3D &amp; Scroll Motion Architecture
+                </div>
+                <div className="text-sm font-semibold text-[#1B3A63] mt-0.5">
+                  {project.motionStyle}
                 </div>
               </div>
+            </div>
 
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                {project.description}
-              </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              {project.description}
+            </p>
 
-              {/* Key Metrics */}
-              <div className="grid grid-cols-2 gap-3 pt-2">
+            {/* Key Metrics & Tech Stack */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div className="grid grid-cols-2 gap-3">
                 {project.metrics.map((metric) => (
                   <div
                     key={metric.label}
@@ -141,7 +141,6 @@ function ProjectPreviewModal({ project, onClose }) {
                 ))}
               </div>
 
-              {/* Tech Stack */}
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-2">
                   Tech Stack
@@ -158,30 +157,30 @@ function ProjectPreviewModal({ project, onClose }) {
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Action CTA */}
-            <div className="pt-4 border-t border-[#E5DFD3] flex flex-wrap items-center justify-between gap-3">
-              <a
-                href={whatsAppHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 bg-[#1B3A63] hover:bg-[#132B4A] text-white px-6 py-3 rounded-md text-sm font-semibold transition-colors shadow-sm"
-              >
-                <span>Build Something Similar</span>
-                <ArrowRight
-                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </a>
+          {/* Action CTA */}
+          <div className="pt-4 border-t border-[#E5DFD3] flex flex-wrap items-center justify-between gap-3">
+            <a
+              href={whatsAppHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 bg-[#1B3A63] hover:bg-[#132B4A] text-white px-6 py-3 rounded-md text-sm font-semibold transition-colors shadow-sm"
+            >
+              <span>Build Something Similar</span>
+              <ArrowRight
+                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </a>
 
-              <button
-                type="button"
-                onClick={onClose}
-                className="cursor-pointer px-4 py-2.5 rounded-md border border-[#E5DFD3] text-sm font-semibold text-[#475569] hover:text-[#1B3A63] hover:bg-[#FAF8F5] transition-colors"
-              >
-                Close
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="cursor-pointer px-4 py-2.5 rounded-md border border-[#E5DFD3] text-sm font-semibold text-[#475569] hover:text-[#1B3A63] hover:bg-[#FAF8F5] transition-colors"
+            >
+              Close
+            </button>
           </div>
         </div>
       </motion.div>
@@ -207,7 +206,7 @@ export default function PortfolioGrid({ onScrollTo }) {
   const deckCards = useMemo(
     () =>
       filteredProjects.map((project) => ({
-        src: project.coverImage,
+        src: project.landscapeCover,
         alt: `${project.title} — ${project.category}`,
       })),
     [filteredProjects]
@@ -352,6 +351,7 @@ export default function PortfolioGrid({ onScrollTo }) {
             ref={deckRef}
             cards={deckCards}
             depth={5}
+            aspect={16 / 9}
             onActiveChange={setActiveIndex}
             onInspectActive={handleInspectActive}
           />

@@ -16,7 +16,7 @@ function HeroCollageCard({ project }) {
       className="aspect-[3/4] rounded-2xl overflow-hidden shadow-lg relative group"
     >
       <img
-        src={project.coverImage}
+        src={project.portraitCover}
         alt={project.title}
         loading="eager"
         decoding="async"
