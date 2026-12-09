@@ -262,6 +262,12 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
 
   const handlePointerDown = (e) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return
+    if (
+      e.target instanceof Element &&
+      e.target.closest('a, button, input, select, textarea, [data-no-drag]')
+    ) {
+      return
+    }
     lastClickDraggedRef.current = false
     dragRef.current = {
       pointerType: e.pointerType,
@@ -373,13 +379,13 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
         )}
       >
         {/* Top Overlay Slot (e.g., Counter + Drag/Scroll Pill) */}
-        <div className="relative z-30 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 shrink-0">
+        <div className="pointer-events-auto relative z-50 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 shrink-0">
           {topSlot}
         </div>
 
-        {/* Center 3D Perspective Deck */}
+        {/* Center 3D Perspective Deck (isolated z-10 so card zIndex never overlaps HUD controls) */}
         <div
-          className="relative flex-1 flex items-center justify-center w-full"
+          className="relative z-10 flex-1 flex items-center justify-center w-full"
           style={{
             perspective: '1500px',
             perspectiveOrigin: '50% 44%',
@@ -428,8 +434,8 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
           </div>
         </div>
 
-        {/* Bottom HUD Slot (Active Project Details, Prev/Next, Inspect, Scroll Cue) */}
-        <div className="relative z-30 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 shrink-0">
+        {/* Bottom HUD Slot (Active Project Details, Prev/Next, Inspect, Visit Website, Scroll Cue) */}
+        <div className="pointer-events-auto relative z-50 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 shrink-0">
           {bottomSlot}
         </div>
       </div>

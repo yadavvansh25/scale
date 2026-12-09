@@ -248,7 +248,10 @@ export default function CaseStudyHorizontal({ onOpenWhatsApp }) {
                         href="https://skin-one-clinic.vercel.app"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white/90 hover:text-white text-xs font-medium transition-colors truncate"
+                        onPointerDown={(e) => e.stopPropagation()}
+                        onMouseDown={(e) => e.stopPropagation()}
+                        onClick={(e) => e.stopPropagation()}
+                        className="pointer-events-auto relative z-50 cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white/90 hover:text-white text-xs font-medium transition-colors truncate"
                       >
                         <span className="truncate">skin-one-clinic.vercel.app</span>
                         <ExternalLink className="w-3 h-3 shrink-0 opacity-80" aria-hidden="true" />
@@ -356,7 +359,10 @@ export default function CaseStudyHorizontal({ onOpenWhatsApp }) {
                       href="https://skin-one-clinic.vercel.app"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 border border-[#1B3A63] text-[#1B3A63] hover:bg-[#1B3A63] hover:text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-colors"
+                      onPointerDown={(e) => e.stopPropagation()}
+                      onMouseDown={(e) => e.stopPropagation()}
+                      onClick={(e) => e.stopPropagation()}
+                      className="pointer-events-auto relative z-50 cursor-pointer inline-flex items-center gap-1.5 border border-[#1B3A63] text-[#1B3A63] hover:bg-[#1B3A63] hover:text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-colors"
                     >
                       <span>Visit Website</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

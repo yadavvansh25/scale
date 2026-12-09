@@ -168,7 +168,10 @@ function ProjectPreviewModal({ project, onClose }) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 bg-[#1B3A63] hover:bg-[#B8252A] text-white px-5 py-3 rounded-full text-sm font-semibold transition-colors shadow-sm"
+                  onPointerDown={(e) => e.stopPropagation()}
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={(e) => e.stopPropagation()}
+                  className="pointer-events-auto relative z-50 cursor-pointer group inline-flex items-center gap-2 bg-[#1B3A63] hover:bg-[#B8252A] text-white px-5 py-3 rounded-full text-sm font-semibold transition-colors shadow-sm"
                 >
                   <span>Visit Live Website</span>
                   <ArrowUpRight
@@ -327,8 +330,10 @@ export default function PortfolioGrid({ onScrollTo }) {
   const bottomSlot = (
     <div
       aria-live="polite"
+      data-no-drag="true"
       onPointerDown={(e) => e.stopPropagation()}
-      className="rounded-2xl border border-[#E5DFD3] bg-white/95 backdrop-blur-sm p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+      onMouseDown={(e) => e.stopPropagation()}
+      className="pointer-events-auto relative z-50 rounded-2xl border border-[#E5DFD3] bg-white/95 backdrop-blur-sm p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4"
     >
       <div className="space-y-1 max-w-2xl">
         <div className="flex flex-wrap items-center gap-2">
@@ -387,8 +392,9 @@ export default function PortfolioGrid({ onScrollTo }) {
             target="_blank"
             rel="noopener noreferrer"
             onPointerDown={(e) => e.stopPropagation()}
+            onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#1B3A63] text-white hover:bg-[#B8252A] transition rounded-full px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs"
+            className="pointer-events-auto relative z-50 cursor-pointer bg-[#1B3A63] text-white hover:bg-[#B8252A] transition rounded-full px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs"
           >
             <span>Visit Website</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
