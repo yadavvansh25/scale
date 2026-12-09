@@ -250,7 +250,6 @@ export default function PortfolioGrid({ onScrollTo }) {
     return () => ctx.revert()
   }, [])
 
-  // Reset active card index and refresh ScrollTrigger on filter change
   const handleSelectFilter = (group) => {
     setActiveFilter(group)
     setActiveIndex(0)
@@ -283,15 +282,112 @@ export default function PortfolioGrid({ onScrollTo }) {
   const formattedCount = `${String(activeIndex + 1).padStart(2, '0')} / ${String(
     filteredProjects.length
   ).padStart(2, '0')}`
+  const isNearEnd = activeIndex >= Math.max(0, filteredProjects.length - 1)
+
+  const topSlot = (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="inline-flex items-center gap-2 rounded-full bg-white/90 backdrop-blur-sm border border-[#E5DFD3] px-3.5 py-1.5 text-xs font-semibold text-[#1B3A63] shadow-2xs">
+        <span className="font-mono font-bold text-[#B8252A]">
+          {formattedCount}
+        </span>
+        <span className="text-[#E5DFD3]" aria-hidden="true">
+          |
+        </span>
+        <span>{activeProject.category}</span>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="hidden sm:inline-flex items-center gap-2 rounded-full bg-white/90 backdrop-blur-sm border border-[#E5DFD3] px-3.5 py-1.5 text-[11px] font-semibold text-[#1B3A63] shadow-2xs"
+      >
+        <span className="h-1.5 w-1.5 rounded-full bg-[#B8252A]" />
+        Drag, scroll, click or use ← → keys
+      </div>
+    </div>
+  )
+
+  const bottomSlot = (
+    <div
+      aria-live="polite"
+      onPointerDown={(e) => e.stopPropagation()}
+      className="rounded-2xl border border-[#E5DFD3] bg-white/95 backdrop-blur-sm p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+    >
+      <div className="space-y-1 max-w-2xl">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="font-['Archivo_Black'] uppercase text-xl sm:text-2xl text-[#1B3A63] tracking-tight">
+            {activeProject.title}
+          </h3>
+          <span className="hidden sm:inline-block text-xs font-medium text-slate-500">
+            · {activeProject.tagline}
+          </span>
+        </div>
+
+        <p className="text-xs sm:text-sm text-slate-600 flex items-center gap-2">
+          <Sparkles
+            className="w-3.5 h-3.5 text-[#B8252A] shrink-0"
+            aria-hidden="true"
+          />
+          <span className="truncate">{activeProject.motionStyle}</span>
+        </p>
+      </div>
+
+      {/* Controls & Scroll Cue */}
+      <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onClick={handlePrev}
+          aria-label="Previous project card"
+          className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#E5DFD3] bg-[#FAF8F5] hover:border-[#1B3A63] text-xs sm:text-sm font-semibold text-[#1B3A63] transition-colors"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+          <span className="hidden sm:inline">Prev</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={handleNext}
+          aria-label="Next project card"
+          className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#E5DFD3] bg-[#FAF8F5] hover:border-[#1B3A63] text-xs sm:text-sm font-semibold text-[#1B3A63] transition-colors"
+        >
+          <span className="hidden sm:inline">Next</span>
+          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </button>
+
+        <button
+          ref={inspectTriggerRef}
+          type="button"
+          onClick={handleInspectActive}
+          className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#1B3A63] hover:bg-[#132B4A] text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs"
+        >
+          <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Inspect Project</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onScrollTo?.('#founder')}
+          className={cn(
+            'cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold transition-colors',
+            isNearEnd
+              ? 'bg-[#F2B705]/25 text-[#1B3A63] border border-[#F2B705]/60'
+              : 'text-[#475569] hover:text-[#1B3A63] hover:bg-[#FAF8F5]'
+          )}
+        >
+          <span>Scroll to continue</span>
+          <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  )
 
   return (
     <section
       id="portfolio"
       ref={sectionRef}
-      className="py-20 sm:py-24 bg-[#FAF8F5] border-b border-[#E5DFD3]"
+      className="bg-[#FAF8F5] border-b border-[#E5DFD3]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header with Mask-Slide Reveal */}
+      {/* Editorial Header & Category Filter Pills Above Full-Screen Deck */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 pb-8">
         <div ref={headingWrapRef} className="max-w-3xl">
           <div className="overflow-hidden">
             <p className="portfolio-heading-line text-xs font-bold uppercase tracking-[0.2em] text-[#B8252A]">
@@ -308,8 +404,8 @@ export default function PortfolioGrid({ onScrollTo }) {
           <div className="overflow-hidden mt-4">
             <p className="portfolio-heading-line text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed">
               10 bespoke industry showcases inspired by India&apos;s finest 3D
-              and editorial digital products. Flip through the 3D deck or
-              inspect any project.
+              and editorial digital products. Scroll to flip through the 3D deck
+              or inspect any project.
             </p>
           </div>
         </div>
@@ -343,94 +439,20 @@ export default function PortfolioGrid({ onScrollTo }) {
             )
           })}
         </div>
-
-        {/* 3D Interactive Tumble Deck */}
-        <div className="mt-10">
-          <TumbleDeckShowcase
-            key={activeFilter}
-            ref={deckRef}
-            cards={deckCards}
-            depth={5}
-            aspect={16 / 9}
-            onActiveChange={setActiveIndex}
-            onInspectActive={handleInspectActive}
-          />
-        </div>
-
-        {/* Compact Editorial Info HUD Below Deck */}
-        <div
-          aria-live="polite"
-          className="mt-6 rounded-2xl border border-[#E5DFD3] bg-white p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-6"
-        >
-          <div className="space-y-2 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="font-mono text-xs font-bold text-[#B8252A] bg-[#B8252A]/10 px-2.5 py-1 rounded">
-                {formattedCount}
-              </span>
-              <span className="bg-[#1B3A63]/8 text-[#1B3A63] px-2.5 py-1 rounded text-xs font-semibold">
-                {activeProject.category}
-              </span>
-              <span className="text-xs font-medium text-slate-500">
-                {activeProject.tagline}
-              </span>
-            </div>
-
-            <h3 className="font-['Archivo_Black'] uppercase text-2xl sm:text-3xl text-[#1B3A63] tracking-tight">
-              {activeProject.title}
-            </h3>
-
-            <p className="text-sm text-slate-600 flex items-center gap-2">
-              <Sparkles
-                className="w-4 h-4 text-[#B8252A] shrink-0"
-                aria-hidden="true"
-              />
-              <span>{activeProject.motionStyle}</span>
-            </p>
-          </div>
-
-          {/* Deck Controls & Actions */}
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous project card"
-              className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md border border-[#E5DFD3] bg-[#FAF8F5] hover:border-[#1B3A63] text-sm font-semibold text-[#1B3A63] transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Previous</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next project card"
-              className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md border border-[#E5DFD3] bg-[#FAF8F5] hover:border-[#1B3A63] text-sm font-semibold text-[#1B3A63] transition-colors"
-            >
-              <span>Next</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-
-            <button
-              ref={inspectTriggerRef}
-              type="button"
-              onClick={handleInspectActive}
-              className="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#1B3A63] hover:bg-[#132B4A] text-white text-sm font-semibold transition-colors shadow-xs"
-            >
-              <Eye className="w-4 h-4" aria-hidden="true" />
-              <span>View Details</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onScrollTo?.('#founder')}
-              className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md text-xs sm:text-sm font-semibold text-[#475569] hover:text-[#1B3A63] hover:bg-[#FAF8F5] transition-colors"
-            >
-              <span>Scroll Past Deck</span>
-              <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
       </div>
+
+      {/* Full-Screen 100svh Scroll-Driven 3D Tumble Deck */}
+      <TumbleDeckShowcase
+        key={activeFilter}
+        ref={deckRef}
+        cards={deckCards}
+        depth={5}
+        aspect={16 / 9}
+        onActiveChange={setActiveIndex}
+        onInspectActive={handleInspectActive}
+        topSlot={topSlot}
+        bottomSlot={bottomSlot}
+      />
 
       {/* Project Preview Modal */}
       <AnimatePresence>
