@@ -1,64 +1,172 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const SEQUENCE_CONFIG = {
+  totalFrames: 107,
+  fps: 20,
+  getFramePath: (index) =>
+    `/founder-frames/ezgif-frame-${String(index).padStart(3, '0')}.jpg`,
+}
+
 const FOUNDER_PILLARS = ['Clean Engineering', 'Fast Delivery', 'Revenue First']
+
+function drawFrameCover(canvas, img) {
+  if (!canvas || !img || !img.complete || img.naturalWidth === 0) return
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+
+  const cw = canvas.width
+  const ch = canvas.height
+  if (cw === 0 || ch === 0) return
+
+  const iw = img.naturalWidth
+  const ih = img.naturalHeight
+
+  const scale = Math.max(cw / iw, ch / ih)
+  const drawW = iw * scale
+  const drawH = ih * scale
+  const dx = (cw - drawW) / 2
+  const dy = (ch - drawH) / 2
+
+  ctx.clearRect(0, 0, cw, ch)
+  ctx.drawImage(img, dx, dy, drawW, drawH)
+}
 
 export default function Founder() {
   const sectionRef = useRef(null)
   const textColRef = useRef(null)
-  const portraitFrameRef = useRef(null)
-  const portraitInnerRef = useRef(null)
+  const cardWrapRef = useRef(null)
+  const canvasRef = useRef(null)
   const sigPathRef = useRef(null)
-  const [imgFailed, setImgFailed] = useState(false)
 
   useEffect(() => {
     const section = sectionRef.current
-    if (!section) return undefined
+    const canvas = canvasRef.current
+    const cardWrap = cardWrapRef.current
+    if (!section || !canvas || !cardWrap) return undefined
+
+    let isDisposed = false
+    const total = SEQUENCE_CONFIG.totalFrames
+    const frames = new Array(total)
+    const playhead = { frame: 0 }
+    let targetFrame = 0
+    let lastDrawnIndex = -1
+    let lastRenderTime = 0
+    const frameIntervalMs = 1000 / Math.max(1, SEQUENCE_CONFIG.fps)
+
+    const findBestLoadedFrame = (desiredIdx) => {
+      const clamped = Math.max(0, Math.min(total - 1, desiredIdx))
+      if (frames[clamped]?.complete && frames[clamped]?.naturalWidth > 0) {
+        return frames[clamped]
+      }
+      for (let offset = 1; offset < total; offset++) {
+        const down = clamped - offset
+        if (down >= 0 && frames[down]?.complete && frames[down]?.naturalWidth > 0) {
+          return frames[down]
+        }
+        const up = clamped + offset
+        if (up < total && frames[up]?.complete && frames[up]?.naturalWidth > 0) {
+          return frames[up]
+        }
+      }
+      return null
+    }
+
+    const syncCanvasSize = () => {
+      if (!cardWrap || !canvas) return
+      const rect = cardWrap.getBoundingClientRect()
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const nextW = Math.max(1, Math.round(rect.width * dpr))
+      const nextH = Math.max(1, Math.round(rect.height * dpr))
+      if (canvas.width !== nextW || canvas.height !== nextH) {
+        canvas.width = nextW
+        canvas.height = nextH
+        const img = findBestLoadedFrame(Math.round(playhead.frame))
+        if (img) drawFrameCover(canvas, img)
+      }
+    }
+
+    syncCanvasSize()
+    const resizeObserver = new ResizeObserver(syncCanvasSize)
+    resizeObserver.observe(cardWrap)
+
+    // Preload JPG image sequence (1-based frame_001..frame_N)
+    for (let i = 0; i < total; i++) {
+      const img = new Image()
+      img.decoding = 'async'
+      img.src = SEQUENCE_CONFIG.getFramePath(i + 1)
+      if (i === 0) {
+        img.onload = () => {
+          if (!isDisposed && lastDrawnIndex <= 0) {
+            drawFrameCover(canvas, img)
+            lastDrawnIndex = 0
+          }
+        }
+      }
+      frames[i] = img
+    }
+
+    const stepSequence = (time) => {
+      if (isDisposed) return
+      const nowMs = time * 1000
+      if (nowMs - lastRenderTime < frameIntervalMs) return
+
+      const currentIdx = Math.round(playhead.frame)
+      if (currentIdx !== targetFrame) {
+        const diff = targetFrame - playhead.frame
+        playhead.frame += Math.abs(diff) < 0.35 ? diff : diff * 0.35
+      }
+
+      const drawIdx = Math.max(0, Math.min(total - 1, Math.round(playhead.frame)))
+      if (drawIdx !== lastDrawnIndex) {
+        const img = findBestLoadedFrame(drawIdx)
+        if (img) {
+          drawFrameCover(canvas, img)
+          lastDrawnIndex = drawIdx
+          lastRenderTime = nowMs
+        }
+      }
+    }
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
+
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // 1. Curtain Wipe Portrait Reveal + Inner Zoom-Out
-        if (portraitFrameRef.current) {
-          gsap.fromTo(
-            portraitFrameRef.current,
-            { clipPath: 'inset(100% 0% 0% 0%)' },
-            {
-              clipPath: 'inset(0% 0% 0% 0%)',
-              duration: 1.0,
-              ease: 'power4.inOut',
-              scrollTrigger: {
-                trigger: section,
-                start: 'top 76%',
-                once: true,
-                refreshPriority: 2,
-              },
-            }
-          )
-        }
+        // 1. Curtain Wipe Reveal on Sequence Card
+        gsap.fromTo(
+          cardWrap,
+          { clipPath: 'inset(100% 0% 0% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 1.0,
+            ease: 'power4.inOut',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 78%',
+              once: true,
+              refreshPriority: 2,
+            },
+          }
+        )
 
-        if (portraitInnerRef.current) {
-          gsap.fromTo(
-            portraitInnerRef.current,
-            { scale: 1.15 },
-            {
-              scale: 1,
-              duration: 1.15,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: section,
-                start: 'top 76%',
-                once: true,
-                refreshPriority: 2,
-              },
-            }
-          )
-        }
+        // 2. Scroll-Scrubbed 20 FPS Image-Sequence Playhead
+        ScrollTrigger.create({
+          trigger: section,
+          start: 'top 82%',
+          end: 'bottom 20%',
+          scrub: true,
+          refreshPriority: 2,
+          onUpdate: (self) => {
+            targetFrame = Math.round(self.progress * (total - 1))
+          },
+        })
 
-        // 2. Line-by-Line Text Stagger
+        gsap.ticker.add(stepSequence)
+
+        // 3. Line-by-Line Leadership Text Stagger
         const lines = gsap.utils.toArray('.founder-line', textColRef.current)
         if (lines.length > 0) {
           gsap.fromTo(
@@ -80,7 +188,7 @@ export default function Founder() {
           )
         }
 
-        // 3. SVG Signature Draw-On Effect
+        // 4. SVG Signature Draw-On Effect
         if (sigPathRef.current) {
           const totalLength = sigPathRef.current.getTotalLength()
           gsap.set(sigPathRef.current, {
@@ -103,7 +211,12 @@ export default function Founder() {
       })
     }, sectionRef)
 
-    return () => ctx.revert()
+    return () => {
+      isDisposed = true
+      gsap.ticker.remove(stepSequence)
+      resizeObserver.disconnect()
+      ctx.revert()
+    }
   }, [])
 
   return (
@@ -113,19 +226,37 @@ export default function Founder() {
       className="py-24 bg-white border-t border-[#E5DFD3]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Left Editorial Column */}
+        {/* Left Editorial Leadership Column */}
         <div ref={textColRef} className="lg:col-span-7">
           <p className="founder-line text-xs font-bold uppercase tracking-[0.2em] text-[#B8252A]">
-            FOUNDER, SCALE
+            LEADERSHIP · SCALE
           </p>
 
-          <h2 className="founder-line font-['Archivo_Black'] uppercase text-4xl sm:text-5xl lg:text-6xl text-[#1B3A63] mt-3 leading-[1.04] tracking-tight">
-            VANSH YADAV
-          </h2>
+          <div className="mt-4 space-y-4">
+            {/* Founder Block */}
+            <div className="founder-line">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#B8252A]">
+                FOUNDER
+              </p>
+              <h2 className="font-['Archivo_Black'] uppercase text-4xl sm:text-5xl text-[#1B3A63] leading-[1.05] tracking-tight mt-1">
+                UTSAV TRIPATHI
+              </h2>
+            </div>
+
+            {/* Co-Founder Block */}
+            <div className="founder-line">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#1B3A63]/70">
+                CO-FOUNDER
+              </p>
+              <h3 className="font-['Archivo_Black'] uppercase text-3xl sm:text-4xl text-[#1B3A63] leading-[1.05] tracking-tight mt-1">
+                VANSH YADAV
+              </h3>
+            </div>
+          </div>
 
           <blockquote className="founder-line text-xl sm:text-2xl text-[#2C251D] font-medium leading-relaxed mt-6 max-w-2xl">
-            “An engineer who believes your website and software should be your
-            hardest-working salesperson — not just an online brochure.”
+            “We believe your website and software should be your hardest-working
+            salesperson — not just an online brochure.”
           </blockquote>
 
           <div className="founder-line flex flex-wrap gap-3 mt-8">
@@ -139,13 +270,13 @@ export default function Founder() {
             ))}
           </div>
 
-          {/* Animated SVG Signature Draw */}
-          <div className="founder-line mt-8 flex items-center gap-4">
+          {/* Dual Credit + Animated SVG Signature Stroke */}
+          <div className="founder-line mt-8 flex flex-wrap items-center gap-4">
             <svg
               viewBox="0 0 260 56"
               fill="none"
-              aria-label="Vansh Yadav signature"
-              className="w-48 sm:w-56 h-12 text-[#1B3A63]"
+              aria-hidden="true"
+              className="w-44 sm:w-52 h-11 text-[#1B3A63]"
             >
               <path
                 ref={sigPathRef}
@@ -157,60 +288,22 @@ export default function Founder() {
               />
             </svg>
             <span className="text-xs font-semibold uppercase tracking-widest text-[#475569]">
-              Vansh Yadav
+              Utsav Tripathi · Vansh Yadav
             </span>
           </div>
         </div>
 
-        {/* Right Framed Editorial Portrait Card with Curtain Wipe */}
+        {/* Right Scroll-Scrubbed 20 FPS Image-Sequence Canvas Card */}
         <div className="lg:col-span-5">
           <div
-            ref={portraitFrameRef}
+            ref={cardWrapRef}
             className="rounded-2xl overflow-hidden bg-[#FAF8F5] border border-[#E5DFD3] shadow-xl aspect-[4/5] relative will-change-transform"
           >
-            <div ref={portraitInnerRef} className="w-full h-full will-change-transform">
-              {!imgFailed ? (
-                <img
-                  src="/founder.jpg"
-                  alt="Vansh Yadav, Founder of SCALE"
-                  onError={() => setImgFailed(true)}
-                  className="w-full h-full object-cover object-center block"
-                />
-              ) : (
-                <div
-                  className="w-full h-full flex flex-col justify-between p-8"
-                  style={{
-                    backgroundImage:
-                      'radial-gradient(rgba(27, 58, 99, 0.08) 1px, transparent 1px)',
-                    backgroundSize: '20px 20px',
-                  }}
-                >
-                  <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-[#1B3A63]/70">
-                    <span>SCALE Studio</span>
-                    <span className="text-[#B8252A]">India</span>
-                  </div>
-
-                  <div className="my-auto flex flex-col items-center text-center">
-                    <div className="h-32 w-32 rounded-2xl border border-[#E5DFD3] bg-white shadow-sm flex items-center justify-center">
-                      <span className="font-['Archivo_Black'] text-4xl text-[#1B3A63] tracking-tight">
-                        VY
-                      </span>
-                    </div>
-                    <div className="font-heading text-xl font-bold text-[#1B3A63] mt-5">
-                      Vansh Yadav
-                    </div>
-                    <div className="text-sm text-[#475569] mt-1">
-                      Founder &amp; Lead Engineer
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-[#E5DFD3] flex items-center justify-between text-xs font-medium text-[#475569]">
-                    <span>Software · Cloud · Apps</span>
-                    <span className="font-semibold text-[#1B3A63]">Est. 2026</span>
-                  </div>
-                </div>
-              )}
-            </div>
+            <canvas
+              ref={canvasRef}
+              aria-label="SCALE founders leadership showcase sequence"
+              className="w-full h-full block"
+            />
           </div>
         </div>
       </div>

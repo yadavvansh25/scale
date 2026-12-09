@@ -220,7 +220,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
                 onClick={(e) => handleAnchor(e, '#founder')}
                 className="hover:text-[#1B3A63] transition-colors"
               >
-                Founder
+                Founders
               </a>
             </li>
             <li>

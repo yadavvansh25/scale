@@ -274,7 +274,7 @@ export default function Navbar({ onScrollTo }) {
               onClick={(e) => handleAnchor(e, '#founder')}
               className="px-3.5 py-2 rounded-md text-sm font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8 transition-colors"
             >
-              Founder
+              Founders
             </a>
           </nav>
 
@@ -450,7 +450,7 @@ export default function Navbar({ onScrollTo }) {
               onClick={(e) => handleAnchor(e, '#founder')}
               className="block px-3 py-2.5 rounded-md text-base font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8"
             >
-              Founder
+              Founders
             </a>
 
             <div className="pt-2">
