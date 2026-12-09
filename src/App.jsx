@@ -15,8 +15,19 @@ import WhatsAppWidget from './components/WhatsAppWidget'
 
 gsap.registerPlugin(ScrollTrigger)
 
+function getTrueDocumentTop(el) {
+  if (!el) return 0
+  const target = el.parentElement?.classList?.contains('pin-spacer')
+    ? el.parentElement
+    : el
+  return Math.max(0, target.getBoundingClientRect().top + window.scrollY)
+}
+
 function ScaleStudio() {
+  const appRef = useRef(null)
   const lenisRef = useRef(null)
+  const programmaticScrollRef = useRef(false)
+  const programmaticTimerRef = useRef(null)
   const [whatsAppOpen, setWhatsAppOpen] = useState(false)
 
   useEffect(() => {
@@ -49,11 +60,13 @@ function ScaleStudio() {
       }
     }
 
+    // Tuned buttery-smooth Lenis momentum synced directly with GSAP ScrollTrigger
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.2,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.5,
     })
 
     lenisRef.current = lenis
@@ -66,15 +79,159 @@ function ScaleStudio() {
     gsap.ticker.add(updateLenis)
     gsap.ticker.lagSmoothing(0)
 
+    // Pinned-aware smart section-end directional auto-snap controller
+    const snapState = {
+      maxScroll: 0,
+      snapPoints: [],
+      blockedRanges: [],
+    }
+    let snapTrigger = null
+
+    const computeSnapGeometry = () => {
+      const maxScroll = ScrollTrigger.maxScroll(window)
+      if (!maxScroll || maxScroll <= 0) {
+        snapState.maxScroll = 0
+        snapState.snapPoints = []
+        snapState.blockedRanges = []
+        return
+      }
+
+      const vh = window.innerHeight || 800
+      const sectionNodes = Array.from(
+        document.querySelectorAll('[data-snap-section="true"]')
+      )
+
+      const points = sectionNodes.map((node, index) => {
+        if (index === 0 || node.id === 'top') return 0
+        const topPx = getTrueDocumentTop(node)
+        return Math.max(0, Math.min(1, topPx / maxScroll))
+      })
+
+      // Sort unique normalized section boundaries
+      points.sort((a, b) => a - b)
+      const uniquePoints = []
+      const minDelta = 12 / maxScroll
+      for (const p of points) {
+        if (
+          uniquePoints.length === 0 ||
+          p - uniquePoints[uniquePoints.length - 1] > minDelta
+        ) {
+          uniquePoints.push(p)
+        }
+      }
+
+      // Guard zones where user is scrubbing inside pinned or sticky sections
+      const blocked = []
+      const edgeBufferPx = vh * 0.08
+
+      ScrollTrigger.getAll().forEach((st) => {
+        if (st === snapTrigger || !st.pin) return
+        const startPx = st.start + edgeBufferPx
+        const endPx = st.end - edgeBufferPx
+        if (endPx > startPx) {
+          blocked.push({
+            start: startPx / maxScroll,
+            end: endPx / maxScroll,
+          })
+        }
+      })
+
+      document.querySelectorAll('[data-snap-hold="true"]').forEach((el) => {
+        const topPx = getTrueDocumentTop(el)
+        const heightPx = el.offsetHeight || 0
+        const startPx = topPx + edgeBufferPx
+        const endPx = topPx + heightPx - vh * 0.9
+        if (endPx > startPx) {
+          blocked.push({
+            start: startPx / maxScroll,
+            end: endPx / maxScroll,
+          })
+        }
+      })
+
+      snapState.maxScroll = maxScroll
+      snapState.snapPoints = uniquePoints
+      snapState.blockedRanges = blocked
+    }
+
+    const ctx = gsap.context(() => {
+      snapTrigger = ScrollTrigger.create({
+        start: 0,
+        end: 'max',
+        refreshPriority: -10,
+        snap: {
+          snapTo: (value, st) => {
+            const { maxScroll, snapPoints, blockedRanges } = snapState
+            if (
+              programmaticScrollRef.current ||
+              maxScroll <= 0 ||
+              snapPoints.length === 0
+            ) {
+              return value
+            }
+
+            // Never force-snap while actively scrubbing inside pinned or sticky sections
+            for (const range of blockedRanges) {
+              if (value > range.start && value < range.end) {
+                return value
+              }
+            }
+
+            // Only snap within ±18% of viewport height around any section boundary
+            const tolerance = Math.min(window.innerHeight * 0.18, 190) / maxScroll
+            const dir = st?.direction || 0
+
+            // Prefer directional transition when scrolling cleanly toward the next/prev boundary
+            if (dir > 0) {
+              const nextAhead = snapPoints.find(
+                (pt) => pt > value && pt - value <= tolerance * 1.25
+              )
+              if (nextAhead !== undefined) return nextAhead
+            } else if (dir < 0) {
+              for (let i = snapPoints.length - 1; i >= 0; i--) {
+                const pt = snapPoints[i]
+                if (pt < value && value - pt <= tolerance * 1.25) {
+                  return pt
+                }
+              }
+            }
+
+            let nearest = value
+            let bestDist = Infinity
+            for (const pt of snapPoints) {
+              const dist = Math.abs(pt - value)
+              if (dist < bestDist) {
+                bestDist = dist
+                nearest = pt
+              }
+            }
+
+            return bestDist <= tolerance ? nearest : value
+          },
+          duration: { min: 0.35, max: 0.75 },
+          delay: 0.12,
+          ease: 'power2.inOut',
+          directional: true,
+          inertia: false,
+        },
+      })
+    }, appRef)
+
+    ScrollTrigger.addEventListener('refresh', computeSnapGeometry)
+
     const rafRefresh = requestAnimationFrame(() => {
       ScrollTrigger.refresh()
+      computeSnapGeometry()
     })
 
     return () => {
       cancelAnimationFrame(rafRefresh)
       if (refreshTimer) clearTimeout(refreshTimer)
+      if (programmaticTimerRef.current) clearTimeout(programmaticTimerRef.current)
+      ScrollTrigger.removeEventListener('refresh', computeSnapGeometry)
       resizeObserver.disconnect()
       window.removeEventListener('load', onLoad)
+      ctx.revert()
       gsap.ticker.remove(updateLenis)
       lenis.destroy()
       lenisRef.current = null
@@ -82,9 +239,24 @@ function ScaleStudio() {
   }, [])
 
   const handleScrollTo = useCallback((selector) => {
+    const unlockProgrammatic = () => {
+      if (programmaticTimerRef.current) {
+        clearTimeout(programmaticTimerRef.current)
+        programmaticTimerRef.current = null
+      }
+      programmaticScrollRef.current = false
+    }
+
+    const lockProgrammatic = () => {
+      if (programmaticTimerRef.current) clearTimeout(programmaticTimerRef.current)
+      programmaticScrollRef.current = true
+      programmaticTimerRef.current = setTimeout(unlockProgrammatic, 1400)
+    }
+
     if (selector === '#top') {
       if (lenisRef.current) {
-        lenisRef.current.scrollTo(0)
+        lockProgrammatic()
+        lenisRef.current.scrollTo(0, { onComplete: unlockProgrammatic })
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' })
       }
@@ -96,14 +268,21 @@ function ScaleStudio() {
     if (!target) return
 
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -72 })
+      lockProgrammatic()
+      lenisRef.current.scrollTo(target, {
+        offset: -72,
+        onComplete: unlockProgrammatic,
+      })
     } else {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#1B3A63] flex flex-col overflow-x-clip">
+    <div
+      ref={appRef}
+      className="min-h-screen bg-[#FAF8F5] text-[#1B3A63] flex flex-col overflow-x-clip"
+    >
       <Navbar onScrollTo={handleScrollTo} />
 
       <main id="main-content" className="flex-1">

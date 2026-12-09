@@ -285,6 +285,7 @@ export default function Founder() {
   return (
     <section
       id="founders"
+      data-snap-section="true"
       ref={sectionRef}
       className="bg-black w-full relative overflow-x-clip"
     >

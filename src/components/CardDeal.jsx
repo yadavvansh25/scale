@@ -326,6 +326,7 @@ export default function CardDeal({
   return (
     <div
       ref={sectionRef}
+      data-snap-hold="true"
       className={cn('relative w-full', className)}
       style={{
         height: reducedMotion ? 'auto' : `${length * 100}svh`,

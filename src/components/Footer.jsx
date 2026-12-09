@@ -54,6 +54,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
 
   return (
     <footer
+      data-snap-section="true"
       ref={footerRef}
       className="bg-[#FAF8F5] pt-20 pb-8 border-t border-[#E5DFD3] overflow-hidden"
     >

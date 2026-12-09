@@ -66,7 +66,7 @@ export default function ScaleFacilitiesDeal({ id = 'services' }) {
   ))
 
   return (
-    <section id={id} className="relative w-full">
+    <section id={id} data-snap-section="true" className="relative w-full">
       <CardDeal
         cards={cardNodes}
         columns={2}

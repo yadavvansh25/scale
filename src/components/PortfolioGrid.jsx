@@ -421,6 +421,7 @@ export default function PortfolioGrid({ onScrollTo }) {
   return (
     <section
       id="portfolio"
+      data-snap-section="true"
       ref={sectionRef}
       className="bg-[#FAF8F5] border-b border-[#E5DFD3]"
     >

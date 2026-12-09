@@ -131,6 +131,7 @@ export default function ParallaxCTA({ onOpenWhatsApp }) {
   return (
     <section
       id="contact"
+      data-snap-section="true"
       ref={sectionRef}
       className="relative py-28 sm:py-32 overflow-hidden bg-[#0E1F3A] text-white"
     >

@@ -195,6 +195,7 @@ export default function CaseStudyHorizontal({ onOpenWhatsApp }) {
   return (
     <section
       ref={sectionRef}
+      data-snap-section="true"
       className="relative lg:min-h-screen lg:h-screen lg:overflow-hidden bg-[#FAF8F5] border-b border-[#E5DFD3]"
     >
       {/* Top Horizontal Scroll Progress Bar (Desktop Pinned) */}

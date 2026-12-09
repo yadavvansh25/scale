@@ -351,6 +351,7 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
   return (
     <div
       ref={wrapperRef}
+      data-snap-hold="true"
       style={{
         height: reducedMotion ? 'auto' : `calc(${runwayFactor} * 100svh)`,
         '--color-background': '#FAF8F5',

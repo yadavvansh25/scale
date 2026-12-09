@@ -252,6 +252,7 @@ export default function Hero({ onScrollTo }) {
   return (
     <section
       id="top"
+      data-snap-section="true"
       ref={heroSectionRef}
       className="hero-bg relative w-full min-h-[88svh] lg:h-svh overflow-hidden"
     >
