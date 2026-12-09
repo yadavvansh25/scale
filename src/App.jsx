@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MessageCircle } from 'lucide-react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import AboutAndFacilities from './components/AboutAndFacilities'
+import ScaleFacilitiesDeal from './components/ScaleFacilitiesDeal'
 import { buildWhatsAppUrl } from './lib/utils'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -71,7 +71,7 @@ function ScaleStudio() {
     if (!target) return
 
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -80 })
+      lenisRef.current.scrollTo(target, { offset: -72 })
     } else {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
@@ -82,12 +82,12 @@ function ScaleStudio() {
   )
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#1B3A63] flex flex-col">
+    <div className="min-h-screen bg-[#FAF8F5] text-[#1B3A63] flex flex-col overflow-x-clip">
       <Navbar onScrollTo={handleScrollTo} />
 
       <main id="main-content" className="flex-1">
         <Hero onScrollTo={handleScrollTo} />
-        <AboutAndFacilities id="services" />
+        <ScaleFacilitiesDeal id="services" />
       </main>
 
       {/* Fixed Bottom-Right Floating WhatsApp Button */}
