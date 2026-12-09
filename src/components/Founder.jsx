@@ -11,6 +11,32 @@ const SEQUENCE_CONFIG = {
     `/founder-frames/ezgif-frame-${String(index).padStart(3, '0')}.jpg`,
 }
 
+const EXTRUDED_3D_STYLE_LEFT = {
+  textShadow: [
+    '-1px 1px 0 #E05246',
+    '-2px 2px 0 #E05246',
+    '-3px 3px 0 #D13A34',
+    '-4px 4px 0 #B8252A',
+    '-5px 5px 0 #B8252A',
+    '-6px 6px 0 #8F181D',
+    '-7px 7px 0 #660F13',
+    '-12px 14px 24px rgba(0, 0, 0, 0.92)',
+  ].join(', '),
+}
+
+const EXTRUDED_3D_STYLE_RIGHT = {
+  textShadow: [
+    '1px 1px 0 #E05246',
+    '2px 2px 0 #E05246',
+    '3px 3px 0 #D13A34',
+    '4px 4px 0 #B8252A',
+    '5px 5px 0 #B8252A',
+    '6px 6px 0 #8F181D',
+    '7px 7px 0 #660F13',
+    '12px 14px 24px rgba(0, 0, 0, 0.92)',
+  ].join(', '),
+}
+
 function clamp01(v) {
   return Math.max(0, Math.min(1, v))
 }
@@ -68,7 +94,7 @@ export default function Founder() {
     let targetFrame = 0
     let lastDrawnIndex = -1
 
-    // Smooth state for left/right typography reveal + upward scroll glide
+    // Smooth state for top-center outward emergence + upward scroll travel
     const typoTarget = { progress: 0 }
     const typoCurrent = { enter: 0, opacity: 0, liftY: 0 }
 
@@ -136,18 +162,19 @@ export default function Founder() {
       const op = typoCurrent.opacity
       const liftY = typoCurrent.liftY
 
+      // Start tucked near top-center (inward offset) and emerge outward to top-center-left & top-center-right
+      const vw = typeof window !== 'undefined' ? window.innerWidth : 1200
+      const centerShiftPx = Math.min(vw * 0.24, 340) * (1 - e)
+      const scale = 0.88 + 0.12 * e
+
       if (leftTypo) {
-        const xPct = -100 * (1 - e)
-        const skew = 8 * (1 - e)
         leftTypo.style.opacity = op.toFixed(3)
-        leftTypo.style.transform = `translate3d(${xPct.toFixed(2)}%, ${liftY.toFixed(1)}px, 0) skewX(${skew.toFixed(2)}deg)`
+        leftTypo.style.transform = `translate3d(${centerShiftPx.toFixed(1)}px, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`
       }
 
       if (rightTypo) {
-        const xPct = 100 * (1 - e)
-        const skew = -8 * (1 - e)
         rightTypo.style.opacity = op.toFixed(3)
-        rightTypo.style.transform = `translate3d(${xPct.toFixed(2)}%, ${liftY.toFixed(1)}px, 0) skewX(${skew.toFixed(2)}deg)`
+        rightTypo.style.transform = `translate3d(${(-centerShiftPx).toFixed(1)}px, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`
       }
     }
 
@@ -157,7 +184,7 @@ export default function Founder() {
       const frameDamp = 1 - Math.exp(-dt * 8.5)
       const typoDamp = 1 - Math.exp(-dt * 12)
 
-      // 1. Frame playhead smoothing
+      // 1. Frame playhead smoothing across 0 -> 0.72
       const diff = targetFrame - playhead.frame
       if (Math.abs(diff) > 0.05) {
         playhead.frame += diff * frameDamp
@@ -174,12 +201,13 @@ export default function Founder() {
         }
       }
 
-      // 2. Typography reveal (progress >= 0.65) + upward glide (0.75 -> 1.0)
+      // 2. Phase 2 (0.72 -> 0.86): Emerge from top-center to top-center-left / top-center-right
+      //    Phase 3 (0.86 -> 1.0): Travel smoothly upward as page scroll continues
       const p = typoTarget.progress
-      const enterLinear = clamp01((p - 0.65) / 0.14)
+      const enterLinear = clamp01((p - 0.72) / 0.14)
       const targetEnter = 1 - Math.pow(1 - enterLinear, 3)
-      const targetOpacity = p >= 0.65 ? Math.min(1, clamp01((p - 0.65) / 0.07)) : 0
-      const targetLiftY = p > 0.75 ? -220 * clamp01((p - 0.75) / 0.25) : 0
+      const targetOpacity = p >= 0.72 ? Math.min(1, clamp01((p - 0.72) / 0.06)) : 0
+      const targetLiftY = p > 0.86 ? -200 * clamp01((p - 0.86) / 0.14) : 0
 
       typoCurrent.enter += (targetEnter - typoCurrent.enter) * typoDamp
       typoCurrent.opacity += (targetOpacity - typoCurrent.opacity) * typoDamp
@@ -192,7 +220,6 @@ export default function Founder() {
       const mm = gsap.matchMedia()
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // Set hidden off-screen start state cleanly before scroll enters
         applyTypographyStyles()
 
         ScrollTrigger.create({
@@ -206,7 +233,7 @@ export default function Founder() {
           refreshPriority: 2,
           onUpdate: (self) => {
             const p = clamp01(self.progress)
-            const frameProgress = clamp01(p / 0.75)
+            const frameProgress = clamp01(p / 0.72)
             targetFrame = Math.round(frameProgress * (total - 1))
             typoTarget.progress = p
           },
@@ -255,53 +282,45 @@ export default function Founder() {
           />
         </div>
 
-        {/* Guaranteed Top-Layer Typography Overlay strictly on z-30 */}
+        {/* Guaranteed Top-Layer 3D Isometric Typography Overlay strictly on z-30 */}
         <div className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
-          {/* Left Editorial Typography Block — CO-FOUNDER · VANSH YADAV */}
-          <div className="absolute left-4 sm:left-10 top-1/2 -translate-y-1/2 max-w-[44vw] sm:max-w-[38vw] lg:max-w-[390px]">
+          {/* Left Block (Top-Center-Left): CO-FOUNDER / VANSH YADAV */}
+          <div className="absolute left-[4%] sm:left-[7%] lg:left-[10%] top-[11%] sm:top-[13%] max-w-[42vw] sm:max-w-[26vw] lg:max-w-[300px] text-left">
             <div
               ref={leftTypoRef}
-              className="opacity-0 motion-reduce:opacity-100 will-change-transform drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]"
+              className="opacity-0 motion-reduce:opacity-100 will-change-transform origin-center"
             >
-              <div className="inline-flex items-center gap-2 bg-[#F2B705] text-[#0E1F3A] px-2.5 py-1 rounded text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.22em] shadow-lg">
+              <p className="font-['Montserrat','Plus_Jakarta_Sans',sans-serif] text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.26em] text-[#E05246] drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
                 CO-FOUNDER
-              </div>
-
-              <h2 className="font-['Archivo_Black'] uppercase text-[clamp(1.35rem,4.3vw,4.1rem)] leading-[0.88] tracking-[-0.03em] text-white mt-2.5">
-                VANSH
-                <span className="block text-[#F2B705]">YADAV</span>
-              </h2>
-
-              <p className="mt-3 text-[11px] sm:text-sm font-medium text-[#FAF8F5] leading-relaxed bg-black/60 backdrop-blur-[3px] border-l-2 border-[#B8252A] pl-3 py-1.5 rounded-r">
-                Full-stack builder &amp; AI engineer turning ideas into fast,
-                scalable products.
               </p>
+
+              <h2
+                style={EXTRUDED_3D_STYLE_LEFT}
+                className="font-['Montserrat','Archivo_Black',sans-serif] font-black uppercase text-[clamp(1.35rem,3.6vw,3.5rem)] leading-[0.9] tracking-[-0.02em] text-[#FAF8F5] mt-1.5"
+              >
+                VANSH
+                <span className="block">YADAV</span>
+              </h2>
             </div>
           </div>
 
-          {/* Right Editorial Typography Block — FOUNDER · UTSAV TRIPATHI */}
-          <div className="absolute right-4 sm:right-10 top-1/2 -translate-y-1/2 max-w-[44vw] sm:max-w-[38vw] lg:max-w-[390px] text-right">
+          {/* Right Block (Top-Center-Right): FOUNDER / UTSAV TRIPATHI */}
+          <div className="absolute right-[4%] sm:right-[7%] lg:right-[10%] top-[11%] sm:top-[13%] max-w-[42vw] sm:max-w-[26vw] lg:max-w-[300px] text-right">
             <div
               ref={rightTypoRef}
-              className="opacity-0 motion-reduce:opacity-100 flex flex-col items-end will-change-transform drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]"
+              className="opacity-0 motion-reduce:opacity-100 will-change-transform origin-center"
             >
-              <div className="inline-flex items-center gap-2 bg-[#B8252A] text-white px-2.5 py-1 rounded text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.22em] shadow-lg">
+              <p className="font-['Montserrat','Plus_Jakarta_Sans',sans-serif] text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.26em] text-[#E05246] drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
                 FOUNDER
-              </div>
-
-              <h2 className="font-['Archivo_Black'] uppercase text-[clamp(1.35rem,4.3vw,4.1rem)] leading-[0.88] tracking-[-0.03em] text-white mt-2.5">
-                UTSAV
-                <span className="block text-[#FAF8F5]">TRIPATHI</span>
-              </h2>
-              <span
-                aria-hidden="true"
-                className="mt-2.5 h-1.5 w-16 sm:w-20 rounded-full bg-[#B8252A] shadow-md"
-              />
-
-              <p className="mt-3 text-[11px] sm:text-sm font-medium text-[#FAF8F5] leading-relaxed bg-black/60 backdrop-blur-[3px] border-r-2 border-[#F2B705] pr-3 py-1.5 rounded-l">
-                Driving vision, partnerships &amp; high-impact execution from
-                day one.
               </p>
+
+              <h2
+                style={EXTRUDED_3D_STYLE_RIGHT}
+                className="font-['Montserrat','Archivo_Black',sans-serif] font-black uppercase text-[clamp(1.35rem,3.6vw,3.5rem)] leading-[0.9] tracking-[-0.02em] text-[#FAF8F5] mt-1.5"
+              >
+                UTSAV
+                <span className="block">TRIPATHI</span>
+              </h2>
             </div>
           </div>
         </div>
