@@ -200,10 +200,14 @@ export const PROJECTS = [
 ]
 
 export const HERO_COLLAGE_COLUMNS = [
-  // Col 1: 4 cards
-  [PROJECTS[0], PROJECTS[3], PROJECTS[6], PROJECTS[9]],
-  // Col 2: 3 cards
+  // Col 1 (Up): 3 cards
+  [PROJECTS[0], PROJECTS[3], PROJECTS[6]],
+  // Col 2 (Down): 3 cards
   [PROJECTS[1], PROJECTS[4], PROJECTS[7]],
-  // Col 3: 3 cards
+  // Col 3 (Up): 3 cards
   [PROJECTS[2], PROJECTS[5], PROJECTS[8]],
+  // Col 4 (Down): 3 cards (revealed briefly on scroll)
+  [PROJECTS[9], PROJECTS[0], PROJECTS[4]],
+  // Col 5 (Up): 3 cards (revealed briefly on scroll)
+  [PROJECTS[3], PROJECTS[7], PROJECTS[9]],
 ]

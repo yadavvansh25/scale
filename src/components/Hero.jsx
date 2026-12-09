@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -8,6 +8,8 @@ import { buildWhatsAppUrl, cn } from '../lib/utils'
 import TornPaperDivider from './TornPaperDivider'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const COLUMN_DURATIONS = [32, 27, 30, 25, 33]
 
 function HeroCollageCard({ project }) {
   return (
@@ -31,7 +33,6 @@ export default function Hero({ onScrollTo }) {
 
   const heroSectionRef = useRef(null)
   const leftColRef = useRef(null)
-  const collageSlotRef = useRef(null)
   const collageRef = useRef(null)
   const trackRefs = useRef([])
   const marqueeTweensRef = useRef([])
@@ -40,19 +41,22 @@ export default function Hero({ onScrollTo }) {
     'Hi SCALE team, I would like to start a project for my business.'
   )
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const section = heroSectionRef.current
     if (!section) return undefined
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
 
-      // Infinite 3-column GSAP marquee loops (Col 1 & 3 up, Col 2 down)
+      // Infinite 5-column GSAP marquee loops (Col 1, 3, 5 Up · Col 2, 4 Down)
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         marqueeTweensRef.current = trackRefs.current.map((track, colIndex) => {
           if (!track) return null
 
-          if (colIndex === 1) {
+          const duration = COLUMN_DURATIONS[colIndex] || 30
+          const isDown = colIndex % 2 === 1
+
+          if (isDown) {
             return gsap.fromTo(
               track,
               { yPercent: -50 },
@@ -60,7 +64,7 @@ export default function Hero({ onScrollTo }) {
                 yPercent: 0,
                 repeat: -1,
                 ease: 'none',
-                duration: 28,
+                duration,
               }
             )
           }
@@ -69,61 +73,57 @@ export default function Hero({ onScrollTo }) {
             yPercent: -50,
             repeat: -1,
             ease: 'none',
-            duration: colIndex === 0 ? 32 : 29,
+            duration,
           })
         })
       })
 
-      // Desktop scroll-triggered expansion
+      // Desktop resting offset (3 visible columns) + brief scroll reveal of Columns 4 & 5
       mm.add(
         {
           isDesktop: '(min-width: 1024px)',
-          reduceMotion: '(prefers-reduced-motion: reduce)',
+          noReduce: '(prefers-reduced-motion: no-preference)',
         },
         (context) => {
-          const { isDesktop, reduceMotion } = context.conditions
-          if (!isDesktop || reduceMotion) return
+          const { isDesktop, noReduce } = context.conditions
+          if (!isDesktop) return
+
+          if (!noReduce) {
+            if (collageRef.current) {
+              gsap.set(collageRef.current, { xPercent: 45 })
+            }
+            return
+          }
+
+          gsap.set(collageRef.current, { xPercent: 45 })
 
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: heroSectionRef.current,
-              start: 'top 96px',
-              end: '+=540',
-              pin: true,
-              scrub: 1,
+              start: 'top 85px',
+              end: '+=45%',
+              scrub: 0.4,
               invalidateOnRefresh: true,
               refreshPriority: 10,
             },
           })
 
-          tl.to(
+          tl.fromTo(
             leftColRef.current,
+            { x: 0, opacity: 1 },
             {
               x: -40,
               opacity: 0,
-              ease: 'power1.inOut',
+              ease: 'power2.out',
             },
             0
           )
 
-          tl.to(
+          tl.fromTo(
             collageRef.current,
+            { xPercent: 45 },
             {
-              x: () => {
-                const sectionEl = heroSectionRef.current
-                const slot = collageSlotRef.current
-                if (!sectionEl || !slot) return 0
-                const viewportCenter = sectionEl.clientWidth / 2
-                const slotCenter = slot.offsetLeft + slot.offsetWidth / 2
-                return viewportCenter - slotCenter
-              },
-              scale: () => {
-                const sectionEl = heroSectionRef.current
-                const slot = collageSlotRef.current
-                if (!sectionEl || !slot) return 1.2
-                const ratio = (sectionEl.clientWidth * 0.92) / slot.offsetWidth
-                return Math.min(1.42, Math.max(1.12, ratio))
-              },
+              xPercent: 0,
               ease: 'power2.out',
             },
             0
@@ -132,17 +132,21 @@ export default function Hero({ onScrollTo }) {
       )
     }, heroSectionRef)
 
+    return () => {
+      marqueeTweensRef.current = []
+      ctx.revert()
+    }
+  }, [])
+
+  useEffect(() => {
     let isMounted = true
     document.fonts?.ready.then(() => {
       if (isMounted) {
         ScrollTrigger.refresh()
       }
     })
-
     return () => {
       isMounted = false
-      marqueeTweensRef.current = []
-      ctx.revert()
     }
   }, [])
 
@@ -184,11 +188,11 @@ export default function Hero({ onScrollTo }) {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full min-h-[88vh] grid grid-cols-1 lg:grid-cols-12 items-stretch">
-        {/* Left Editorial Column (aligned to max-w-7xl left edge on desktop) */}
+      <div className="relative z-10 w-full min-h-[88vh] flex flex-col lg:block">
+        {/* Left Editorial Column (stays fixed to left 44% at rest on desktop) */}
         <div
           ref={leftColRef}
-          className="lg:col-span-5 flex flex-col justify-center px-4 sm:px-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-10 pt-14 pb-24 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32 will-change-transform"
+          className="relative z-20 lg:w-[45%] lg:min-h-[88vh] flex flex-col justify-center px-4 sm:px-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-8 pt-14 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-32 will-change-transform"
         >
           <motion.h1
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
@@ -255,47 +259,43 @@ export default function Hero({ onScrollTo }) {
           </motion.p>
         </div>
 
-        {/* Right Column: Full-Bleed 3-Column Studio Cover Collage */}
+        {/* 5-Column Full-Width Studio Cover Collage (shifted right at rest so Cols 1-3 show; slides to xPercent 0 on scroll) */}
         <div
           id="collage-showcase"
-          ref={collageSlotRef}
-          className="lg:col-span-7 relative flex items-stretch p-0"
+          ref={collageRef}
+          onMouseEnter={handleCollageMouseEnter}
+          onMouseLeave={handleCollageMouseLeave}
+          className="relative z-10 w-full h-[520px] sm:h-[600px] lg:absolute lg:inset-y-0 lg:left-0 lg:h-full px-3 sm:px-4 lg:px-5 overflow-hidden will-change-transform"
         >
-          <div
-            ref={collageRef}
-            onMouseEnter={handleCollageMouseEnter}
-            onMouseLeave={handleCollageMouseLeave}
-            style={{ transformOrigin: 'center center' }}
-            className="relative h-[520px] sm:h-[600px] lg:h-[88vh] w-full overflow-hidden pr-3 pl-3 lg:pl-2 lg:pr-4 will-change-transform"
-          >
-            {/* 3-Column Vertical Infinite GSAP Marquee (4, 3, 3 cards duplicated x2) */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4 h-full">
-              {HERO_COLLAGE_COLUMNS.map((columnProjects, colIndex) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4 h-full">
+            {HERO_COLLAGE_COLUMNS.map((columnProjects, colIndex) => (
+              <div
+                key={colIndex}
+                className={cn(
+                  'overflow-hidden h-full',
+                  colIndex === 2 && 'hidden sm:block',
+                  colIndex >= 3 && 'hidden lg:block'
+                )}
+              >
                 <div
-                  key={colIndex}
-                  className={cn(
-                    'overflow-hidden h-full',
-                    colIndex === 2 && 'hidden sm:block'
-                  )}
+                  ref={(el) => {
+                    trackRefs.current[colIndex] = el
+                  }}
+                  className="collage-track gap-3.5 sm:gap-4 pb-3.5 sm:pb-4"
                 >
-                  <div
-                    ref={(el) => {
-                      trackRefs.current[colIndex] = el
-                    }}
-                    className="collage-track gap-3.5 sm:gap-4 pb-3.5 sm:pb-4"
-                  >
-                    {[...columnProjects, ...columnProjects].map((project, idx) => (
-                      <div
-                        key={`${project.id}-${idx}`}
-                        aria-hidden={idx >= columnProjects.length ? 'true' : undefined}
-                      >
-                        <HeroCollageCard project={project} />
-                      </div>
-                    ))}
-                  </div>
+                  {[...columnProjects, ...columnProjects].map((project, idx) => (
+                    <div
+                      key={`${project.id}-${idx}`}
+                      aria-hidden={
+                        idx >= columnProjects.length ? 'true' : undefined
+                      }
+                    >
+                      <HeroCollageCard project={project} />
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
