@@ -6,11 +6,12 @@ gsap.registerPlugin(ScrollTrigger)
 
 const SEQUENCE_CONFIG = {
   totalFrames: 107,
+  focusY: 0.16,
   getFramePath: (index) =>
     `/founder-frames/ezgif-frame-${String(index).padStart(3, '0')}.jpg`,
 }
 
-function drawFrameContain(canvas, img) {
+function drawFrameWithHeadroom(canvas, img) {
   if (!canvas || !img || !img.complete || img.naturalWidth === 0) return
   const ctx = canvas.getContext('2d')
   if (!ctx) return
@@ -22,11 +23,16 @@ function drawFrameContain(canvas, img) {
   const iw = img.naturalWidth
   const ih = img.naturalHeight
 
-  const scale = Math.min(cw / iw, ch / ih)
+  // Balanced cover fit on widescreen, gently capped on tall screens so both subjects stay framed
+  const containScale = Math.min(cw / iw, ch / ih)
+  const coverScale = Math.max(cw / iw, ch / ih)
+  const scale = Math.min(coverScale, containScale * 1.18)
+
   const drawW = iw * scale
   const drawH = ih * scale
   const dx = (cw - drawW) / 2
-  const dy = (ch - drawH) / 2
+  // Vertical focal bias (focusY = 0.16) keeps tops of heads & hair cleanly inside frame
+  const dy = drawH > ch ? (ch - drawH) * SEQUENCE_CONFIG.focusY : (ch - drawH) / 2
 
   ctx.clearRect(0, 0, cw, ch)
   ctx.imageSmoothingEnabled = true
@@ -39,12 +45,16 @@ export default function Founder() {
   const pinWrapRef = useRef(null)
   const stageRef = useRef(null)
   const canvasRef = useRef(null)
+  const leftTypoRef = useRef(null)
+  const rightTypoRef = useRef(null)
 
   useEffect(() => {
     const section = sectionRef.current
     const pinWrap = pinWrapRef.current
     const stage = stageRef.current
     const canvas = canvasRef.current
+    const leftTypo = leftTypoRef.current
+    const rightTypo = rightTypoRef.current
     if (!section || !pinWrap || !stage || !canvas) return undefined
 
     let isDisposed = false
@@ -82,7 +92,7 @@ export default function Founder() {
         canvas.width = nextW
         canvas.height = nextH
         const img = findBestLoadedFrame(Math.round(playhead.frame))
-        if (img) drawFrameContain(canvas, img)
+        if (img) drawFrameWithHeadroom(canvas, img)
       }
     }
 
@@ -104,7 +114,7 @@ export default function Founder() {
       if (i === 0) {
         img.onload = () => {
           if (!isDisposed && lastDrawnIndex <= 0) {
-            drawFrameContain(canvas, img)
+            drawFrameWithHeadroom(canvas, img)
             lastDrawnIndex = 0
           }
         }
@@ -115,7 +125,7 @@ export default function Founder() {
     const stepSequence = (_time, deltaTimeMs) => {
       if (isDisposed) return
       const dt = Math.min(0.05, (deltaTimeMs || 16.67) / 1000)
-      const damping = 1 - Math.exp(-dt * 18)
+      const damping = 1 - Math.exp(-dt * 24)
       const diff = targetFrame - playhead.frame
 
       if (Math.abs(diff) > 0.05) {
@@ -128,7 +138,7 @@ export default function Founder() {
       if (drawIdx !== lastDrawnIndex) {
         const img = findBestLoadedFrame(drawIdx)
         if (img) {
-          drawFrameContain(canvas, img)
+          drawFrameWithHeadroom(canvas, img)
           lastDrawnIndex = drawIdx
         }
       }
@@ -138,19 +148,88 @@ export default function Founder() {
       const mm = gsap.matchMedia()
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        ScrollTrigger.create({
-          trigger: pinWrap,
-          start: 'top top',
-          end: '+=1500',
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.6,
-          invalidateOnRefresh: true,
-          refreshPriority: 2,
-          onUpdate: (self) => {
-            targetFrame = Math.round(self.progress * (total - 1))
+        const seqProxy = { frame: 0 }
+
+        if (leftTypo) {
+          gsap.set(leftTypo, { xPercent: -110, skewX: 8, opacity: 0, y: 0 })
+        }
+        if (rightTypo) {
+          gsap.set(rightTypo, { xPercent: 110, skewX: -8, opacity: 0, y: 0 })
+        }
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: pinWrap,
+            start: 'top top',
+            end: '+=2200',
+            pin: true,
+            pinSpacing: true,
+            scrub: 0.7,
+            invalidateOnRefresh: true,
+            refreshPriority: 2,
           },
         })
+
+        // Phase 1 (0 -> 0.72): Play full 107-frame sequence (0 .. 106)
+        tl.to(
+          seqProxy,
+          {
+            frame: total - 1,
+            duration: 0.72,
+            ease: 'none',
+            onUpdate: () => {
+              targetFrame = Math.round(seqProxy.frame)
+            },
+          },
+          0
+        )
+
+        // Phase 2 (0.72 -> 0.86): Dramatic left & right editorial typography entrance
+        if (leftTypo) {
+          tl.fromTo(
+            leftTypo,
+            { xPercent: -110, skewX: 8, opacity: 0, y: 0 },
+            {
+              xPercent: 0,
+              skewX: 0,
+              opacity: 1,
+              y: 0,
+              duration: 0.14,
+              ease: 'power3.out',
+            },
+            0.72
+          )
+        }
+
+        if (rightTypo) {
+          tl.fromTo(
+            rightTypo,
+            { xPercent: 110, skewX: -8, opacity: 0, y: 0 },
+            {
+              xPercent: 0,
+              skewX: 0,
+              opacity: 1,
+              y: 0,
+              duration: 0.14,
+              ease: 'power3.out',
+            },
+            0.72
+          )
+        }
+
+        // Phase 3 (0.86 -> 1.0): Smooth upward scroll glide before unpinning into ParallaxCTA
+        const bothBlocks = [leftTypo, rightTypo].filter(Boolean)
+        if (bothBlocks.length > 0) {
+          tl.to(
+            bothBlocks,
+            {
+              y: -180,
+              duration: 0.14,
+              ease: 'power1.inOut',
+            },
+            0.86
+          )
+        }
 
         gsap.ticker.add(stepSequence)
       })
@@ -181,7 +260,7 @@ export default function Founder() {
       />
       <div
         ref={pinWrapRef}
-        className="h-svh w-full flex items-center justify-center bg-black py-10 sm:py-14 px-4 sm:px-8"
+        className="relative h-svh w-full flex items-center justify-center bg-black py-8 sm:py-12 px-4 sm:px-8 overflow-hidden"
       >
         <div
           ref={stageRef}
@@ -192,6 +271,50 @@ export default function Founder() {
             aria-label="SCALE founders leadership showcase sequence"
             className="w-full h-full block"
           />
+        </div>
+
+        {/* Left Editorial Typography Block — CO-FOUNDER · VANSH YADAV */}
+        <div
+          ref={leftTypoRef}
+          className="pointer-events-none opacity-0 motion-reduce:opacity-100 absolute z-20 top-7 left-4 sm:left-8 md:top-auto md:bottom-14 lg:left-12 lg:bottom-20 max-w-[270px] sm:max-w-[330px] lg:max-w-[390px] will-change-transform"
+        >
+          <div className="inline-flex items-center gap-2 bg-[#F2B705] text-[#0E1F3A] px-2.5 py-1 rounded text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.22em] shadow-lg">
+            CO-FOUNDER
+          </div>
+
+          <h2 className="font-['Archivo_Black'] uppercase text-[clamp(2rem,4.5vw,4.3rem)] leading-[0.88] tracking-[-0.03em] text-white mt-2.5 drop-shadow-[0_10px_28px_rgba(0,0,0,0.95)]">
+            VANSH
+            <span className="block text-[#F2B705]">YADAV</span>
+          </h2>
+
+          <p className="mt-3 text-xs sm:text-sm font-medium text-[#FAF8F5]/90 leading-relaxed bg-black/55 backdrop-blur-[3px] border-l-2 border-[#B8252A] pl-3 py-1.5 rounded-r drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+            Full-stack builder &amp; AI engineer turning ideas into fast,
+            scalable products.
+          </p>
+        </div>
+
+        {/* Right Editorial Typography Block — FOUNDER · UTSAV TRIPATHI */}
+        <div
+          ref={rightTypoRef}
+          className="pointer-events-none opacity-0 motion-reduce:opacity-100 absolute z-20 bottom-7 right-4 sm:right-8 md:bottom-14 lg:right-12 lg:bottom-20 max-w-[270px] sm:max-w-[330px] lg:max-w-[390px] text-right flex flex-col items-end will-change-transform"
+        >
+          <div className="inline-flex items-center gap-2 bg-[#B8252A] text-white px-2.5 py-1 rounded text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.22em] shadow-lg">
+            FOUNDER
+          </div>
+
+          <h2 className="font-['Archivo_Black'] uppercase text-[clamp(2rem,4.5vw,4.3rem)] leading-[0.88] tracking-[-0.03em] text-white mt-2.5 drop-shadow-[0_10px_28px_rgba(0,0,0,0.95)]">
+            UTSAV
+            <span className="block text-[#FAF8F5]">TRIPATHI</span>
+          </h2>
+          <span
+            aria-hidden="true"
+            className="mt-2.5 h-1.5 w-20 rounded-full bg-[#B8252A] shadow-md"
+          />
+
+          <p className="mt-3 text-xs sm:text-sm font-medium text-[#FAF8F5]/90 leading-relaxed bg-black/55 backdrop-blur-[3px] border-r-2 border-[#F2B705] pr-3 py-1.5 rounded-l drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+            Driving vision, partnerships &amp; high-impact execution from day
+            one.
+          </p>
         </div>
       </div>
     </section>
