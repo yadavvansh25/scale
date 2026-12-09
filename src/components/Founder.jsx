@@ -11,6 +11,10 @@ const SEQUENCE_CONFIG = {
     `/founder-frames/ezgif-frame-${String(index).padStart(3, '0')}.jpg`,
 }
 
+function clamp01(v) {
+  return Math.max(0, Math.min(1, v))
+}
+
 function drawFrameWithHeadroom(canvas, img) {
   if (!canvas || !img || !img.complete || img.naturalWidth === 0) return
   const ctx = canvas.getContext('2d')
@@ -63,6 +67,10 @@ export default function Founder() {
     const playhead = { frame: 0 }
     let targetFrame = 0
     let lastDrawnIndex = -1
+
+    // Smooth state for left/right typography reveal + upward scroll glide
+    const typoTarget = { progress: 0 }
+    const typoCurrent = { enter: 0, opacity: 0, liftY: 0 }
 
     const findBestLoadedFrame = (desiredIdx) => {
       const clamped = Math.max(0, Math.min(total - 1, desiredIdx))
@@ -122,14 +130,37 @@ export default function Founder() {
       frames[i] = img
     }
 
+    const applyTypographyStyles = () => {
+      if (!leftTypo && !rightTypo) return
+      const e = typoCurrent.enter
+      const op = typoCurrent.opacity
+      const liftY = typoCurrent.liftY
+
+      if (leftTypo) {
+        const xPct = -100 * (1 - e)
+        const skew = 8 * (1 - e)
+        leftTypo.style.opacity = op.toFixed(3)
+        leftTypo.style.transform = `translate3d(${xPct.toFixed(2)}%, ${liftY.toFixed(1)}px, 0) skewX(${skew.toFixed(2)}deg)`
+      }
+
+      if (rightTypo) {
+        const xPct = 100 * (1 - e)
+        const skew = -8 * (1 - e)
+        rightTypo.style.opacity = op.toFixed(3)
+        rightTypo.style.transform = `translate3d(${xPct.toFixed(2)}%, ${liftY.toFixed(1)}px, 0) skewX(${skew.toFixed(2)}deg)`
+      }
+    }
+
     const stepSequence = (_time, deltaTimeMs) => {
       if (isDisposed) return
       const dt = Math.min(0.05, (deltaTimeMs || 16.67) / 1000)
-      const damping = 1 - Math.exp(-dt * 8.5)
-      const diff = targetFrame - playhead.frame
+      const frameDamp = 1 - Math.exp(-dt * 8.5)
+      const typoDamp = 1 - Math.exp(-dt * 12)
 
+      // 1. Frame playhead smoothing
+      const diff = targetFrame - playhead.frame
       if (Math.abs(diff) > 0.05) {
-        playhead.frame += diff * damping
+        playhead.frame += diff * frameDamp
       } else {
         playhead.frame = targetFrame
       }
@@ -142,94 +173,44 @@ export default function Founder() {
           lastDrawnIndex = drawIdx
         }
       }
+
+      // 2. Typography reveal (progress >= 0.65) + upward glide (0.75 -> 1.0)
+      const p = typoTarget.progress
+      const enterLinear = clamp01((p - 0.65) / 0.14)
+      const targetEnter = 1 - Math.pow(1 - enterLinear, 3)
+      const targetOpacity = p >= 0.65 ? Math.min(1, clamp01((p - 0.65) / 0.07)) : 0
+      const targetLiftY = p > 0.75 ? -220 * clamp01((p - 0.75) / 0.25) : 0
+
+      typoCurrent.enter += (targetEnter - typoCurrent.enter) * typoDamp
+      typoCurrent.opacity += (targetOpacity - typoCurrent.opacity) * typoDamp
+      typoCurrent.liftY += (targetLiftY - typoCurrent.liftY) * typoDamp
+
+      applyTypographyStyles()
     }
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const seqProxy = { frame: 0 }
+        // Set hidden off-screen start state cleanly before scroll enters
+        applyTypographyStyles()
 
-        if (leftTypo) {
-          gsap.set(leftTypo, { xPercent: -110, skewX: 8, opacity: 0, y: 0 })
-        }
-        if (rightTypo) {
-          gsap.set(rightTypo, { xPercent: 110, skewX: -8, opacity: 0, y: 0 })
-        }
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: pinWrap,
-            start: 'top top',
-            end: '+=1750',
-            pin: true,
-            pinSpacing: true,
-            scrub: 0.45,
-            invalidateOnRefresh: true,
-            refreshPriority: 2,
+        ScrollTrigger.create({
+          trigger: pinWrap,
+          start: 'top top',
+          end: '+=1750',
+          pin: true,
+          pinSpacing: true,
+          scrub: 0.45,
+          invalidateOnRefresh: true,
+          refreshPriority: 2,
+          onUpdate: (self) => {
+            const p = clamp01(self.progress)
+            const frameProgress = clamp01(p / 0.75)
+            targetFrame = Math.round(frameProgress * (total - 1))
+            typoTarget.progress = p
           },
         })
-
-        // Phase 1 (0 -> 0.72): Play full 107-frame sequence (0 .. 106)
-        tl.to(
-          seqProxy,
-          {
-            frame: total - 1,
-            duration: 0.72,
-            ease: 'none',
-            onUpdate: () => {
-              targetFrame = Math.round(seqProxy.frame)
-            },
-          },
-          0
-        )
-
-        // Phase 2 (0.72 -> 0.86): Dramatic left & right editorial typography entrance
-        if (leftTypo) {
-          tl.fromTo(
-            leftTypo,
-            { xPercent: -110, skewX: 8, opacity: 0, y: 0 },
-            {
-              xPercent: 0,
-              skewX: 0,
-              opacity: 1,
-              y: 0,
-              duration: 0.14,
-              ease: 'power3.out',
-            },
-            0.72
-          )
-        }
-
-        if (rightTypo) {
-          tl.fromTo(
-            rightTypo,
-            { xPercent: 110, skewX: -8, opacity: 0, y: 0 },
-            {
-              xPercent: 0,
-              skewX: 0,
-              opacity: 1,
-              y: 0,
-              duration: 0.14,
-              ease: 'power3.out',
-            },
-            0.72
-          )
-        }
-
-        // Phase 3 (0.86 -> 1.0): Smooth upward scroll glide before unpinning into ParallaxCTA
-        const bothBlocks = [leftTypo, rightTypo].filter(Boolean)
-        if (bothBlocks.length > 0) {
-          tl.to(
-            bothBlocks,
-            {
-              y: -180,
-              duration: 0.14,
-              ease: 'power1.inOut',
-            },
-            0.86
-          )
-        }
 
         gsap.ticker.add(stepSequence)
       })
@@ -262,9 +243,10 @@ export default function Founder() {
         ref={pinWrapRef}
         className="relative h-svh w-full flex items-center justify-center bg-black py-8 sm:py-12 px-4 sm:px-8 overflow-hidden"
       >
+        {/* Canvas Stage strictly on z-10 */}
         <div
           ref={stageRef}
-          className="relative w-full h-full flex items-center justify-center overflow-hidden"
+          className="relative z-10 w-full h-full flex items-center justify-center overflow-hidden"
         >
           <canvas
             ref={canvasRef}
@@ -273,48 +255,55 @@ export default function Founder() {
           />
         </div>
 
-        {/* Left Editorial Typography Block — CO-FOUNDER · VANSH YADAV */}
-        <div
-          ref={leftTypoRef}
-          className="pointer-events-none opacity-0 motion-reduce:opacity-100 absolute z-20 top-7 left-4 sm:left-8 md:top-auto md:bottom-14 lg:left-12 lg:bottom-20 max-w-[270px] sm:max-w-[330px] lg:max-w-[390px] will-change-transform"
-        >
-          <div className="inline-flex items-center gap-2 bg-[#F2B705] text-[#0E1F3A] px-2.5 py-1 rounded text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.22em] shadow-lg">
-            CO-FOUNDER
+        {/* Guaranteed Top-Layer Typography Overlay strictly on z-30 */}
+        <div className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
+          {/* Left Editorial Typography Block — CO-FOUNDER · VANSH YADAV */}
+          <div className="absolute left-4 sm:left-10 top-1/2 -translate-y-1/2 max-w-[44vw] sm:max-w-[38vw] lg:max-w-[390px]">
+            <div
+              ref={leftTypoRef}
+              className="opacity-0 motion-reduce:opacity-100 will-change-transform drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]"
+            >
+              <div className="inline-flex items-center gap-2 bg-[#F2B705] text-[#0E1F3A] px-2.5 py-1 rounded text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.22em] shadow-lg">
+                CO-FOUNDER
+              </div>
+
+              <h2 className="font-['Archivo_Black'] uppercase text-[clamp(1.35rem,4.3vw,4.1rem)] leading-[0.88] tracking-[-0.03em] text-white mt-2.5">
+                VANSH
+                <span className="block text-[#F2B705]">YADAV</span>
+              </h2>
+
+              <p className="mt-3 text-[11px] sm:text-sm font-medium text-[#FAF8F5] leading-relaxed bg-black/60 backdrop-blur-[3px] border-l-2 border-[#B8252A] pl-3 py-1.5 rounded-r">
+                Full-stack builder &amp; AI engineer turning ideas into fast,
+                scalable products.
+              </p>
+            </div>
           </div>
 
-          <h2 className="font-['Archivo_Black'] uppercase text-[clamp(2rem,4.5vw,4.3rem)] leading-[0.88] tracking-[-0.03em] text-white mt-2.5 drop-shadow-[0_10px_28px_rgba(0,0,0,0.95)]">
-            VANSH
-            <span className="block text-[#F2B705]">YADAV</span>
-          </h2>
+          {/* Right Editorial Typography Block — FOUNDER · UTSAV TRIPATHI */}
+          <div className="absolute right-4 sm:right-10 top-1/2 -translate-y-1/2 max-w-[44vw] sm:max-w-[38vw] lg:max-w-[390px] text-right">
+            <div
+              ref={rightTypoRef}
+              className="opacity-0 motion-reduce:opacity-100 flex flex-col items-end will-change-transform drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]"
+            >
+              <div className="inline-flex items-center gap-2 bg-[#B8252A] text-white px-2.5 py-1 rounded text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.22em] shadow-lg">
+                FOUNDER
+              </div>
 
-          <p className="mt-3 text-xs sm:text-sm font-medium text-[#FAF8F5]/90 leading-relaxed bg-black/55 backdrop-blur-[3px] border-l-2 border-[#B8252A] pl-3 py-1.5 rounded-r drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-            Full-stack builder &amp; AI engineer turning ideas into fast,
-            scalable products.
-          </p>
-        </div>
+              <h2 className="font-['Archivo_Black'] uppercase text-[clamp(1.35rem,4.3vw,4.1rem)] leading-[0.88] tracking-[-0.03em] text-white mt-2.5">
+                UTSAV
+                <span className="block text-[#FAF8F5]">TRIPATHI</span>
+              </h2>
+              <span
+                aria-hidden="true"
+                className="mt-2.5 h-1.5 w-16 sm:w-20 rounded-full bg-[#B8252A] shadow-md"
+              />
 
-        {/* Right Editorial Typography Block — FOUNDER · UTSAV TRIPATHI */}
-        <div
-          ref={rightTypoRef}
-          className="pointer-events-none opacity-0 motion-reduce:opacity-100 absolute z-20 bottom-7 right-4 sm:right-8 md:bottom-14 lg:right-12 lg:bottom-20 max-w-[270px] sm:max-w-[330px] lg:max-w-[390px] text-right flex flex-col items-end will-change-transform"
-        >
-          <div className="inline-flex items-center gap-2 bg-[#B8252A] text-white px-2.5 py-1 rounded text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.22em] shadow-lg">
-            FOUNDER
+              <p className="mt-3 text-[11px] sm:text-sm font-medium text-[#FAF8F5] leading-relaxed bg-black/60 backdrop-blur-[3px] border-r-2 border-[#F2B705] pr-3 py-1.5 rounded-l">
+                Driving vision, partnerships &amp; high-impact execution from
+                day one.
+              </p>
+            </div>
           </div>
-
-          <h2 className="font-['Archivo_Black'] uppercase text-[clamp(2rem,4.5vw,4.3rem)] leading-[0.88] tracking-[-0.03em] text-white mt-2.5 drop-shadow-[0_10px_28px_rgba(0,0,0,0.95)]">
-            UTSAV
-            <span className="block text-[#FAF8F5]">TRIPATHI</span>
-          </h2>
-          <span
-            aria-hidden="true"
-            className="mt-2.5 h-1.5 w-20 rounded-full bg-[#B8252A] shadow-md"
-          />
-
-          <p className="mt-3 text-xs sm:text-sm font-medium text-[#FAF8F5]/90 leading-relaxed bg-black/55 backdrop-blur-[3px] border-r-2 border-[#F2B705] pr-3 py-1.5 rounded-l drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-            Driving vision, partnerships &amp; high-impact execution from day
-            one.
-          </p>
         </div>
       </div>
     </section>
