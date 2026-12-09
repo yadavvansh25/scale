@@ -1,40 +1,10 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Calendar, Check, Clock, Users } from 'lucide-react'
+import { ExternalLink, Star } from 'lucide-react'
 import { buildWhatsAppUrl } from '../lib/utils'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const CLINIC_QUEUE = [
-  {
-    token: '#A-104',
-    initials: 'PS',
-    patient: 'Priya Sharma',
-    slot: '11:15 AM',
-    status: 'In Consultation',
-    avatarClass: 'bg-[#1B3A63]/10 text-[#1B3A63]',
-    badgeClass: 'bg-blue-50/90 text-[#1B3A63] border-blue-200/80',
-  },
-  {
-    token: '#A-105',
-    initials: 'RV',
-    patient: 'Rohan Verma',
-    slot: '11:30 AM',
-    status: 'Confirmed Online',
-    avatarClass: 'bg-emerald-500/10 text-emerald-700',
-    badgeClass: 'bg-emerald-50/90 text-emerald-700 border-emerald-200/80',
-  },
-  {
-    token: '#A-106',
-    initials: 'MJ',
-    patient: 'Meera Joshi',
-    slot: '11:45 AM',
-    status: 'WhatsApp Reminded',
-    avatarClass: 'bg-amber-500/15 text-amber-800',
-    badgeClass: 'bg-amber-50/90 text-amber-800 border-amber-200/80',
-  },
-]
 
 const TESTIMONIAL_QUOTE =
   "SCALE didn't just hand us a website — they built a complete appointment system that our clinic staff and patients actually love using every single day."
@@ -273,104 +243,45 @@ export default function CaseStudyHorizontal({ onOpenWhatsApp }) {
                       <span className="h-2.5 w-2.5 rounded-full bg-[#E5DFD3]" />
                     </div>
 
-                    <div className="px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#E5DFD3]/80 text-[11px] font-medium text-[#4A5568] truncate">
-                      drankitaagrawal.in/dashboard
-                    </div>
+                    <a
+                      href="https://skin-one-clinic.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#E5DFD3]/80 hover:border-[#1B3A63]/40 text-[11px] font-medium text-[#4A5568] hover:text-[#1B3A63] transition-colors truncate"
+                    >
+                      <span className="truncate">skin-one-clinic.vercel.app</span>
+                      <ExternalLink className="w-3 h-3 shrink-0 opacity-70" aria-hidden="true" />
+                    </a>
 
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700 shrink-0">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      Live Queue
+                      Live Site
                     </span>
                   </div>
 
-                  {/* Refined Dashboard UI Inside */}
-                  <div className="p-4 sm:p-5 space-y-4">
-                    {/* Clean 3-Card KPI Strip */}
-                    <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-                      <div className="bg-white rounded-xl border border-[#E5DFD3]/80 p-3.5">
-                        <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
-                          <Calendar className="w-3.5 h-3.5 text-[#1B3A63]" aria-hidden="true" />
-                          <span>Today</span>
-                        </div>
-                        <div className="font-['Archivo_Black'] text-base sm:text-lg text-[#1B3A63] mt-1.5 tracking-tight">
-                          34 Slots
-                        </div>
-                      </div>
-
-                      <div className="bg-white rounded-xl border border-[#E5DFD3]/80 p-3.5">
-                        <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
-                          <Users className="w-3.5 h-3.5 text-[#1B3A63]" aria-hidden="true" />
-                          <span>Checked In</span>
-                        </div>
-                        <div className="font-['Archivo_Black'] text-base sm:text-lg text-[#1B3A63] mt-1.5 tracking-tight">
-                          21
-                        </div>
-                      </div>
-
-                      <div className="bg-white rounded-xl border border-[#E5DFD3]/80 p-3.5">
-                        <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
-                          <Clock className="w-3.5 h-3.5 text-[#B8252A]" aria-hidden="true" />
-                          <span>Avg Wait</span>
-                        </div>
-                        <div className="font-['Archivo_Black'] text-base sm:text-lg text-[#1B3A63] mt-1.5 tracking-tight">
-                          6 min
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Clean Patient Queue List */}
-                    <div className="bg-white rounded-xl border border-[#E5DFD3]/80 divide-y divide-[#E5DFD3]/70">
-                      {CLINIC_QUEUE.map((row) => (
-                        <div
-                          key={row.token}
-                          className="flex items-center justify-between gap-3 px-3.5 sm:px-4 py-3 text-xs"
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <span
-                              aria-hidden="true"
-                              className={`h-7 w-7 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${row.avatarClass}`}
-                            >
-                              {row.initials}
-                            </span>
-                            <div className="flex items-center gap-2 min-w-0">
-                              <span className="font-mono text-[11px] font-semibold text-[#64748B] shrink-0">
-                                {row.token}
-                              </span>
-                              <span className="font-semibold text-[#1B3A63] truncate">
-                                {row.patient}
-                              </span>
-                            </div>
-                          </div>
-
-                          <div className="flex items-center gap-2.5 shrink-0">
-                            <span className="hidden sm:inline text-[11px] font-medium text-[#64748B]">
-                              {row.slot}
-                            </span>
-                            <span
-                              className={`px-2.5 py-0.5 rounded-full border text-[10px] font-semibold ${row.badgeClass}`}
-                            >
-                              {row.status}
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                  {/* Live Website Screenshot (Top Chrome Cropped Cleanly) */}
+                  <div className="overflow-hidden aspect-[16/9] bg-white relative">
+                    <img
+                      src="/case-studies/skinoneclinic.jpg"
+                      alt="Skin One Clinic — Dr. Ankita Agrawal Website"
+                      className="w-full h-full object-cover object-bottom block select-none"
+                    />
                   </div>
                 </div>
 
                 {/* Floating Depth Accent Notification Card */}
                 <div
                   ref={toastRef}
-                  className="hidden sm:flex items-center gap-3 bg-white border border-[#E5DFD3] rounded-xl px-4 py-3 shadow-xl -mt-6 mr-4 ml-auto relative z-10 w-fit will-change-transform"
+                  className="hidden sm:flex items-center gap-2.5 bg-white border border-[#E5DFD3] rounded-xl px-4 py-3 shadow-xl -mt-6 mr-4 ml-auto relative z-10 w-fit will-change-transform"
                 >
                   <span
                     aria-hidden="true"
-                    className="h-6 w-6 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0"
+                    className="h-6 w-6 rounded-full bg-amber-50 border border-amber-200 text-amber-500 flex items-center justify-center shrink-0"
                   >
-                    <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
                   </span>
                   <span className="text-xs font-semibold text-[#1B3A63]">
-                    WhatsApp Reminder Sent · Zero No-Shows
+                    4.9★ · 303+ Google Reviews · Live Site
                   </span>
                 </div>
               </div>
