@@ -70,76 +70,53 @@ export const COLLAGE_COLUMNS = [
   ],
 ]
 
-export const SCALE_PILLARS = [
+export const PORTFOLIO_PROJECTS = [
   {
-    badge: 'S',
-    title: 'Software',
-    description: 'Custom web apps, booking portals, billing & admin dashboards.',
+    id: 'ankita-clinic',
+    title: 'Dr. Ankita Agrawal Clinic',
+    category: 'Healthcare',
+    summary: 'Website & Doctor Appointment Dashboard',
+    stack: ['React', 'Tailwind', 'Dashboard'],
+    variant: 'clinic',
   },
   {
-    badge: 'C',
-    title: 'Cloud',
-    description: 'Fast, secure backends, Supabase/AWS architecture & API integrations.',
+    id: 'panchwati-hotel',
+    title: 'Panchwati Hotel & Arogyadham',
+    category: 'Hospitality',
+    summary: 'Booking Website & Supabase Ticketing System',
+    stack: ['React', 'Supabase', 'Billing'],
+    variant: 'hospitality',
   },
   {
-    badge: 'A',
-    title: 'Apps',
-    description: 'High-performance Android & cross-platform mobile applications.',
+    id: 'kissanops-yukti',
+    title: 'KissanOps (YUKTI)',
+    category: 'AgriTech Mobile App',
+    summary: 'Voice-Assisted Farm Machinery Rental App',
+    stack: ['React Native', 'FastAPI', 'Supabase'],
+    variant: 'agritech',
   },
   {
-    badge: 'L·E',
-    title: 'Leading Engineering',
-    description: 'Clean, maintainable code built for long-term scale.',
-  },
-]
-
-export const FACILITY_CARDS = [
-  {
-    num: '01',
-    title: 'Business Websites & Landing Pages',
-    description:
-      'High-converting, SEO-ready, mobile-first websites engineered to bring inquiries.',
-    variant: 'navy',
-    icon: 'globe',
+    id: 'vayumitra-ai',
+    title: 'VayuMitra AI',
+    category: 'AI & Cloud',
+    summary: 'Real-Time Winter Smog & Urban Air Quality Assistant',
+    stack: ['FastAPI', 'Vite', 'Gemini AI'],
+    variant: 'airquality',
   },
   {
-    num: '02',
-    title: 'Custom Software & Admin Dashboards',
-    description:
-      'Tailored booking systems, CRM portals, ticketing, and business automation tools.',
-    variant: 'crimson',
-    icon: 'layout',
+    id: 'eventcraft-ai',
+    title: 'EventCraft AI',
+    category: 'GenAI Platform',
+    summary: 'Intelligent Event Planning & Timeline Assistant',
+    stack: ['React', 'AI', 'Cloud'],
+    variant: 'eventcraft',
   },
   {
-    num: '03',
-    title: 'Mobile App Development',
-    description:
-      'Smooth React Native & Android apps with offline-first UX and Play Store launch support.',
-    variant: 'cream',
-    icon: 'smartphone',
-  },
-  {
-    num: '04',
-    title: 'AI & Smart Automation',
-    description:
-      'Custom AI assistants, WhatsApp workflows, and real-time data integrations for modern teams.',
-    variant: 'white',
-    icon: 'bot',
-  },
-  {
-    num: '05',
-    title: 'UI/UX Design & Prototyping',
-    description:
-      'Clean, uncluttered, conversion-focused interfaces approved by you before a single line of code is written.',
-    variant: 'white',
-    icon: 'pen',
-  },
-  {
-    num: '06',
-    title: 'Hosting, Security & Monthly AMC',
-    description:
-      'SSL, cloud deployment, backups, uptime monitoring, and fast post-launch updates.',
-    variant: 'white',
-    icon: 'shield',
+    id: 'aaradhya-beauty',
+    title: 'Aaradhya Beauty Parlour',
+    category: 'Local Brand',
+    summary: 'Fast Mobile-First Business Website & Booking CTA',
+    stack: ['React', 'Vite', 'SEO'],
+    variant: 'beauty',
   },
 ]

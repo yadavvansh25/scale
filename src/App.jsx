@@ -7,6 +7,8 @@ import { MessageCircle } from 'lucide-react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import ScaleFacilitiesDeal from './components/ScaleFacilitiesDeal'
+import CaseStudyHorizontal from './components/CaseStudyHorizontal'
+import PortfolioGrid from './components/PortfolioGrid'
 import { buildWhatsAppUrl } from './lib/utils'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -40,7 +42,12 @@ function ScaleStudio() {
     gsap.ticker.add(updateLenis)
     gsap.ticker.lagSmoothing(0)
 
+    const rafRefresh = requestAnimationFrame(() => {
+      ScrollTrigger.refresh()
+    })
+
     return () => {
+      cancelAnimationFrame(rafRefresh)
       gsap.ticker.remove(updateLenis)
       lenis.destroy()
       lenisRef.current = null
@@ -57,17 +64,8 @@ function ScaleStudio() {
       return
     }
 
-    if (selector === '#work' || selector === '#collage-showcase') {
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(460)
-        return
-      }
-      const collageEl = document.querySelector('#collage-showcase')
-      collageEl?.scrollIntoView({ behavior: 'auto', block: 'center' })
-      return
-    }
-
-    const target = document.querySelector(selector)
+    const mappedSelector = selector === '#work' ? '#portfolio' : selector
+    const target = document.querySelector(mappedSelector)
     if (!target) return
 
     if (lenisRef.current) {
@@ -88,6 +86,8 @@ function ScaleStudio() {
       <main id="main-content" className="flex-1">
         <Hero onScrollTo={handleScrollTo} />
         <ScaleFacilitiesDeal id="services" />
+        <CaseStudyHorizontal />
+        <PortfolioGrid />
       </main>
 
       {/* Fixed Bottom-Right Floating WhatsApp Button */}
