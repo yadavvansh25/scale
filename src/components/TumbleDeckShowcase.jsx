@@ -157,10 +157,13 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
     [stepBy]
   )
 
-  // GSAP ScrollTrigger scrub driving targetPos smoothly across tall wrapper
+  // GSAP ScrollTrigger scrub driving targetPos quickly and responsively across compact wrapper
   useEffect(() => {
     const wrapper = wrapperRef.current
-    if (!wrapper || len <= 1 || reducedMotion) return undefined
+    if (!wrapper || len <= 1 || reducedMotion) {
+      const raf = requestAnimationFrame(() => ScrollTrigger.refresh())
+      return () => cancelAnimationFrame(raf)
+    }
 
     const maxIndex = Math.max(1, len - 1)
     let lastProgress = -1
@@ -193,10 +196,15 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
       })
     }, wrapperRef)
 
-    return () => ctx.revert()
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh())
+
+    return () => {
+      cancelAnimationFrame(raf)
+      ctx.revert()
+    }
   }, [len, reducedMotion])
 
-  // Slower, silkier gsap.ticker damping (1 - Math.exp(-dt * 4.5))
+  // Snappy gsap.ticker damping (1 - Math.exp(-dt * 12)) with tight 5e-3 snap threshold
   useEffect(() => {
     if (len <= 0) return undefined
 
@@ -236,9 +244,9 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
     const tick = (_time, deltaTimeMs) => {
       if (!dragRef.current) {
         const dt = Math.min(0.05, (deltaTimeMs || 16.67) / 1000)
-        const damping = reducedMotion ? 1 : 1 - Math.exp(-dt * 4.5)
+        const damping = reducedMotion ? 1 : 1 - Math.exp(-dt * 12)
         const diff = targetRef.current - progressRef.current
-        if (Math.abs(diff) > 0.0005) {
+        if (Math.abs(diff) > 5e-3) {
           progressRef.current += diff * damping
         } else {
           progressRef.current = targetRef.current
@@ -279,8 +287,9 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
         : Math.abs(dy) >= Math.abs(dx)
           ? dy
           : dx
-    // Controlled 420px-feel drag distance per card
-    const next = dragRef.current.startProgress - primaryDelta / 220
+    // Brisk 160px drag distance per card
+    const scrollPerCard = 160
+    const next = dragRef.current.startProgress - primaryDelta / scrollPerCard
     progressRef.current = next
     targetRef.current = next
     manualOffsetRef.current = next - scrollBaseRef.current
@@ -330,13 +339,14 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
     }
   }
 
-  const runwayHeightSvh = Math.max(2.5, len * 0.65) * 100
+  const runwayFactor =
+    len <= 1 ? 1 : Math.min(2.6, Math.max(1.8, 1.3 + len * 0.12))
 
   return (
     <div
       ref={wrapperRef}
       style={{
-        height: reducedMotion ? 'auto' : `${runwayHeightSvh}svh`,
+        height: reducedMotion ? 'auto' : `calc(${runwayFactor} * 100svh)`,
         '--color-background': '#FAF8F5',
         '--color-foreground': '#1B3A63',
         '--color-primary': '#B8252A',
