@@ -23,8 +23,7 @@ export const PROJECTS = [
     techStack: ['React', 'GSAP', 'Supabase'],
     cardBg: '#1C252C',
     accentColor: '#D4AF37',
-    isLight: false,
-    uiType: 'hotel',
+    coverImage: '/covers/hotel.png',
   },
   {
     id: 'plaksha-ridge',
@@ -42,8 +41,7 @@ export const PROJECTS = [
     techStack: ['React', 'Lenis', 'Tailwind'],
     cardBg: '#1B3A63',
     accentColor: '#F2B705',
-    isLight: false,
-    uiType: 'campus',
+    coverImage: '/covers/school.png',
   },
   {
     id: 'pulsering-health',
@@ -61,8 +59,7 @@ export const PROJECTS = [
     techStack: ['Three.js', 'FastAPI', 'React'],
     cardBg: '#0F172A',
     accentColor: '#10B981',
-    isLight: false,
-    uiType: 'healthtech',
+    coverImage: '/covers/medical.png',
   },
   {
     id: 'masque-table',
@@ -80,8 +77,7 @@ export const PROJECTS = [
     techStack: ['React', 'GSAP', 'Motion'],
     cardBg: '#4A1C1A',
     accentColor: '#E8D5B7',
-    isLight: false,
-    uiType: 'dining',
+    coverImage: '/covers/restaurant.png',
   },
   {
     id: 'cultforge-arena',
@@ -99,8 +95,7 @@ export const PROJECTS = [
     techStack: ['React', 'Motion', 'Node.js'],
     cardBg: '#18181B',
     accentColor: '#EF4444',
-    isLight: false,
-    uiType: 'fitness',
+    coverImage: '/covers/gym.png',
   },
   {
     id: 'atelier-luxe',
@@ -118,8 +113,7 @@ export const PROJECTS = [
     techStack: ['React', 'Vite', 'Tailwind'],
     cardBg: '#F3EFE6',
     accentColor: '#5C2D16',
-    isLight: true,
-    uiType: 'salon',
+    coverImage: '/covers/salon.png',
   },
   {
     id: 'atherflow-d2c',
@@ -137,8 +131,7 @@ export const PROJECTS = [
     techStack: ['React', 'GSAP', 'Razorpay'],
     cardBg: '#0F2537',
     accentColor: '#38BDF8',
-    isLight: false,
-    uiType: 'ecommerce',
+    coverImage: '/covers/ecommerce.png',
   },
   {
     id: 'smoor-bakehouse',
@@ -156,8 +149,7 @@ export const PROJECTS = [
     techStack: ['React', 'Tailwind', 'Supabase'],
     cardBg: '#5C2D16',
     accentColor: '#F59E0B',
-    isLight: false,
-    uiType: 'bakery',
+    coverImage: '/covers/bakery.png',
   },
   {
     id: 'slotsync-pro',
@@ -175,8 +167,7 @@ export const PROJECTS = [
     techStack: ['React', 'FastAPI', 'PostgreSQL'],
     cardBg: '#1E293B',
     accentColor: '#6366F1',
-    isLight: false,
-    uiType: 'saas',
+    coverImage: '/covers/booking.png',
   },
   {
     id: 'vowcraft-royal',
@@ -194,8 +185,7 @@ export const PROJECTS = [
     techStack: ['React', 'GSAP', 'Motion'],
     cardBg: '#8B1A1F',
     accentColor: '#F2B705',
-    isLight: false,
-    uiType: 'wedding',
+    coverImage: '/covers/wedding.png',
   },
 ]
 

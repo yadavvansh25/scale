@@ -5,7 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight } from 'lucide-react'
 import { HERO_COLLAGE_COLUMNS } from '../data/projects'
 import { buildWhatsAppUrl, cn } from '../lib/utils'
-import ProjectMockup from './ProjectMockup'
 import TornPaperDivider from './TornPaperDivider'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -14,38 +13,15 @@ function HeroCollageCard({ project }) {
   return (
     <article
       style={{ backgroundColor: project.cardBg }}
-      className={cn(
-        'rounded-2xl overflow-hidden shadow-lg p-4 sm:p-5 min-h-[290px] sm:min-h-[320px] flex flex-col justify-between border',
-        project.isLight
-          ? 'border-[#1B3A63]/15 text-[#1B3A63]'
-          : 'border-white/10 text-white'
-      )}
+      className="aspect-[3/4] rounded-2xl overflow-hidden shadow-lg relative group"
     >
-      <div>
-        <span
-          className={cn(
-            'inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider',
-            project.isLight
-              ? 'bg-[#5C2D16]/10 text-[#5C2D16]'
-              : 'bg-white/10 text-white/90'
-          )}
-        >
-          {project.category}
-        </span>
-
-        <h3
-          className={cn(
-            'font-heading text-lg sm:text-xl font-extrabold leading-tight mt-2',
-            project.isLight ? 'text-[#5C2D16]' : 'text-white'
-          )}
-        >
-          {project.title}
-        </h3>
-      </div>
-
-      <div className="mt-4">
-        <ProjectMockup project={project} size="card" />
-      </div>
+      <img
+        src={project.coverImage}
+        alt={project.title}
+        loading="eager"
+        decoding="async"
+        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 select-none"
+      />
     </article>
   )
 }
@@ -279,7 +255,7 @@ export default function Hero({ onScrollTo }) {
           </motion.p>
         </div>
 
-        {/* Right Column: Full-Bleed Rich Color-Blocked 3-Column Vertical Collage */}
+        {/* Right Column: Full-Bleed 3-Column Studio Cover Collage */}
         <div
           id="collage-showcase"
           ref={collageSlotRef}

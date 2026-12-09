@@ -11,7 +11,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight, Sparkles, X } from 'lucide-react'
 import { FILTER_GROUPS, PROJECTS } from '../data/projects'
 import { buildWhatsAppUrl, cn } from '../lib/utils'
-import ProjectMockup from './ProjectMockup'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -64,54 +63,39 @@ function PortfolioTiltCard({ project, onSelect }) {
         <button
           type="button"
           onClick={(e) => onSelect(project, e.currentTarget)}
-          className="cursor-pointer group relative w-full h-full text-left rounded-2xl border border-[#E5DFD3] bg-white p-5 flex flex-col justify-between shadow-xs hover:border-[#1B3A63]/40 hover:shadow-[0_20px_48px_rgba(27,58,99,0.12)] transition-shadow duration-300"
+          className="cursor-pointer group relative w-full h-full text-left rounded-2xl border border-[#E5DFD3] bg-white p-4 sm:p-5 flex flex-col justify-between shadow-xs hover:border-[#1B3A63]/40 hover:shadow-[0_20px_48px_rgba(27,58,99,0.12)] transition-shadow duration-300"
         >
           <div className="w-full">
-            {/* Color-Blocked Preview Frame with Inner Zoom */}
+            {/* Real 3:4 Studio Cover Image Frame */}
             <div
               style={{ backgroundColor: project.cardBg }}
-              className={cn(
-                'relative h-52 w-full rounded-xl overflow-hidden p-4 flex flex-col justify-between border',
-                project.isLight ? 'border-[#1B3A63]/10' : 'border-black/10'
-              )}
+              className="relative aspect-[3/4] w-full rounded-xl overflow-hidden border border-black/10"
             >
-              <div className="flex items-center justify-between gap-2 z-10">
-                <span
-                  className={cn(
-                    'text-[10px] font-bold uppercase tracking-widest',
-                    project.isLight ? 'text-[#5C2D16]' : 'text-white/80'
-                  )}
-                >
-                  {project.filterGroup}
-                </span>
+              <img
+                src={project.coverImage}
+                alt={project.title}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 select-none"
+              />
 
-                {/* Floating "Inspect Project →" Pill */}
-                <motion.span
-                  initial={false}
-                  animate={
-                    hovered && !shouldReduceMotion
-                      ? { opacity: 1, y: 0, scale: 1 }
-                      : { opacity: 0, y: 6, scale: 0.94 }
-                  }
-                  transition={{ duration: 0.18, ease: 'easeOut' }}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#FAF8F5] text-[#1B3A63] px-3 py-1 text-[11px] font-bold shadow-md"
-                >
-                  <span>Inspect Project</span>
-                  <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </motion.span>
-              </div>
-
-              <div
-                className={cn(
-                  'transition-transform duration-500 ease-out will-change-transform',
-                  hovered && !shouldReduceMotion ? 'scale-[1.08]' : 'scale-100'
-                )}
+              {/* Floating "Inspect Project →" Hover Badge */}
+              <motion.span
+                initial={false}
+                animate={
+                  hovered && !shouldReduceMotion
+                    ? { opacity: 1, y: 0, scale: 1 }
+                    : { opacity: 0, y: 6, scale: 0.94 }
+                }
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+                className="pointer-events-none absolute top-3 right-3 z-10 inline-flex items-center gap-1 rounded-full bg-[#FAF8F5] text-[#1B3A63] px-3 py-1.5 text-[11px] font-bold shadow-lg"
               >
-                <ProjectMockup project={project} size="card" />
-              </div>
+                <span>Inspect Project</span>
+                <ArrowRight className="w-3 h-3" aria-hidden="true" />
+              </motion.span>
             </div>
 
-            {/* Card Copy */}
+            {/* Bottom Editorial Info Strip */}
             <div className="mt-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-block bg-[#1B3A63]/8 text-[#1B3A63] px-2.5 py-1 rounded-md text-[11px] font-semibold">
@@ -194,97 +178,86 @@ function ProjectPreviewModal({ project, onClose }) {
         }
         transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl rounded-2xl bg-[#FAF8F5] border border-[#E5DFD3] shadow-2xl overflow-hidden my-auto"
+        className="relative w-full max-w-4xl rounded-2xl bg-white border border-[#E5DFD3] shadow-2xl overflow-hidden my-auto"
       >
-        {/* Top Color-Blocked Mockup Header */}
-        <div
-          style={{ backgroundColor: project.cardBg }}
-          className={cn(
-            'relative p-6 sm:p-8 border-b',
-            project.isLight ? 'border-[#E5DFD3]' : 'border-white/10'
-          )}
+        <button
+          ref={closeBtnRef}
+          type="button"
+          onClick={onClose}
+          aria-label="Close project preview"
+          className="cursor-pointer absolute top-4 right-4 z-20 h-9 w-9 rounded-lg bg-[#FAF8F5] border border-[#E5DFD3] text-[#1B3A63] hover:bg-[#1B3A63] hover:text-white flex items-center justify-center transition-colors"
         >
-          <button
-            ref={closeBtnRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close project preview"
-            className={cn(
-              'cursor-pointer absolute top-4 right-4 h-9 w-9 rounded-lg flex items-center justify-center transition-colors',
-              project.isLight
-                ? 'bg-white text-[#1B3A63] border border-[#E5DFD3] hover:bg-[#FAF8F5]'
-                : 'bg-white/15 text-white hover:bg-white/25'
-            )}
+          <X className="w-4 h-4" aria-hidden="true" />
+        </button>
+
+        <div className="grid grid-cols-1 md:grid-cols-12">
+          {/* Left Side: Full High-Res 3:4 Studio Cover Image */}
+          <div
+            style={{ backgroundColor: project.cardBg }}
+            className="md:col-span-5 p-5 sm:p-6 flex items-center justify-center"
           >
-            <X className="w-4 h-4" aria-hidden="true" />
-          </button>
-
-          <div className="pr-10 mb-5">
-            <span
-              className={cn(
-                'inline-block px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider',
-                project.isLight
-                  ? 'bg-[#5C2D16]/10 text-[#5C2D16]'
-                  : 'bg-white/15 text-white'
-              )}
-            >
-              {project.category} · {project.filterGroup}
-            </span>
-            <h3
-              id="modal-project-title"
-              className={cn(
-                "font-['Archivo_Black'] uppercase text-2xl sm:text-3xl mt-2.5 tracking-tight",
-                project.isLight ? 'text-[#1B3A63]' : 'text-white'
-              )}
-            >
-              {project.title}
-            </h3>
-          </div>
-
-          <ProjectMockup project={project} size="modal" />
-        </div>
-
-        {/* Bright Editorial Body */}
-        <div className="p-6 sm:p-8 bg-white space-y-6">
-          {/* Motion Style Highlight */}
-          <div className="rounded-xl bg-[#FAF8F5] border border-[#E5DFD3] p-4 flex items-start gap-3">
-            <Sparkles
-              className="w-5 h-5 text-[#B8252A] shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-            <div>
-              <div className="text-[11px] font-bold uppercase tracking-widest text-[#B8252A]">
-                3D &amp; Scroll Motion Architecture
-              </div>
-              <div className="text-sm font-semibold text-[#1B3A63] mt-0.5">
-                {project.motionStyle}
-              </div>
+            <div className="w-full max-w-[300px] md:max-w-none aspect-[3/4] rounded-xl overflow-hidden shadow-xl">
+              <img
+                src={project.coverImage}
+                alt={project.title}
+                className="w-full h-full object-cover block"
+              />
             </div>
           </div>
 
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            {project.description}
-          </p>
-
-          {/* Metrics + Tech Stack */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#E5DFD3]">
-            <div className="grid grid-cols-2 gap-3">
-              {project.metrics.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="rounded-xl border border-[#E5DFD3] bg-[#FAF8F5] p-3"
+          {/* Right Side: Project Details, Motion Style, Metrics, Stack & CTA */}
+          <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div className="space-y-5">
+              <div className="pr-10">
+                <span className="inline-block bg-[#1B3A63]/8 text-[#1B3A63] px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider">
+                  {project.category} · {project.filterGroup}
+                </span>
+                <h3
+                  id="modal-project-title"
+                  className="font-['Archivo_Black'] uppercase text-2xl sm:text-3xl text-[#1B3A63] mt-3 tracking-tight leading-tight"
                 >
-                  <div className="font-['Archivo_Black'] text-xl text-[#1B3A63]">
-                    {metric.value}
+                  {project.title}
+                </h3>
+              </div>
+
+              {/* Motion Style Highlight */}
+              <div className="rounded-xl bg-[#FAF8F5] border border-[#E5DFD3] p-4 flex items-start gap-3">
+                <Sparkles
+                  className="w-5 h-5 text-[#B8252A] shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-widest text-[#B8252A]">
+                    3D &amp; Scroll Motion Architecture
                   </div>
-                  <div className="text-[11px] font-medium text-slate-600 mt-0.5">
-                    {metric.label}
+                  <div className="text-sm font-semibold text-[#1B3A63] mt-0.5">
+                    {project.motionStyle}
                   </div>
                 </div>
-              ))}
-            </div>
+              </div>
 
-            <div className="flex flex-col justify-between">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                {project.description}
+              </p>
+
+              {/* Key Metrics */}
+              <div className="grid grid-cols-2 gap-3 pt-2">
+                {project.metrics.map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="rounded-xl border border-[#E5DFD3] bg-[#FAF8F5] p-3.5"
+                  >
+                    <div className="font-['Archivo_Black'] text-xl text-[#1B3A63]">
+                      {metric.value}
+                    </div>
+                    <div className="text-[11px] font-medium text-slate-600 mt-0.5">
+                      {metric.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Tech Stack */}
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-2">
                   Tech Stack
@@ -301,30 +274,30 @@ function ProjectPreviewModal({ project, onClose }) {
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Action CTA */}
-          <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
-            <a
-              href={whatsAppHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 bg-[#1B3A63] hover:bg-[#132B4A] text-white px-6 py-3 rounded-md text-sm font-semibold transition-colors shadow-sm"
-            >
-              <span>Build Something Similar</span>
-              <ArrowRight
-                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </a>
+            {/* Action CTA */}
+            <div className="pt-4 border-t border-[#E5DFD3] flex flex-wrap items-center justify-between gap-3">
+              <a
+                href={whatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 bg-[#1B3A63] hover:bg-[#132B4A] text-white px-6 py-3 rounded-md text-sm font-semibold transition-colors shadow-sm"
+              >
+                <span>Build Something Similar</span>
+                <ArrowRight
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
 
-            <button
-              type="button"
-              onClick={onClose}
-              className="cursor-pointer px-4 py-2.5 rounded-md border border-[#E5DFD3] text-sm font-semibold text-[#475569] hover:text-[#1B3A63] hover:bg-[#FAF8F5] transition-colors"
-            >
-              Close Preview
-            </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="cursor-pointer px-4 py-2.5 rounded-md border border-[#E5DFD3] text-sm font-semibold text-[#475569] hover:text-[#1B3A63] hover:bg-[#FAF8F5] transition-colors"
+              >
+                Close
+              </button>
+            </div>
           </div>
         </div>
       </motion.div>

@@ -8,13 +8,13 @@ import { PROJECTS } from '../data/projects'
 gsap.registerPlugin(ScrollTrigger)
 
 const LEFT_FLANK = [
-  { project: PROJECTS[0], pos: 'top-8 -left-6 lg:left-6 opacity-35' }, // The Postcard Manor
-  { project: PROJECTS[6], pos: 'bottom-10 left-2 lg:left-14 opacity-30' }, // AtherFlow D2C
+  { project: PROJECTS[0], pos: 'top-6 -left-6 lg:left-6 opacity-35' }, // The Postcard Manor
+  { project: PROJECTS[6], pos: 'bottom-6 left-2 lg:left-14 opacity-30' }, // AtherFlow D2C
 ]
 
 const RIGHT_FLANK = [
-  { project: PROJECTS[2], pos: 'top-10 -right-6 lg:right-8 opacity-35' }, // PulseRing Health
-  { project: PROJECTS[9], pos: 'bottom-8 right-2 lg:right-14 opacity-30' }, // VowCraft Royal
+  { project: PROJECTS[2], pos: 'top-8 -right-6 lg:right-8 opacity-35' }, // PulseRing Health
+  { project: PROJECTS[9], pos: 'bottom-6 right-2 lg:right-14 opacity-30' }, // VowCraft Royal
 ]
 
 export default function ParallaxCTA({ onOpenWhatsApp }) {
@@ -144,27 +144,21 @@ export default function ParallaxCTA({ onOpenWhatsApp }) {
         }}
       />
 
-      {/* Floating Parallax Project Cards — Left & Right Flanks */}
+      {/* Floating Parallax Cover Cards — Left & Right Flanks */}
       <div aria-hidden="true" className="hidden md:block pointer-events-none">
         {LEFT_FLANK.map(({ project, pos }) => (
           <div
             key={project.id}
             style={{ backgroundColor: project.cardBg }}
-            className={`parallax-left-card absolute w-52 lg:w-60 rounded-2xl p-4 shadow-2xl border border-white/15 text-white will-change-transform ${pos}`}
+            className={`parallax-left-card absolute w-44 lg:w-52 aspect-[3/4] rounded-2xl p-1.5 shadow-2xl border border-white/15 will-change-transform ${pos}`}
           >
-            <span
-              className="text-[10px] font-bold uppercase tracking-widest"
-              style={{ color: project.accentColor }}
-            >
-              {project.category}
-            </span>
-            <div className="font-heading text-base font-bold mt-1">
-              {project.title}
-            </div>
-            <div className="mt-3 space-y-1.5 opacity-80">
-              <div className="h-2 w-4/5 rounded bg-white/25" />
-              <div className="h-2 w-3/5 rounded bg-white/15" />
-            </div>
+            <img
+              src={project.coverImage}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover rounded-xl"
+            />
           </div>
         ))}
 
@@ -172,21 +166,15 @@ export default function ParallaxCTA({ onOpenWhatsApp }) {
           <div
             key={project.id}
             style={{ backgroundColor: project.cardBg }}
-            className={`parallax-right-card absolute w-52 lg:w-60 rounded-2xl p-4 shadow-2xl border border-white/15 text-white will-change-transform ${pos}`}
+            className={`parallax-right-card absolute w-44 lg:w-52 aspect-[3/4] rounded-2xl p-1.5 shadow-2xl border border-white/15 will-change-transform ${pos}`}
           >
-            <span
-              className="text-[10px] font-bold uppercase tracking-widest"
-              style={{ color: project.accentColor }}
-            >
-              {project.category}
-            </span>
-            <div className="font-heading text-base font-bold mt-1">
-              {project.title}
-            </div>
-            <div className="mt-3 space-y-1.5 opacity-80">
-              <div className="h-2 w-4/5 rounded bg-white/25" />
-              <div className="h-2 w-3/5 rounded bg-white/15" />
-            </div>
+            <img
+              src={project.coverImage}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover rounded-xl"
+            />
           </div>
         ))}
       </div>
