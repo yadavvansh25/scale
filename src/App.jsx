@@ -110,7 +110,7 @@ function ScaleStudio() {
         <Hero onScrollTo={handleScrollTo} />
         <ScaleFacilitiesDeal id="services" />
         <CaseStudyHorizontal />
-        <PortfolioGrid />
+        <PortfolioGrid onScrollTo={handleScrollTo} />
         <Founder />
         <ParallaxCTA onOpenWhatsApp={() => setWhatsAppOpen(true)} />
       </main>

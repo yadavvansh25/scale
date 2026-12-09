@@ -1,136 +1,20 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from 'motion/react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowRight, Sparkles, X } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  Eye,
+  Sparkles,
+  X,
+} from 'lucide-react'
 import { FILTER_GROUPS, PROJECTS } from '../data/projects'
 import { buildWhatsAppUrl, cn } from '../lib/utils'
+import TumbleDeckShowcase from './TumbleDeckShowcase'
 
 gsap.registerPlugin(ScrollTrigger)
-
-function PortfolioTiltCard({ project, onSelect }) {
-  const shouldReduceMotion = useReducedMotion()
-  const cardRef = useRef(null)
-  const [hovered, setHovered] = useState(false)
-
-  const rawX = useMotionValue(0)
-  const rawY = useMotionValue(0)
-  const rotateX = useSpring(rawX, { stiffness: 260, damping: 24, mass: 0.5 })
-  const rotateY = useSpring(rawY, { stiffness: 260, damping: 24, mass: 0.5 })
-
-  const canTilt = () => {
-    if (shouldReduceMotion || typeof window === 'undefined') return false
-    return window.matchMedia('(pointer: fine)').matches
-  }
-
-  const handlePointerMove = (e) => {
-    if (!canTilt() || !cardRef.current) return
-    const rect = cardRef.current.getBoundingClientRect()
-    const px = (e.clientX - rect.left) / rect.width
-    const py = (e.clientY - rect.top) / rect.height
-    rawY.set((px - 0.5) * 14) // ±7 deg
-    rawX.set((0.5 - py) * 14) // ±7 deg
-  }
-
-  const handlePointerEnter = () => setHovered(true)
-
-  const handlePointerLeave = () => {
-    setHovered(false)
-    rawX.set(0)
-    rawY.set(0)
-  }
-
-  return (
-    <div style={{ perspective: 1100 }} className="h-full">
-      <motion.div
-        ref={cardRef}
-        onPointerMove={handlePointerMove}
-        onPointerEnter={handlePointerEnter}
-        onPointerLeave={handlePointerLeave}
-        style={{
-          rotateX: shouldReduceMotion ? 0 : rotateX,
-          rotateY: shouldReduceMotion ? 0 : rotateY,
-          transformStyle: 'preserve-3d',
-        }}
-        className="h-full will-change-transform"
-      >
-        <button
-          type="button"
-          onClick={(e) => onSelect(project, e.currentTarget)}
-          className="cursor-pointer group relative w-full h-full text-left rounded-2xl border border-[#E5DFD3] bg-white p-4 sm:p-5 flex flex-col justify-between shadow-xs hover:border-[#1B3A63]/40 hover:shadow-[0_20px_48px_rgba(27,58,99,0.12)] transition-shadow duration-300"
-        >
-          <div className="w-full">
-            {/* Real 3:4 Studio Cover Image Frame */}
-            <div
-              style={{ backgroundColor: project.cardBg }}
-              className="relative aspect-[3/4] w-full rounded-xl overflow-hidden border border-black/10"
-            >
-              <img
-                src={project.coverImage}
-                alt={project.title}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 select-none"
-              />
-
-              {/* Floating "Inspect Project →" Hover Badge */}
-              <motion.span
-                initial={false}
-                animate={
-                  hovered && !shouldReduceMotion
-                    ? { opacity: 1, y: 0, scale: 1 }
-                    : { opacity: 0, y: 6, scale: 0.94 }
-                }
-                transition={{ duration: 0.18, ease: 'easeOut' }}
-                className="pointer-events-none absolute top-3 right-3 z-10 inline-flex items-center gap-1 rounded-full bg-[#FAF8F5] text-[#1B3A63] px-3 py-1.5 text-[11px] font-bold shadow-lg"
-              >
-                <span>Inspect Project</span>
-                <ArrowRight className="w-3 h-3" aria-hidden="true" />
-              </motion.span>
-            </div>
-
-            {/* Bottom Editorial Info Strip */}
-            <div className="mt-5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-block bg-[#1B3A63]/8 text-[#1B3A63] px-2.5 py-1 rounded-md text-[11px] font-semibold">
-                  {project.category}
-                </span>
-                <span className="text-[11px] font-semibold text-[#B8252A] group-hover:underline underline-offset-4">
-                  Inspect →
-                </span>
-              </div>
-
-              <h3 className="font-heading text-xl font-bold text-[#1B3A63] mt-3 leading-snug">
-                {project.title}
-              </h3>
-
-              <p className="text-sm text-slate-600 leading-relaxed mt-1.5">
-                {project.tagline}
-              </p>
-            </div>
-          </div>
-
-          <div className="w-full mt-5 pt-4 border-t border-[#E5DFD3] flex flex-wrap gap-1.5">
-            {project.techStack.map((tech) => (
-              <span
-                key={tech}
-                className="px-2.5 py-1 rounded-md bg-[#FAF8F5] border border-[#E5DFD3] text-[11px] font-medium text-[#1B3A63]"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </button>
-      </motion.div>
-    </div>
-  )
-}
 
 function ProjectPreviewModal({ project, onClose }) {
   const shouldReduceMotion = useReducedMotion()
@@ -305,20 +189,32 @@ function ProjectPreviewModal({ project, onClose }) {
   )
 }
 
-export default function PortfolioGrid() {
-  const shouldReduceMotion = useReducedMotion()
+export default function PortfolioGrid({ onScrollTo }) {
   const sectionRef = useRef(null)
   const headingWrapRef = useRef(null)
-  const gridRef = useRef(null)
-  const lastTriggerRef = useRef(null)
+  const deckRef = useRef(null)
+  const inspectTriggerRef = useRef(null)
 
   const [activeFilter, setActiveFilter] = useState('All')
+  const [activeIndex, setActiveIndex] = useState(0)
   const [selectedProject, setSelectedProject] = useState(null)
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === 'All') return PROJECTS
     return PROJECTS.filter((p) => p.filterGroup === activeFilter)
   }, [activeFilter])
+
+  const deckCards = useMemo(
+    () =>
+      filteredProjects.map((project) => ({
+        src: project.coverImage,
+        alt: `${project.title} — ${project.category}`,
+      })),
+    [filteredProjects]
+  )
+
+  const activeProject =
+    filteredProjects[activeIndex] || filteredProjects[0] || PROJECTS[0]
 
   useEffect(() => {
     const section = sectionRef.current
@@ -349,53 +245,45 @@ export default function PortfolioGrid() {
             }
           )
         }
-
-        const cards = gsap.utils.toArray('.portfolio-card-reveal', gridRef.current)
-        if (cards.length > 0) {
-          gsap.fromTo(
-            cards,
-            { y: 80, scale: 0.94, opacity: 0 },
-            {
-              y: 0,
-              scale: 1,
-              opacity: 1,
-              duration: 0.75,
-              stagger: 0.12,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: gridRef.current,
-                start: 'top 82%',
-                once: true,
-                refreshPriority: 3,
-              },
-            }
-          )
-        }
       })
     }, sectionRef)
 
     return () => ctx.revert()
   }, [])
 
-  // Recalculate downstream ScrollTriggers (Founder, ParallaxCTA, Footer) after category filtering
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh()
-    }, 340)
-    return () => clearTimeout(timer)
-  }, [activeFilter])
-
-  const handleOpenModal = (project, triggerEl) => {
-    lastTriggerRef.current = triggerEl
-    setSelectedProject(project)
-  }
-
-  const handleCloseModal = () => {
-    setSelectedProject(null)
+  // Reset active card index and refresh ScrollTrigger on filter change
+  const handleSelectFilter = (group) => {
+    setActiveFilter(group)
+    setActiveIndex(0)
     requestAnimationFrame(() => {
-      lastTriggerRef.current?.focus?.()
+      setTimeout(() => ScrollTrigger.refresh(), 120)
     })
   }
+
+  const handlePrev = () => {
+    deckRef.current?.prev()
+  }
+
+  const handleNext = () => {
+    deckRef.current?.next()
+  }
+
+  const handleInspectActive = useCallback(() => {
+    if (activeProject) {
+      setSelectedProject(activeProject)
+    }
+  }, [activeProject])
+
+  const handleCloseModal = useCallback(() => {
+    setSelectedProject(null)
+    requestAnimationFrame(() => {
+      inspectTriggerRef.current?.focus?.()
+    })
+  }, [])
+
+  const formattedCount = `${String(activeIndex + 1).padStart(2, '0')} / ${String(
+    filteredProjects.length
+  ).padStart(2, '0')}`
 
   return (
     <section
@@ -421,7 +309,8 @@ export default function PortfolioGrid() {
           <div className="overflow-hidden mt-4">
             <p className="portfolio-heading-line text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed">
               10 bespoke industry showcases inspired by India&apos;s finest 3D
-              and editorial digital products. Click any card to inspect.
+              and editorial digital products. Flip through the 3D deck or
+              inspect any project.
             </p>
           </div>
         </div>
@@ -442,7 +331,7 @@ export default function PortfolioGrid() {
                 key={group}
                 type="button"
                 aria-pressed={isActive}
-                onClick={() => setActiveFilter(group)}
+                onClick={() => handleSelectFilter(group)}
                 className={cn(
                   'cursor-pointer px-4 py-2 rounded-md text-xs sm:text-sm font-semibold border transition-all duration-200',
                   isActive
@@ -456,31 +345,91 @@ export default function PortfolioGrid() {
           })}
         </div>
 
-        {/* Responsive 3-Column Studio Card Grid with Motion Layout Transitions */}
-        <motion.div
-          ref={gridRef}
-          layout={!shouldReduceMotion}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10"
+        {/* 3D Interactive Tumble Deck */}
+        <div className="mt-10">
+          <TumbleDeckShowcase
+            key={activeFilter}
+            ref={deckRef}
+            cards={deckCards}
+            depth={5}
+            onActiveChange={setActiveIndex}
+            onInspectActive={handleInspectActive}
+          />
+        </div>
+
+        {/* Compact Editorial Info HUD Below Deck */}
+        <div
+          aria-live="polite"
+          className="mt-6 rounded-2xl border border-[#E5DFD3] bg-white p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-6"
         >
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
-              <motion.div
-                key={project.id}
-                layout={!shouldReduceMotion}
-                initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="portfolio-card-reveal h-full"
-              >
-                <PortfolioTiltCard
-                  project={project}
-                  onSelect={handleOpenModal}
-                />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+          <div className="space-y-2 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="font-mono text-xs font-bold text-[#B8252A] bg-[#B8252A]/10 px-2.5 py-1 rounded">
+                {formattedCount}
+              </span>
+              <span className="bg-[#1B3A63]/8 text-[#1B3A63] px-2.5 py-1 rounded text-xs font-semibold">
+                {activeProject.category}
+              </span>
+              <span className="text-xs font-medium text-slate-500">
+                {activeProject.tagline}
+              </span>
+            </div>
+
+            <h3 className="font-['Archivo_Black'] uppercase text-2xl sm:text-3xl text-[#1B3A63] tracking-tight">
+              {activeProject.title}
+            </h3>
+
+            <p className="text-sm text-slate-600 flex items-center gap-2">
+              <Sparkles
+                className="w-4 h-4 text-[#B8252A] shrink-0"
+                aria-hidden="true"
+              />
+              <span>{activeProject.motionStyle}</span>
+            </p>
+          </div>
+
+          {/* Deck Controls & Actions */}
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous project card"
+              className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md border border-[#E5DFD3] bg-[#FAF8F5] hover:border-[#1B3A63] text-sm font-semibold text-[#1B3A63] transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>Previous</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next project card"
+              className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md border border-[#E5DFD3] bg-[#FAF8F5] hover:border-[#1B3A63] text-sm font-semibold text-[#1B3A63] transition-colors"
+            >
+              <span>Next</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+
+            <button
+              ref={inspectTriggerRef}
+              type="button"
+              onClick={handleInspectActive}
+              className="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#1B3A63] hover:bg-[#132B4A] text-white text-sm font-semibold transition-colors shadow-xs"
+            >
+              <Eye className="w-4 h-4" aria-hidden="true" />
+              <span>View Details</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onScrollTo?.('#founder')}
+              className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md text-xs sm:text-sm font-semibold text-[#475569] hover:text-[#1B3A63] hover:bg-[#FAF8F5] transition-colors"
+            >
+              <span>Scroll Past Deck</span>
+              <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Project Preview Modal */}
