@@ -1,31 +1,38 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Calendar, Clock, Stethoscope, Users } from 'lucide-react'
+import { Calendar, Check, Clock, Users } from 'lucide-react'
+import { buildWhatsAppUrl } from '../lib/utils'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const CLINIC_QUEUE = [
   {
     token: '#A-104',
+    initials: 'PS',
     patient: 'Priya Sharma',
     slot: '11:15 AM',
     status: 'In Consultation',
-    badgeClass: 'bg-blue-50 text-[#1B3A63] border-blue-200',
+    avatarClass: 'bg-[#1B3A63]/10 text-[#1B3A63]',
+    badgeClass: 'bg-blue-50/90 text-[#1B3A63] border-blue-200/80',
   },
   {
     token: '#A-105',
+    initials: 'RV',
     patient: 'Rohan Verma',
     slot: '11:30 AM',
     status: 'Confirmed Online',
-    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    avatarClass: 'bg-emerald-500/10 text-emerald-700',
+    badgeClass: 'bg-emerald-50/90 text-emerald-700 border-emerald-200/80',
   },
   {
     token: '#A-106',
+    initials: 'MJ',
     patient: 'Meera Joshi',
     slot: '11:45 AM',
     status: 'WhatsApp Reminded',
-    badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+    avatarClass: 'bg-amber-500/15 text-amber-800',
+    badgeClass: 'bg-amber-50/90 text-amber-800 border-amber-200/80',
   },
 ]
 
@@ -34,11 +41,13 @@ const TESTIMONIAL_QUOTE =
 
 const QUOTE_WORDS = TESTIMONIAL_QUOTE.split(' ')
 
-export default function CaseStudyHorizontal() {
+export default function CaseStudyHorizontal({ onOpenWhatsApp }) {
   const sectionRef = useRef(null)
   const trackRef = useRef(null)
   const progressBarRef = useRef(null)
-  const laptopRef = useRef(null)
+  const windowRef = useRef(null)
+  const toastRef = useRef(null)
+  const metricsWrapRef = useRef(null)
   const panel2Ref = useRef(null)
   const bookingCountRef = useRef(null)
   const speedCountRef = useRef(null)
@@ -51,22 +60,29 @@ export default function CaseStudyHorizontal() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
 
-      // 3D Laptop Unfold Entrance + Animated Metric Counters (all viewports when motion allowed)
+      // Restrained GSAP stagger entrance on window, floating toast, and metric cards
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        if (laptopRef.current) {
+        const revealTargets = [
+          windowRef.current,
+          toastRef.current,
+          ...(metricsWrapRef.current
+            ? gsap.utils.toArray('.case-metric-card', metricsWrapRef.current)
+            : []),
+        ].filter(Boolean)
+
+        if (revealTargets.length > 0) {
           gsap.fromTo(
-            laptopRef.current,
-            { rotateY: -18, rotateX: 12, scale: 0.88, opacity: 0 },
+            revealTargets,
+            { y: 24, opacity: 0 },
             {
-              rotateY: 0,
-              rotateX: 0,
-              scale: 1,
+              y: 0,
               opacity: 1,
-              duration: 0.95,
+              duration: 0.75,
+              stagger: 0.08,
               ease: 'power3.out',
               scrollTrigger: {
                 trigger: section,
-                start: 'top 76%',
+                start: 'top 78%',
                 once: true,
                 refreshPriority: 4,
               },
@@ -79,13 +95,13 @@ export default function CaseStudyHorizontal() {
 
         ScrollTrigger.create({
           trigger: section,
-          start: 'top 72%',
+          start: 'top 74%',
           once: true,
           refreshPriority: 4,
           onEnter: () => {
             gsap.to(bookingCounter, {
               val: 100,
-              duration: 1.3,
+              duration: 1.2,
               ease: 'power2.out',
               onUpdate: () => {
                 if (bookingCountRef.current) {
@@ -96,7 +112,7 @@ export default function CaseStudyHorizontal() {
 
             gsap.to(speedCounter, {
               val: 0.8,
-              duration: 1.3,
+              duration: 1.2,
               ease: 'power2.out',
               onUpdate: () => {
                 if (speedCountRef.current) {
@@ -184,13 +200,32 @@ export default function CaseStudyHorizontal() {
       )
     }, sectionRef)
 
-    return () => ctx.revert()
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh())
+
+    return () => {
+      cancelAnimationFrame(raf)
+      ctx.revert()
+    }
   }, [])
+
+  const handleBuildSimilar = () => {
+    if (onOpenWhatsApp) {
+      onOpenWhatsApp()
+    } else {
+      window.open(
+        buildWhatsAppUrl(
+          'Hi SCALE team, I liked the Dr. Ankita Agrawal Clinic case study and want to build something similar for my business.'
+        ),
+        '_blank',
+        'noopener,noreferrer'
+      )
+    }
+  }
 
   return (
     <section
       ref={sectionRef}
-      className="relative lg:h-screen lg:overflow-hidden bg-[#FAF8F5] border-b border-[#E5DFD3]"
+      className="relative lg:min-h-screen lg:h-screen lg:overflow-hidden bg-[#FAF8F5] border-b border-[#E5DFD3]"
     >
       {/* Top Horizontal Scroll Progress Bar (Desktop Pinned) */}
       <div
@@ -209,169 +244,206 @@ export default function CaseStudyHorizontal() {
         ref={trackRef}
         className="w-full lg:w-[200vw] lg:h-full flex flex-col lg:flex-row lg:flex-nowrap will-change-transform"
       >
-        {/* PANEL 1 (Left 100vw): Flagship Case Study */}
-        <div className="w-full lg:w-screen lg:h-screen shrink-0 flex items-center bg-[#FAF8F5] py-16 sm:py-20 lg:pt-24 lg:pb-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B8252A] mb-6 sm:mb-8">
-              REAL RESULTS, NOT PROMISES.
-            </p>
+        {/* PANEL 1 (Left 100vw): Unified Editorial Case Study */}
+        <div className="w-full lg:w-screen lg:min-h-screen shrink-0 flex items-center bg-[#FAF8F5]">
+          <div className="max-w-7xl mx-auto px-6 py-20 lg:py-24 w-full">
+            {/* Crisp Unified Top Header Bar */}
+            <div className="flex items-center justify-between border-b border-[#E5DFD3] pb-5 mb-10">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B8252A]">
+                REAL RESULTS, NOT PROMISES.
+              </p>
+              <span className="text-xs font-semibold tracking-widest text-[#1B3A63]/60">
+                CASE STUDY · 01
+              </span>
+            </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              {/* Left Side: 3D Unfolding Laptop Mockup */}
-              <div className="lg:col-span-6" style={{ perspective: '1200px' }}>
+            {/* Elevated White Editorial Showcase Card */}
+            <div className="bg-white border border-[#E5DFD3] rounded-3xl p-6 sm:p-10 lg:p-12 shadow-[0_20px_60px_-24px_rgba(27,58,99,0.08)] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Visual: Sleek Frameless Browser Window + Floating Depth Toast */}
+              <div className="lg:col-span-7">
                 <div
-                  ref={laptopRef}
-                  className="will-change-transform"
-                  style={{ transformStyle: 'preserve-3d' }}
+                  ref={windowRef}
+                  className="rounded-2xl border border-[#E5DFD3] bg-[#FAF8F5] shadow-lg overflow-hidden will-change-transform"
                 >
-                  <div className="rounded-t-2xl border-2 border-[#111827] bg-[#111827] p-2 sm:p-3 shadow-[0_24px_60px_rgba(27,58,99,0.16)]">
-                    <div className="flex items-center justify-center pb-2" aria-hidden="true">
-                      <span className="h-1.5 w-1.5 rounded-full bg-slate-600" />
+                  {/* Minimal Browser Chrome */}
+                  <div className="bg-white border-b border-[#E5DFD3] px-4 py-2.5 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-1.5" aria-hidden="true">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#E5DFD3]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#E5DFD3]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#E5DFD3]" />
                     </div>
 
-                    {/* Realistic Minimalist White Clinic Dashboard UI */}
-                    <div className="rounded-lg bg-white overflow-hidden border border-slate-200">
-                      <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-[#FAF8F5]">
-                        <div className="flex items-center gap-2.5">
-                          <span className="h-7 w-7 rounded-lg bg-[#1B3A63] text-white flex items-center justify-center">
-                            <Stethoscope className="w-3.5 h-3.5" aria-hidden="true" />
-                          </span>
-                          <div>
-                            <div className="text-xs font-bold text-[#1B3A63]">
-                              Dr. Ankita Agrawal Clinic
-                            </div>
-                            <div className="text-[10px] text-slate-500">
-                              Website &amp; Doctor Appointment Dashboard
-                            </div>
-                          </div>
+                    <div className="px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#E5DFD3]/80 text-[11px] font-medium text-[#4A5568] truncate">
+                      drankitaagrawal.in/dashboard
+                    </div>
+
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700 shrink-0">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      Live Queue
+                    </span>
+                  </div>
+
+                  {/* Refined Dashboard UI Inside */}
+                  <div className="p-4 sm:p-5 space-y-4">
+                    {/* Clean 3-Card KPI Strip */}
+                    <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+                      <div className="bg-white rounded-xl border border-[#E5DFD3]/80 p-3.5">
+                        <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
+                          <Calendar className="w-3.5 h-3.5 text-[#1B3A63]" aria-hidden="true" />
+                          <span>Today</span>
                         </div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
-                          Live Queue
-                        </span>
+                        <div className="font-['Archivo_Black'] text-base sm:text-lg text-[#1B3A63] mt-1.5 tracking-tight">
+                          34 Slots
+                        </div>
                       </div>
 
-                      <div className="p-4 sm:p-5 space-y-4">
-                        <div className="grid grid-cols-3 gap-2.5">
-                          <div className="rounded-lg border border-slate-200 bg-[#FAF8F5] p-2.5">
-                            <div className="flex items-center gap-1 text-[10px] text-slate-500">
-                              <Calendar className="w-3 h-3 text-[#1B3A63]" aria-hidden="true" />
-                              Today
-                            </div>
-                            <div className="font-heading text-base sm:text-lg font-extrabold text-[#1B3A63] mt-1">
-                              34 Slots
-                            </div>
-                          </div>
-                          <div className="rounded-lg border border-slate-200 bg-[#FAF8F5] p-2.5">
-                            <div className="flex items-center gap-1 text-[10px] text-slate-500">
-                              <Users className="w-3 h-3 text-[#1B3A63]" aria-hidden="true" />
-                              Checked In
-                            </div>
-                            <div className="font-heading text-base sm:text-lg font-extrabold text-[#1B3A63] mt-1">
-                              21
-                            </div>
-                          </div>
-                          <div className="rounded-lg border border-slate-200 bg-[#FAF8F5] p-2.5">
-                            <div className="flex items-center gap-1 text-[10px] text-slate-500">
-                              <Clock className="w-3 h-3 text-[#B8252A]" aria-hidden="true" />
-                              Avg Wait
-                            </div>
-                            <div className="font-heading text-base sm:text-lg font-extrabold text-[#1B3A63] mt-1">
-                              6 min
-                            </div>
-                          </div>
+                      <div className="bg-white rounded-xl border border-[#E5DFD3]/80 p-3.5">
+                        <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
+                          <Users className="w-3.5 h-3.5 text-[#1B3A63]" aria-hidden="true" />
+                          <span>Checked In</span>
                         </div>
+                        <div className="font-['Archivo_Black'] text-base sm:text-lg text-[#1B3A63] mt-1.5 tracking-tight">
+                          21
+                        </div>
+                      </div>
 
-                        <div className="rounded-xl border border-slate-200 divide-y divide-slate-200">
-                          {CLINIC_QUEUE.map((row) => (
-                            <div
-                              key={row.token}
-                              className="flex items-center justify-between px-3.5 py-2.5 text-xs"
+                      <div className="bg-white rounded-xl border border-[#E5DFD3]/80 p-3.5">
+                        <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
+                          <Clock className="w-3.5 h-3.5 text-[#B8252A]" aria-hidden="true" />
+                          <span>Avg Wait</span>
+                        </div>
+                        <div className="font-['Archivo_Black'] text-base sm:text-lg text-[#1B3A63] mt-1.5 tracking-tight">
+                          6 min
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Clean Patient Queue List */}
+                    <div className="bg-white rounded-xl border border-[#E5DFD3]/80 divide-y divide-[#E5DFD3]/70">
+                      {CLINIC_QUEUE.map((row) => (
+                        <div
+                          key={row.token}
+                          className="flex items-center justify-between gap-3 px-3.5 sm:px-4 py-3 text-xs"
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span
+                              aria-hidden="true"
+                              className={`h-7 w-7 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${row.avatarClass}`}
                             >
-                              <div className="flex items-center gap-2.5">
-                                <span className="font-mono text-[11px] font-semibold text-slate-500">
-                                  {row.token}
-                                </span>
-                                <span className="font-semibold text-[#1B3A63]">
-                                  {row.patient}
-                                </span>
-                              </div>
-                              <div className="flex items-center gap-2.5">
-                                <span className="hidden sm:inline text-[11px] text-slate-500">
-                                  {row.slot}
-                                </span>
-                                <span
-                                  className={`px-2 py-0.5 rounded-full border text-[10px] font-semibold ${row.badgeClass}`}
-                                >
-                                  {row.status}
-                                </span>
-                              </div>
+                              {row.initials}
+                            </span>
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="font-mono text-[11px] font-semibold text-[#64748B] shrink-0">
+                                {row.token}
+                              </span>
+                              <span className="font-semibold text-[#1B3A63] truncate">
+                                {row.patient}
+                              </span>
                             </div>
-                          ))}
+                          </div>
+
+                          <div className="flex items-center gap-2.5 shrink-0">
+                            <span className="hidden sm:inline text-[11px] font-medium text-[#64748B]">
+                              {row.slot}
+                            </span>
+                            <span
+                              className={`px-2.5 py-0.5 rounded-full border text-[10px] font-semibold ${row.badgeClass}`}
+                            >
+                              {row.status}
+                            </span>
+                          </div>
                         </div>
-                      </div>
+                      ))}
                     </div>
                   </div>
+                </div>
 
-                  {/* Laptop Hinge Base */}
-                  <div className="mx-auto w-[104%] -ml-[2%] h-3 sm:h-3.5 rounded-b-xl bg-gradient-to-b from-slate-300 to-slate-400 border border-slate-400 flex items-start justify-center">
-                    <div className="w-16 h-1 rounded-b-md bg-slate-500/60" />
-                  </div>
+                {/* Floating Depth Accent Notification Card */}
+                <div
+                  ref={toastRef}
+                  className="hidden sm:flex items-center gap-3 bg-white border border-[#E5DFD3] rounded-xl px-4 py-3 shadow-xl -mt-6 mr-4 ml-auto relative z-10 w-fit will-change-transform"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-6 w-6 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0"
+                  >
+                    <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                  </span>
+                  <span className="text-xs font-semibold text-[#1B3A63]">
+                    WhatsApp Reminder Sent · Zero No-Shows
+                  </span>
                 </div>
               </div>
 
-              {/* Right Side: Case Study Narrative + 3 Animated Metrics */}
-              <div className="lg:col-span-6">
-                <span className="inline-block bg-[#1B3A63]/10 text-[#1B3A63] px-3 py-1 rounded-md text-xs font-semibold">
+              {/* Right Column: Structured Hierarchy & Metric Cards */}
+              <div className="lg:col-span-5">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#E5DFD3] text-xs font-semibold text-[#1B3A63]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#B8252A]" />
                   Healthcare · Bhopal, India
                 </span>
 
-                <h2 className="font-['Archivo_Black'] uppercase text-3xl sm:text-4xl lg:text-5xl text-[#1B3A63] mt-4 leading-[1.06] tracking-tight">
+                <h2 className="font-['Archivo_Black'] uppercase text-3xl sm:text-4xl text-[#1B3A63] leading-[1.08] tracking-tight mt-4">
                   DR. ANKITA AGRAWAL CLINIC
                 </h2>
 
-                <p className="text-slate-600 text-base sm:text-lg mt-4 max-w-lg leading-relaxed">
+                <p className="text-[#4A5568] text-base leading-relaxed mt-4">
                   Replaced manual phone-call scheduling with a sub-1s clinic
                   website and a custom doctor appointment dashboard.
                 </p>
 
-                {/* 3 Bold Metric Blocks */}
-                <div className="grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-[#E5DFD3]">
-                  <div>
+                {/* Structured 3-Column Metric Cards */}
+                <div
+                  ref={metricsWrapRef}
+                  className="grid grid-cols-3 gap-3 mt-8"
+                >
+                  <div className="case-metric-card bg-[#FAF8F5] border border-[#E5DFD3]/90 rounded-2xl p-4 will-change-transform">
                     <div
                       ref={bookingCountRef}
-                      className="font-['Archivo_Black'] text-2xl sm:text-3xl text-[#1B3A63]"
+                      className="text-xl sm:text-2xl font-['Archivo_Black'] text-[#1B3A63] leading-none"
                     >
                       100%
                     </div>
-                    <div className="text-xs sm:text-sm font-medium text-slate-600 mt-1">
+                    <div className="text-xs text-[#64748B] mt-2 leading-snug">
                       Digital Bookings
                     </div>
                   </div>
-                  <div>
+
+                  <div className="case-metric-card bg-[#FAF8F5] border border-[#E5DFD3]/90 rounded-2xl p-4 will-change-transform">
                     <div
                       ref={speedCountRef}
-                      className="font-['Archivo_Black'] text-2xl sm:text-3xl text-[#B8252A]"
+                      className="text-xl sm:text-2xl font-['Archivo_Black'] text-[#B8252A] leading-none"
                     >
                       &lt; 0.8s
                     </div>
-                    <div className="text-xs sm:text-sm font-medium text-slate-600 mt-1">
+                    <div className="text-xs text-[#64748B] mt-2 leading-snug">
                       Mobile Load Speed
                     </div>
                   </div>
-                  <div>
-                    <div className="font-['Archivo_Black'] text-2xl sm:text-3xl text-[#1B3A63]">
+
+                  <div className="case-metric-card bg-[#FAF8F5] border border-[#E5DFD3]/90 rounded-2xl p-4 will-change-transform">
+                    <div className="text-xl sm:text-2xl font-['Archivo_Black'] text-[#1B3A63] leading-none">
                       Zero
                     </div>
-                    <div className="text-xs sm:text-sm font-medium text-slate-600 mt-1">
+                    <div className="text-xs text-[#64748B] mt-2 leading-snug">
                       Manual Scheduling
                     </div>
                   </div>
                 </div>
 
-                <p className="text-sm font-semibold text-[#B8252A] mt-8 flex items-center gap-2">
-                  <span>Keep scrolling to read client impact</span>
-                  <span aria-hidden="true">→</span>
-                </p>
+                {/* Clean Action + Scroll Footer */}
+                <div className="mt-8 pt-6 border-t border-[#E5DFD3] flex flex-wrap items-center justify-between gap-4">
+                  <button
+                    type="button"
+                    onClick={handleBuildSimilar}
+                    className="cursor-pointer bg-[#1B3A63] text-white text-xs font-semibold px-4 py-2.5 rounded-full hover:bg-[#142C4C] transition"
+                  >
+                    Build Something Similar →
+                  </button>
+
+                  <span className="text-xs font-medium text-[#B8252A]">
+                    Scroll for impact ↓
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -380,7 +452,7 @@ export default function CaseStudyHorizontal() {
         {/* PANEL 2 (Right 100vw): Deep Navy Client Testimonial & Impact Spotlight */}
         <div
           ref={panel2Ref}
-          className="w-full lg:w-screen lg:h-screen shrink-0 bg-[#1B3A63] text-white flex items-center py-20 lg:pt-24 lg:pb-12"
+          className="w-full lg:w-screen lg:min-h-screen shrink-0 bg-[#1B3A63] text-white flex items-center py-20 lg:pt-24 lg:pb-12"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             <div className="rounded-3xl border border-[#FAF8F5]/20 bg-[#FAF8F5]/[0.04] p-8 sm:p-12 lg:p-16">
