@@ -6,6 +6,7 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Eye,
   Sparkles,
   X,
@@ -161,23 +162,40 @@ function ProjectPreviewModal({ project, onClose }) {
 
           {/* Action CTA */}
           <div className="pt-4 border-t border-[#E5DFD3] flex flex-wrap items-center justify-between gap-3">
-            <a
-              href={whatsAppHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 bg-[#1B3A63] hover:bg-[#132B4A] text-white px-6 py-3 rounded-md text-sm font-semibold transition-colors shadow-sm"
-            >
-              <span>Build Something Similar</span>
-              <ArrowRight
-                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 bg-[#1B3A63] hover:bg-[#B8252A] text-white px-5 py-3 rounded-full text-sm font-semibold transition-colors shadow-sm"
+                >
+                  <span>Visit Live Website</span>
+                  <ArrowUpRight
+                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              )}
+
+              <a
+                href={whatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 border border-[#1B3A63] text-[#1B3A63] hover:bg-[#1B3A63] hover:text-white px-5 py-3 rounded-full text-sm font-semibold transition-colors"
+              >
+                <span>Build Something Similar</span>
+                <ArrowRight
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
 
             <button
               type="button"
               onClick={onClose}
-              className="cursor-pointer px-4 py-2.5 rounded-md border border-[#E5DFD3] text-sm font-semibold text-[#475569] hover:text-[#1B3A63] hover:bg-[#FAF8F5] transition-colors"
+              className="cursor-pointer px-4 py-2.5 rounded-full border border-[#E5DFD3] text-sm font-semibold text-[#475569] hover:text-[#1B3A63] hover:bg-[#FAF8F5] transition-colors"
             >
               Close
             </button>
@@ -357,11 +375,25 @@ export default function PortfolioGrid({ onScrollTo }) {
           ref={inspectTriggerRef}
           type="button"
           onClick={handleInspectActive}
-          className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#1B3A63] hover:bg-[#132B4A] text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs"
+          className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#1B3A63]/25 bg-[#FAF8F5] hover:border-[#1B3A63] text-[#1B3A63] text-xs font-semibold transition-colors"
         >
           <Eye className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Inspect Project</span>
         </button>
+
+        {activeProject.liveUrl && (
+          <a
+            href={activeProject.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => e.stopPropagation()}
+            className="bg-[#1B3A63] text-white hover:bg-[#B8252A] transition rounded-full px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs"
+          >
+            <span>Visit Website</span>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
+        )}
 
         <button
           type="button"

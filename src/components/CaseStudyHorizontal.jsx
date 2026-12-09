@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ExternalLink, Star } from 'lucide-react'
+import { ArrowUpRight, ExternalLink, Star } from 'lucide-react'
 import { buildWhatsAppUrl } from '../lib/utils'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -343,13 +343,25 @@ export default function CaseStudyHorizontal({ onOpenWhatsApp }) {
 
                 {/* Clean Action + Scroll Footer */}
                 <div className="mt-8 pt-6 border-t border-[#E2DACB] flex flex-wrap items-center justify-between gap-4">
-                  <button
-                    type="button"
-                    onClick={handleBuildSimilar}
-                    className="cursor-pointer bg-[#1B3A63] hover:bg-[#B8252A] text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-colors"
-                  >
-                    Build Something Similar →
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={handleBuildSimilar}
+                      className="cursor-pointer bg-[#1B3A63] hover:bg-[#B8252A] text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-colors"
+                    >
+                      Build Something Similar →
+                    </button>
+
+                    <a
+                      href="https://skin-one-clinic.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 border border-[#1B3A63] text-[#1B3A63] hover:bg-[#1B3A63] hover:text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-colors"
+                    >
+                      <span>Visit Website</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
 
                   <span className="text-xs font-medium text-[#B8252A]">
                     Scroll for impact ↓

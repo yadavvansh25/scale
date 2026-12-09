@@ -25,6 +25,7 @@ export const PROJECTS = [
     accentColor: '#D4AF37',
     portraitCover: '/covers-portrait/hotel.png',
     landscapeCover: '/covers-landscape/hotel1.png',
+    liveUrl: 'https://thepostcardmanor.vercel.app', // Replace with custom live domain anytime
   },
   {
     id: 'plaksha-ridge',
@@ -44,6 +45,7 @@ export const PROJECTS = [
     accentColor: '#F2B705',
     portraitCover: '/covers-portrait/school.png',
     landscapeCover: '/covers-landscape/school1.png',
+    liveUrl: 'https://plaksharidge.vercel.app', // Replace with custom live domain anytime
   },
   {
     id: 'pulsering-health',
@@ -63,6 +65,7 @@ export const PROJECTS = [
     accentColor: '#10B981',
     portraitCover: '/covers-portrait/medical.png',
     landscapeCover: '/covers-landscape/medical1.png',
+    liveUrl: 'https://pulseringhealth.vercel.app', // Replace with custom live domain anytime
   },
   {
     id: 'masque-table',
@@ -82,6 +85,7 @@ export const PROJECTS = [
     accentColor: '#E8D5B7',
     portraitCover: '/covers-portrait/restaurant.png',
     landscapeCover: '/covers-landscape/restaurant1.png',
+    liveUrl: 'https://masquetable.vercel.app', // Replace with custom live domain anytime
   },
   {
     id: 'cultforge-arena',
@@ -101,6 +105,7 @@ export const PROJECTS = [
     accentColor: '#EF4444',
     portraitCover: '/covers-portrait/gym.png',
     landscapeCover: '/covers-landscape/gym1.png',
+    liveUrl: 'https://cultforgearena.vercel.app', // Replace with custom live domain anytime
   },
   {
     id: 'atelier-luxe',
@@ -120,6 +125,7 @@ export const PROJECTS = [
     accentColor: '#5C2D16',
     portraitCover: '/covers-portrait/salon.png',
     landscapeCover: '/covers-landscape/salon1.png',
+    liveUrl: 'https://atelierluxe.vercel.app', // Replace with custom live domain anytime
   },
   {
     id: 'atherflow-450x',
@@ -139,6 +145,7 @@ export const PROJECTS = [
     accentColor: '#38BDF8',
     portraitCover: '/covers-portrait/ecommerce.png',
     landscapeCover: '/covers-landscape/ecommerce1.png',
+    liveUrl: 'https://atherflow450x.vercel.app', // Replace with custom live domain anytime
   },
   {
     id: 'smoor-bakehouse',
@@ -158,6 +165,7 @@ export const PROJECTS = [
     accentColor: '#F59E0B',
     portraitCover: '/covers-portrait/bakery.png',
     landscapeCover: '/covers-landscape/bakery1.png',
+    liveUrl: 'https://smoorbakehouse.vercel.app', // Replace with custom live domain anytime
   },
   {
     id: 'slotsync-pro',
@@ -177,6 +185,7 @@ export const PROJECTS = [
     accentColor: '#6366F1',
     portraitCover: '/covers-portrait/booking.png',
     landscapeCover: '/covers-landscape/booking1.png',
+    liveUrl: 'https://slotsyncpro.vercel.app', // Replace with custom live domain anytime
   },
   {
     id: 'vowcraft-royal',
@@ -196,6 +205,7 @@ export const PROJECTS = [
     accentColor: '#F2B705',
     portraitCover: '/covers-portrait/wedding.png',
     landscapeCover: '/covers-landscape/wedding1.png',
+    liveUrl: 'https://vowcraftroyal.vercel.app', // Replace with custom live domain anytime
   },
 ]
 
