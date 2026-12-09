@@ -1,20 +1,23 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { BrowserRouter } from 'react-router-dom'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { MessageCircle } from 'lucide-react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import ScaleFacilitiesDeal from './components/ScaleFacilitiesDeal'
 import CaseStudyHorizontal from './components/CaseStudyHorizontal'
 import PortfolioGrid from './components/PortfolioGrid'
-import { buildWhatsAppUrl } from './lib/utils'
+import Founder from './components/Founder'
+import ParallaxCTA from './components/ParallaxCTA'
+import Footer from './components/Footer'
+import WhatsAppWidget from './components/WhatsAppWidget'
 
 gsap.registerPlugin(ScrollTrigger)
 
 function ScaleStudio() {
   const lenisRef = useRef(null)
+  const [whatsAppOpen, setWhatsAppOpen] = useState(false)
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -75,10 +78,6 @@ function ScaleStudio() {
     }
   }, [])
 
-  const whatsAppUrl = buildWhatsAppUrl(
-    'Hi SCALE team, I would like to discuss a project for my business.'
-  )
-
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#1B3A63] flex flex-col overflow-x-clip">
       <Navbar onScrollTo={handleScrollTo} />
@@ -88,18 +87,19 @@ function ScaleStudio() {
         <ScaleFacilitiesDeal id="services" />
         <CaseStudyHorizontal />
         <PortfolioGrid />
+        <Founder />
+        <ParallaxCTA onOpenWhatsApp={() => setWhatsAppOpen(true)} />
       </main>
 
-      {/* Fixed Bottom-Right Floating WhatsApp Button */}
-      <a
-        href={whatsAppUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with SCALE on WhatsApp"
-        className="fixed bottom-5 right-5 z-50 bg-[#1B3A63] hover:bg-[#132B4A] text-white w-12 h-12 rounded-xl shadow-xl flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
-      >
-        <MessageCircle className="w-5 h-5" aria-hidden="true" />
-      </a>
+      <Footer
+        onScrollTo={handleScrollTo}
+        onOpenWhatsApp={() => setWhatsAppOpen(true)}
+      />
+
+      <WhatsAppWidget
+        isOpen={whatsAppOpen}
+        onToggle={(next) => setWhatsAppOpen(next)}
+      />
     </div>
   )
 }

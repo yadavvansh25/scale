@@ -5,7 +5,7 @@ export function cn(...inputs) {
   return twMerge(clsx(inputs))
 }
 
-export const WHATSAPP_NUMBER = '919999999999'
+export const WHATSAPP_NUMBER = '916267305710'
 
 export function buildWhatsAppUrl(message) {
   const encoded = encodeURIComponent(message)
