@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-bg-primary: #FFFFFF;
+  --color-surface: #F8F9FA;
+  --color-border-crisp: #E5E7EB;
+  --color-text-primary: #0F172A;
+  --color-text-muted: #475569;
+  --color-accent: #1E3A8A;
+  --color-accent-hover: #2563EB;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #0F172A;
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1E3A8A;
+    outline-offset: 2px;
+  }
+}
+
+.dot-grid-bg {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Vertical Collage Marquee Keyframes */
+@keyframes marquee-up {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes marquee-down {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.collage-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .collage-track-up[data-paused="false"] {
+    animation: marquee-up 24s linear infinite;
+  }
+
+  .collage-track-down[data-paused="false"] {
+    animation: marquee-down 26s linear infinite;
+  }
+
+  .collage-track-up-slow[data-paused="false"] {
+    animation: marquee-up 28s linear infinite;
+  }
+
+  .collage-marquee-group:hover .collage-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collage-track {
+    animation: none;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  background-color: #1E3A8A;
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
