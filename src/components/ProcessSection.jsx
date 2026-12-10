@@ -5,18 +5,7 @@ import {
   useAnimationControls,
   useReducedMotion,
 } from 'motion/react'
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  CheckCircle2,
-  Database,
-  FileText,
-  Gauge,
-  KeyRound,
-  Lock,
-  Server,
-} from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { DELIVERY_PROCESS } from '../data/siteData'
 import { cn } from '../lib/utils'
 
@@ -53,196 +42,21 @@ function WoodenClothespin() {
   )
 }
 
-function PolaroidArtwork({ step }) {
-  if (step === '01') {
-    return (
-      <div className="relative w-full aspect-[4/3] rounded-[2px] overflow-hidden bg-gradient-to-br from-[#FAF8F5] to-[#EFE6D5] border border-[#D8CBB4] p-3 flex flex-col justify-between text-left">
-        <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1 rounded bg-[#1B3A63] text-white px-2 py-0.5 text-[9px] font-bold tracking-wider uppercase">
-            <FileText className="w-2.5 h-2.5 text-[#F2B705]" aria-hidden="true" />
-            Scope Doc
-          </span>
-          <span className="font-mono text-[10px] font-bold text-[#B91C1C]">
-            01
-          </span>
-        </div>
-
-        <div className="rounded-lg bg-white border border-[#1B3A63]/15 p-2.5 shadow-xs space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-[#1B3A63]">
-              Project Blueprint
-            </span>
-            <span className="text-[9px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
-              Locked
-            </span>
-          </div>
-          <div className="space-y-1.5">
-            {['Feature Spec & Roles', 'Delivery Milestones', 'Ownership & Stack'].map(
-              (row, i) => (
-                <div key={row} className="flex items-center gap-1.5">
-                  <CheckCircle2
-                    className="w-3 h-3 shrink-0 text-[#B91C1C]"
-                    aria-hidden="true"
-                  />
-                  <span className="text-[9px] font-medium text-[#3E2212] flex-1 truncate">
-                    {row}
-                  </span>
-                  <span
-                    className="h-1.5 rounded-full bg-[#1B3A63]/20"
-                    style={{ width: `${38 - i * 6}px` }}
-                  />
-                </div>
-              )
-            )}
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  if (step === '02') {
-    return (
-      <div className="relative w-full aspect-[4/3] rounded-[2px] overflow-hidden bg-gradient-to-br from-[#F7F1E5] to-[#EADBC2] border border-[#D8CBB4] p-3 flex flex-col justify-between text-left">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-full bg-[#3E2212] border border-white shadow-2xs" />
-            <span className="h-3 w-3 rounded-full bg-[#D99B38] border border-white shadow-2xs" />
-            <span className="h-3 w-3 rounded-full bg-[#B91C1C] border border-white shadow-2xs" />
-          </div>
-          <span className="font-mono text-[10px] font-bold text-[#B91C1C]">
-            02
-          </span>
-        </div>
-
-        <div className="rounded-lg bg-white border border-[#3E2212]/15 p-2 shadow-xs space-y-1.5">
-          <div className="h-2.5 w-2/3 rounded bg-[#3E2212]/80" />
-          <div className="grid grid-cols-3 gap-1.5 pt-1">
-            <div className="col-span-2 h-11 rounded bg-[#FAF6F0] border border-dashed border-[#3E2212]/30 p-1.5 flex flex-col justify-between">
-              <div className="h-1.5 w-10 rounded bg-[#D99B38]" />
-              <div className="h-1.5 w-full rounded bg-[#3E2212]/15" />
-            </div>
-            <div className="h-11 rounded bg-[#1B3A63]/10 border border-[#1B3A63]/20" />
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between">
-          <span className="text-[9px] font-semibold text-[#4A2C1D]">
-            UI System
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#1B3A63] text-[#FFE047] px-2 py-0.5 text-[9px] font-bold shadow-xs">
-            Approved <Check className="w-2.5 h-2.5" aria-hidden="true" />
-          </span>
-        </div>
-      </div>
-    )
-  }
-
-  if (step === '03') {
-    return (
-      <div className="relative w-full aspect-[4/3] rounded-[2px] overflow-hidden bg-gradient-to-br from-[#0E1F3B] via-[#13294B] to-[#1B3A63] border border-[#1B3A63] p-3 flex flex-col justify-between text-left text-white">
-        <div className="flex items-center justify-between">
-          <span className="text-[9px] font-mono uppercase tracking-wider text-[#F2B705] font-bold">
-            Stack · Build
-          </span>
-          <span className="font-mono text-[10px] font-bold text-[#F2B705]">
-            03
-          </span>
-        </div>
-
-        <div className="rounded-lg bg-[#081326]/90 border border-white/10 p-2 font-mono text-[8.5px] leading-relaxed text-white/85 space-y-1">
-          <div>
-            <span className="text-[#F2B705]">const</span> app ={' '}
-            <span className="text-sky-300">buildSystem</span>(scope)
-          </div>
-          <div className="flex items-center gap-1.5 pt-1 text-[8px]">
-            <span className="inline-flex items-center gap-1 rounded bg-white/10 px-1.5 py-0.5 text-emerald-300">
-              <Server className="w-2.5 h-2.5" aria-hidden="true" />
-              API
-            </span>
-            <span className="text-white/40">→</span>
-            <span className="inline-flex items-center gap-1 rounded bg-white/10 px-1.5 py-0.5 text-[#F2B705]">
-              <Database className="w-2.5 h-2.5" aria-hidden="true" />
-              DB
-            </span>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between text-[9px] text-white/70">
-          <span>Admin Portal</span>
-          <span className="text-emerald-400 font-semibold">● Synced</span>
-        </div>
-      </div>
-    )
-  }
-
-  if (step === '04') {
-    return (
-      <div className="relative w-full aspect-[4/3] rounded-[2px] overflow-hidden bg-gradient-to-br from-[#FAF8F5] to-[#EAE3D5] border border-[#D8CBB4] p-3 flex flex-col justify-between text-left">
-        <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-700 text-white px-2 py-0.5 text-[9px] font-bold">
-            <Gauge className="w-2.5 h-2.5 text-[#FFE047]" aria-hidden="true" />
-            99/100 Performance
-          </span>
-          <span className="font-mono text-[10px] font-bold text-[#B91C1C]">
-            04
-          </span>
-        </div>
-
-        {/* Multi-device QA preview */}
-        <div className="relative flex items-end justify-center gap-2 pt-1">
-          <div className="w-3/4 h-[68px] rounded-md bg-white border border-[#1B3A63]/20 p-1.5 shadow-xs">
-            <div className="flex gap-1 mb-1">
-              <span className="h-1 w-1 rounded-full bg-[#B91C1C]" />
-              <span className="h-1 w-1 rounded-full bg-[#F2B705]" />
-              <span className="h-1 w-1 rounded-full bg-[#1B3A63]/30" />
-            </div>
-            <div className="h-2 w-3/4 rounded bg-[#1B3A63]/80 mb-1" />
-            <div className="h-1.5 w-full rounded bg-[#1B3A63]/15" />
-          </div>
-          <div className="w-9 h-[54px] rounded-md bg-[#1B3A63] border border-white/40 p-1 shadow-md flex flex-col justify-between">
-            <div className="mx-auto h-0.5 w-3 rounded-full bg-white/40" />
-            <div className="h-4 rounded bg-[#F2B705]/90" />
-            <div className="h-1.5 rounded bg-white/25" />
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between text-[9px] font-semibold text-[#1B3A63]">
-          <span>✓ Forms &amp; Booking QA</span>
-          <span className="text-emerald-700">Passed</span>
-        </div>
-      </div>
-    )
-  }
-
-  // Step 05: Handover
+function PolaroidPhoto({ item }) {
   return (
-    <div className="relative w-full aspect-[4/3] rounded-[2px] overflow-hidden bg-gradient-to-br from-[#2A150B] via-[#3E2212] to-[#1B3A63] border border-[#D99B38]/40 p-3 flex flex-col justify-between text-left text-white">
-      <div className="flex items-center justify-between">
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-2 py-0.5 text-[9px] font-bold">
-          <Lock className="w-2.5 h-2.5" aria-hidden="true" />
-          SSL Live
-        </span>
-        <span className="font-mono text-[10px] font-bold text-[#FFE047]">
-          05
-        </span>
-      </div>
-
-      <div className="rounded-lg bg-white/10 border border-white/15 p-2.5 text-center space-y-1">
-        <div className="inline-flex items-center justify-center h-6 w-6 rounded-full bg-[#FFE047] text-[#2A150B] mx-auto">
-          <KeyRound className="w-3.5 h-3.5" aria-hidden="true" />
-        </div>
-        <div className="text-[10px] font-bold tracking-wide text-[#FFE047] uppercase">
-          100% Ownership
-        </div>
-        <div className="text-[8.5px] text-white/80">
-          Domain, Repo &amp; Admin Walkthrough
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between text-[9px] text-white/75">
-        <span>Production Ready</span>
-        <span className="text-[#FFE047] font-bold">Handed Over ✓</span>
-      </div>
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#FAF6F0]">
+      <img
+        src={item.posterSrc}
+        alt={item.title}
+        draggable={false}
+        loading="eager"
+        decoding="async"
+        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/10"
+      />
     </div>
   )
 }
@@ -324,7 +138,7 @@ function HangingPolaroidCard({
       >
         <WoodenClothespin />
 
-        <PolaroidArtwork step={item.step} />
+        <PolaroidPhoto item={item} />
 
         <div className="pt-3 px-0.5 flex items-center justify-between gap-2 text-left">
           <span className="font-mono text-[11px] font-semibold tracking-wide text-[#4A2C1D] truncate">

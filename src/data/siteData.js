@@ -83,6 +83,7 @@ export const DELIVERY_PROCESS = [
     step: '01',
     title: 'Requirement Doc',
     caption: 'Step 01 · Scope & Blueprint',
+    posterSrc: '/process/step-01.png',
     description:
       'Clear scope, feature list, timeline, and deliverables locked before coding begins.',
   },
@@ -90,6 +91,7 @@ export const DELIVERY_PROCESS = [
     step: '02',
     title: 'Wireframe / UI Approval',
     caption: 'Step 02 · Wireframe & UI',
+    posterSrc: '/process/step-02.png',
     description:
       'Interactive layout structure and visual UI design shared for your approval first.',
   },
@@ -97,6 +99,7 @@ export const DELIVERY_PROCESS = [
     step: '03',
     title: 'Development',
     caption: 'Step 03 · Full-Stack Build',
+    posterSrc: '/process/step-03.png',
     description:
       'Full-stack frontend, backend, database, and admin dashboard engineered cleanly.',
   },
@@ -104,6 +107,7 @@ export const DELIVERY_PROCESS = [
     step: '04',
     title: 'Testing',
     caption: 'Step 04 · QA & Speed Check',
+    posterSrc: '/process/step-04.png',
     description:
       'End-to-end QA across mobile, desktop, speed, forms, and booking workflows.',
   },
@@ -111,6 +115,7 @@ export const DELIVERY_PROCESS = [
     step: '05',
     title: 'Handover',
     caption: 'Step 05 · Live Launch',
+    posterSrc: '/process/step-05.png',
     description:
       'Live deployment, domain/SSL setup, admin walkthrough, and full ownership handover.',
   },
