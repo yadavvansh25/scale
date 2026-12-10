@@ -5,27 +5,28 @@ import { buildWhatsAppUrl } from '../lib/utils'
 
 const WHATSAPP_TOPICS = [
   {
-    title: 'Start a Project',
-    subtitle: 'Websites, Software & Apps',
+    title: 'Website & Website Redesign',
+    subtitle: 'Clinics, Hotels, Schools & Brands',
     message:
-      'Hi SCALE team, I would like to start a project for websites, software, or apps.',
+      'Hi SCALE team, I would like to discuss a website or website redesign project.',
   },
   {
-    title: 'Custom Dashboard / SaaS',
-    subtitle: 'Booking, Billing & Admin Systems',
+    title: 'Custom Booking & Dashboard',
+    subtitle: 'Appointments, Rooms, Tables & Slots',
     message:
-      'Hi SCALE team, I need a custom dashboard, booking portal, or SaaS system.',
+      'Hi SCALE team, I need a custom booking system or management dashboard.',
   },
   {
-    title: 'AI & Automation',
-    subtitle: 'Chatbots, APIs & Workflows',
+    title: 'Software, Apps & Startup MVP',
+    subtitle: 'Tailored Workflows & Launch-Ready MVPs',
     message:
-      'Hi SCALE team, I am interested in AI assistants, APIs, and workflow automation.',
+      'Hi SCALE team, I am interested in custom software, web/mobile apps, or a startup MVP.',
   },
   {
-    title: 'General Inquiry',
-    subtitle: 'Just saying hi!',
-    message: 'Hi SCALE team, I have a general question and would love to connect.',
+    title: 'Wedding Website & Invite',
+    subtitle: 'RSVP Tracking & Event Schedules',
+    message:
+      'Hi SCALE team, I would like to build a custom wedding website and digital invite.',
   },
 ]
 

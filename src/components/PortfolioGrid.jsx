@@ -19,7 +19,44 @@ import RandomLetterSwap from './ui/RandomLetterSwap'
 
 gsap.registerPlugin(ScrollTrigger)
 
-function ProjectPreviewModal({ project, onClose }) {
+function inferEnquiryDefaults(project) {
+  if (!project) return {}
+  if (project.id === 'wedding' || project.category.toLowerCase().includes('wedding')) {
+    return {
+      service: 'Wedding Website & Digital Invite',
+      industry: 'Startup / Other',
+      notes: `Interested in a bespoke wedding website & digital invite inspired by ${project.title}.`,
+    }
+  }
+  if (project.filterGroup === 'Hospitality & Food') {
+    return {
+      service: 'Website & Website Redesign',
+      industry: 'Hotel / Restaurant',
+      notes: `Interested in a website / booking flow similar to ${project.title} (${project.category}).`,
+    }
+  }
+  if (project.filterGroup === 'Health & Fitness') {
+    return {
+      service: 'Custom Booking & Management Dashboard',
+      industry: 'Private Clinic / Doctor',
+      notes: `Interested in a digital product similar to ${project.title} (${project.category}).`,
+    }
+  }
+  if (project.filterGroup === 'Education & Events') {
+    return {
+      service: 'Website & Website Redesign',
+      industry: 'Private School',
+      notes: `Interested in a campus/institutional site similar to ${project.title}.`,
+    }
+  }
+  return {
+    service: 'Custom Booking & Management Dashboard',
+    industry: 'Startup / Other',
+    notes: `Interested in building something similar to ${project.title} (${project.category}).`,
+  }
+}
+
+function ProjectPreviewModal({ project, onClose, onOpenEnquiry }) {
   const shouldReduceMotion = useReducedMotion()
   const closeBtnRef = useRef(null)
 
@@ -183,18 +220,36 @@ function ProjectPreviewModal({ project, onClose }) {
                 </a>
               )}
 
-              <a
-                href={whatsAppHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-[#1B3A63] text-[#1B3A63] hover:bg-[#1B3A63] hover:text-white px-5 py-3 rounded-full text-sm font-semibold transition-colors"
-              >
-                <span>Build Something Similar</span>
-                <ArrowRight
-                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </a>
+              {onOpenEnquiry ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const defaults = inferEnquiryDefaults(project)
+                    onClose()
+                    onOpenEnquiry(defaults)
+                  }}
+                  className="cursor-pointer group min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-[#1B3A63] text-[#1B3A63] hover:bg-[#1B3A63] hover:text-white px-5 py-3 rounded-full text-sm font-semibold transition-colors"
+                >
+                  <span>Build Something Similar</span>
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </button>
+              ) : (
+                <a
+                  href={whatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-[#1B3A63] text-[#1B3A63] hover:bg-[#1B3A63] hover:text-white px-5 py-3 rounded-full text-sm font-semibold transition-colors"
+                >
+                  <span>Build Something Similar</span>
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              )}
             </div>
 
             <button
@@ -211,7 +266,12 @@ function ProjectPreviewModal({ project, onClose }) {
   )
 }
 
-export default function PortfolioGrid({ onScrollTo }) {
+export default function PortfolioGrid({
+  onScrollTo,
+  activeFilter: controlledFilter,
+  onFilterChange,
+  onOpenEnquiry,
+}) {
   const sectionRef = useRef(null)
   const headingRef = useRef(null)
   const eyebrowRef = useRef(null)
@@ -222,9 +282,11 @@ export default function PortfolioGrid({ onScrollTo }) {
   const deckRef = useRef(null)
   const inspectTriggerRef = useRef(null)
 
-  const [activeFilter, setActiveFilter] = useState('All')
+  const [internalFilter, setInternalFilter] = useState('All')
   const [activeIndex, setActiveIndex] = useState(0)
   const [selectedProject, setSelectedProject] = useState(null)
+
+  const activeFilter = controlledFilter ?? internalFilter
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === 'All') return PROJECTS
@@ -335,7 +397,11 @@ export default function PortfolioGrid({ onScrollTo }) {
   }, [])
 
   const handleSelectFilter = (group) => {
-    setActiveFilter(group)
+    if (onFilterChange) {
+      onFilterChange(group)
+    } else {
+      setInternalFilter(group)
+    }
     setActiveIndex(0)
     requestAnimationFrame(() => {
       setTimeout(() => ScrollTrigger.refresh(), 120)
@@ -607,6 +673,7 @@ export default function PortfolioGrid({ onScrollTo }) {
           <ProjectPreviewModal
             project={selectedProject}
             onClose={handleCloseModal}
+            onOpenEnquiry={onOpenEnquiry}
           />
         )}
       </AnimatePresence>

@@ -4,7 +4,6 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { HERO_COLLAGE_COLUMNS } from '../data/projects'
-import { buildWhatsAppUrl } from '../lib/utils'
 import TornPaperDivider from './TornPaperDivider'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -53,7 +52,7 @@ function HeroCollageCard({ project, isDuplicate = false }) {
   )
 }
 
-export default function Hero({ onScrollTo }) {
+export default function Hero({ onScrollTo, onOpenEnquiry }) {
   const shouldReduceMotion = useReducedMotion()
 
   const heroSectionRef = useRef(null)
@@ -61,10 +60,6 @@ export default function Hero({ onScrollTo }) {
   const collageRef = useRef(null)
   const trackRefs = useRef([])
   const marqueeTweensRef = useRef([])
-
-  const startProjectUrl = buildWhatsAppUrl(
-    'Hi SCALE team, I would like to start a project for my business.'
-  )
 
   useLayoutEffect(() => {
     const section = heroSectionRef.current
@@ -295,8 +290,8 @@ export default function Hero({ onScrollTo }) {
             transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.12 }}
             className="text-[#2C251D] text-sm sm:text-base lg:text-lg font-medium max-w-md mt-4 sm:mt-5 leading-relaxed"
           >
-            Custom websites, software, cloud dashboards and mobile apps. One
-            engineering team, built in India.
+            From high-converting websites and custom booking dashboards to
+            startup MVPs—designed, engineered, and handed over with clarity.
           </motion.p>
 
           {/* Rectangular CTA Buttons */}
@@ -306,18 +301,17 @@ export default function Hero({ onScrollTo }) {
             transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.2 }}
             className="flex flex-wrap items-center gap-3 mt-6 sm:mt-7"
           >
-            <a
-              href={startProjectUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#1B3A63] hover:bg-[#132B4A] text-white px-4 sm:px-6 py-3 rounded-md text-sm sm:text-base font-semibold transition-all duration-200 shadow-sm whitespace-nowrap"
+            <button
+              type="button"
+              onClick={() => onOpenEnquiry?.()}
+              className="cursor-pointer group flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#1B3A63] hover:bg-[#132B4A] text-white px-4 sm:px-6 py-3 rounded-md text-sm sm:text-base font-semibold transition-all duration-200 shadow-sm whitespace-nowrap"
             >
               <span>Start Your Project</span>
               <ArrowRight
                 className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
-            </a>
+            </button>
 
             <a
               href="#work"
@@ -337,7 +331,8 @@ export default function Hero({ onScrollTo }) {
             transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.3 }}
             className="text-xs sm:text-sm text-[#3A3126] mt-5 sm:mt-6 font-medium"
           >
-            Trusted by clinics, hospitality brands &amp; fast-growing startups.
+            Trusted by private clinics, doctors, hotels, restaurants &amp; private
+            schools.
           </motion.p>
         </div>
 

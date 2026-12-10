@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowUpRight, ExternalLink, Star } from 'lucide-react'
-import { buildWhatsAppUrl } from '../lib/utils'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -11,7 +10,10 @@ const TESTIMONIAL_QUOTE =
 
 const QUOTE_WORDS = TESTIMONIAL_QUOTE.split(' ')
 
-export default function CaseStudyHorizontal({ onOpenWhatsApp }) {
+export default function CaseStudyHorizontal({
+  id = 'case-study',
+  onOpenEnquiry,
+}) {
   const sectionRef = useRef(null)
   const trackRef = useRef(null)
   const progressBarRef = useRef(null)
@@ -179,21 +181,16 @@ export default function CaseStudyHorizontal({ onOpenWhatsApp }) {
   }, [])
 
   const handleBuildSimilar = () => {
-    if (onOpenWhatsApp) {
-      onOpenWhatsApp()
-    } else {
-      window.open(
-        buildWhatsAppUrl(
-          'Hi SCALE team, I liked the Dr. Ankita Agrawal Clinic case study and want to build something similar for my business.'
-        ),
-        '_blank',
-        'noopener,noreferrer'
-      )
-    }
+    onOpenEnquiry?.({
+      service: 'Custom Booking & Management Dashboard',
+      industry: 'Private Clinic / Doctor',
+      notes: 'Interested in a clinic website & appointment booking dashboard similar to Dr. Ankita Agrawal Clinic.',
+    })
   }
 
   return (
     <section
+      id={id}
       ref={sectionRef}
       data-snap-section="true"
       className="relative lg:min-h-screen lg:h-screen lg:overflow-hidden bg-[#FAF8F5] border-b border-[#E5DFD3]"

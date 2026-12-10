@@ -6,7 +6,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const SCALE_LETTERS = ['S', 'C', 'A', 'L', 'E']
 
-export default function Footer({ onScrollTo, onOpenWhatsApp }) {
+export default function Footer({ onScrollTo, onOpenEnquiry }) {
   const footerRef = useRef(null)
   const wordmarkRef = useRef(null)
 
@@ -46,7 +46,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
   const handleAnchor = (e, href) => {
     e.preventDefault()
     if (href === '#contact') {
-      onOpenWhatsApp?.()
+      onOpenEnquiry?.()
       return
     }
     onScrollTo?.(href)
@@ -62,7 +62,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 max-w-7xl mx-auto px-4 sm:px-6">
         <div>
           <h3 className="font-heading text-xs font-bold uppercase tracking-widest text-[#1B3A63]">
-            Web &amp; Software
+            Core Services
           </h3>
           <ul className="mt-3 sm:mt-4 space-y-0.5 sm:space-y-2.5 text-sm text-[#475569]">
             <li>
@@ -71,7 +71,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
                 onClick={(e) => handleAnchor(e, '#services')}
                 className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
-                Custom-Coded Websites
+                Website &amp; Website Redesign
               </a>
             </li>
             <li>
@@ -80,7 +80,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
                 onClick={(e) => handleAnchor(e, '#services')}
                 className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
-                Booking &amp; Admin Dashboards
+                Custom Software
               </a>
             </li>
             <li>
@@ -89,7 +89,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
                 onClick={(e) => handleAnchor(e, '#services')}
                 className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
-                E-Commerce Platforms
+                Web &amp; Mobile Applications
               </a>
             </li>
             <li>
@@ -98,7 +98,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
                 onClick={(e) => handleAnchor(e, '#services')}
                 className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
-                Custom SaaS &amp; MVPs
+                Wedding Websites &amp; Digital Invites
               </a>
             </li>
           </ul>
@@ -106,7 +106,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
 
         <div>
           <h3 className="font-heading text-xs font-bold uppercase tracking-widest text-[#1B3A63]">
-            Mobile &amp; AI
+            Systems &amp; Process
           </h3>
           <ul className="mt-3 sm:mt-4 space-y-0.5 sm:space-y-2.5 text-sm text-[#475569]">
             <li>
@@ -115,7 +115,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
                 onClick={(e) => handleAnchor(e, '#services')}
                 className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
-                Android &amp; Cross-Platform Apps
+                Custom Booking &amp; Management Dashboards
               </a>
             </li>
             <li>
@@ -124,42 +124,60 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
                 onClick={(e) => handleAnchor(e, '#services')}
                 className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
-                React Native &amp; Jetpack Compose
+                Startup MVP Software
               </a>
             </li>
             <li>
               <a
-                href="#services"
-                onClick={(e) => handleAnchor(e, '#services')}
+                href="#process"
+                onClick={(e) => handleAnchor(e, '#process')}
                 className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
-                AI Assistants &amp; Automation
+                5-Step Delivery Process
               </a>
             </li>
             <li>
               <a
-                href="#services"
-                onClick={(e) => handleAnchor(e, '#services')}
+                href="#case-study"
+                onClick={(e) => handleAnchor(e, '#case-study')}
                 className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
-                Cloud Hosting &amp; AMC
+                Clinic Case Study
               </a>
             </li>
           </ul>
         </div>
 
-        <div id="industries">
+        <div>
           <h3 className="font-heading text-xs font-bold uppercase tracking-widest text-[#1B3A63]">
             Who We Work With
           </h3>
           <ul className="mt-3 sm:mt-4 space-y-0.5 sm:space-y-2.5 text-sm text-[#475569]">
             <li>
               <a
-                href="#portfolio"
-                onClick={(e) => handleAnchor(e, '#portfolio')}
+                href="#industries"
+                onClick={(e) => handleAnchor(e, '#industries')}
                 className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
-                Clinics &amp; Healthcare
+                Private Clinics &amp; Doctors
+              </a>
+            </li>
+            <li>
+              <a
+                href="#industries"
+                onClick={(e) => handleAnchor(e, '#industries')}
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
+              >
+                Hotels &amp; Restaurants
+              </a>
+            </li>
+            <li>
+              <a
+                href="#industries"
+                onClick={(e) => handleAnchor(e, '#industries')}
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
+              >
+                Private Schools &amp; Campuses
               </a>
             </li>
             <li>
@@ -168,25 +186,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
                 onClick={(e) => handleAnchor(e, '#portfolio')}
                 className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
-                Hotels &amp; Hospitality
-              </a>
-            </li>
-            <li>
-              <a
-                href="#portfolio"
-                onClick={(e) => handleAnchor(e, '#portfolio')}
-                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
-              >
-                Local Brands &amp; Retail
-              </a>
-            </li>
-            <li>
-              <a
-                href="#portfolio"
-                onClick={(e) => handleAnchor(e, '#portfolio')}
-                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
-              >
-                Fast-Growing Startups
+                10 Industry Showcases
               </a>
             </li>
           </ul>

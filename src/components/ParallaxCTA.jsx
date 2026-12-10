@@ -17,7 +17,7 @@ const RIGHT_FLANK = [
   { project: PROJECTS[9], pos: 'bottom-6 right-2 lg:right-14 opacity-30' }, // VowCraft Royal
 ]
 
-export default function ParallaxCTA({ onOpenWhatsApp }) {
+export default function ParallaxCTA({ onOpenEnquiry }) {
   const shouldReduceMotion = useReducedMotion()
   const sectionRef = useRef(null)
   const headlineRef = useRef(null)
@@ -202,7 +202,7 @@ export default function ParallaxCTA({ onOpenWhatsApp }) {
         <motion.button
           ref={buttonRef}
           type="button"
-          onClick={() => onOpenWhatsApp?.()}
+          onClick={() => onOpenEnquiry?.()}
           onPointerMove={handleButtonMove}
           onPointerLeave={handleButtonLeave}
           style={{

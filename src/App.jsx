@@ -5,14 +5,18 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import ScaleFacilitiesDeal from './components/ScaleFacilitiesDeal'
+import ServicesSection from './components/ServicesSection'
+import ProcessSection from './components/ProcessSection'
+import WhoWeWorkWith from './components/WhoWeWorkWith'
 import CaseStudyHorizontal from './components/CaseStudyHorizontal'
 import PortfolioGrid from './components/PortfolioGrid'
 import Founder from './components/Founder'
 import ParallaxCTA from './components/ParallaxCTA'
 import Footer from './components/Footer'
+import ProjectEnquiryModal from './components/ProjectEnquiryModal'
 import WhatsAppWidget from './components/WhatsAppWidget'
 import FluidCursor from './components/ui/FluidCursor'
+import { ENQUIRY_INDUSTRIES, ENQUIRY_SERVICES } from './data/siteData'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -30,6 +34,26 @@ function ScaleStudio() {
   const programmaticScrollRef = useRef(false)
   const programmaticTimerRef = useRef(null)
   const [whatsAppOpen, setWhatsAppOpen] = useState(false)
+  const [portfolioFilter, setPortfolioFilter] = useState('All')
+  const [enquiryState, setEnquiryState] = useState({
+    isOpen: false,
+    service: ENQUIRY_SERVICES[0],
+    industry: ENQUIRY_INDUSTRIES[0],
+    notes: '',
+  })
+
+  const handleOpenEnquiry = useCallback((overrides = {}) => {
+    setEnquiryState({
+      isOpen: true,
+      service: overrides.service || ENQUIRY_SERVICES[0],
+      industry: overrides.industry || ENQUIRY_INDUSTRIES[0],
+      notes: overrides.notes || '',
+    })
+  }, [])
+
+  const handleCloseEnquiry = useCallback(() => {
+    setEnquiryState((prev) => ({ ...prev, isOpen: false }))
+  }, [])
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -291,20 +315,52 @@ function ScaleStudio() {
       ref={appRef}
       className="min-h-screen bg-[#FAF8F5] text-[#1B3A63] flex flex-col overflow-x-clip"
     >
-      <Navbar onScrollTo={handleScrollTo} />
+      <Navbar
+        onScrollTo={handleScrollTo}
+        onOpenEnquiry={handleOpenEnquiry}
+      />
 
       <main id="main-content" className="flex-1">
-        <Hero onScrollTo={handleScrollTo} />
-        <ScaleFacilitiesDeal id="services" />
-        <CaseStudyHorizontal onOpenWhatsApp={() => setWhatsAppOpen(true)} />
-        <PortfolioGrid onScrollTo={handleScrollTo} />
+        <Hero
+          onScrollTo={handleScrollTo}
+          onOpenEnquiry={handleOpenEnquiry}
+        />
+        <ServicesSection
+          id="services"
+          onRequestQuote={(service) => handleOpenEnquiry({ service })}
+        />
+        <ProcessSection id="process" />
+        <WhoWeWorkWith
+          id="industries"
+          onScrollTo={handleScrollTo}
+          onSelectPortfolioFilter={setPortfolioFilter}
+          onOpenEnquiry={handleOpenEnquiry}
+        />
+        <CaseStudyHorizontal
+          id="case-study"
+          onOpenEnquiry={handleOpenEnquiry}
+        />
+        <PortfolioGrid
+          onScrollTo={handleScrollTo}
+          activeFilter={portfolioFilter}
+          onFilterChange={setPortfolioFilter}
+          onOpenEnquiry={handleOpenEnquiry}
+        />
         <Founder />
-        <ParallaxCTA onOpenWhatsApp={() => setWhatsAppOpen(true)} />
+        <ParallaxCTA onOpenEnquiry={handleOpenEnquiry} />
       </main>
 
       <Footer
         onScrollTo={handleScrollTo}
-        onOpenWhatsApp={() => setWhatsAppOpen(true)}
+        onOpenEnquiry={handleOpenEnquiry}
+      />
+
+      <ProjectEnquiryModal
+        isOpen={enquiryState.isOpen}
+        initialService={enquiryState.service}
+        initialIndustry={enquiryState.industry}
+        initialNotes={enquiryState.notes}
+        onClose={handleCloseEnquiry}
       />
 
       <WhatsAppWidget
