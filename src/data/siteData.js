@@ -8,6 +8,7 @@ export const CORE_SERVICES = SERVICES_DATA.map((service) => ({
   enquiryValue: service.enquiryValue,
   tag: service.tag,
   description: service.tagline,
+  thumbnailSrc: service.heroImage,
   href: `/services/${service.slug}`,
   iconName:
     service.slug === 'website-redesign'

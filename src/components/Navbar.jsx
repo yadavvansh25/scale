@@ -1,28 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import {
-  ArrowRight,
-  CalendarCheck,
-  ChevronDown,
-  Globe,
-  HeartHandshake,
-  Menu,
-  Rocket,
-  Settings2,
-  Smartphone,
-  X,
-} from 'lucide-react'
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
 import { MEGA_MENU_SERVICES } from '../data/siteData'
 import { cn } from '../lib/utils'
-
-const SERVICE_ICONS = {
-  Globe,
-  Settings2,
-  Smartphone,
-  HeartHandshake,
-  CalendarCheck,
-  Rocket,
-}
 
 export default function Navbar({ onScrollTo, onNavigate, onOpenEnquiry }) {
   const shouldReduceMotion = useReducedMotion()
@@ -277,15 +257,50 @@ export default function Navbar({ onScrollTo, onNavigate, onOpenEnquiry }) {
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                 className="pointer-events-auto max-w-5xl mx-auto rounded-2xl shadow-2xl border border-[#1B3A63]/15 bg-[#FAF8F5] p-6"
               >
-                <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#1B3A63]/10">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-widest text-[#B8252A]">
-                      6 Core Services
-                    </p>
-                    <p className="text-xs text-[#2C251D] mt-0.5">
-                      Websites, custom software, mobile apps, wedding invites, booking portals &amp; startup MVPs.
-                    </p>
-                  </div>
+                <div className="grid grid-cols-3 gap-5">
+                  {MEGA_MENU_SERVICES.map((item) => (
+                    <a
+                      key={item.id}
+                      href={`/services/${item.slug}`}
+                      onClick={(e) => handleServiceLink(e, item.slug)}
+                      className="group rounded-xl border border-[#1B3A63]/12 bg-white hover:border-[#1B3A63]/35 p-3.5 transition-all duration-200 flex flex-col shadow-2xs"
+                    >
+                      <div className="h-28 w-full overflow-hidden rounded-lg mb-3.5 bg-[#EFECE6]">
+                        <img
+                          src={item.thumbnailSrc}
+                          alt={item.title}
+                          loading="eager"
+                          decoding="async"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="font-heading text-sm font-bold text-[#1B3A63] group-hover:text-[#B8252A] transition-colors leading-snug">
+                          {item.title}
+                        </h3>
+                        <ArrowRight
+                          className="w-4 h-4 shrink-0 mt-0.5 text-[#1B3A63]/70 group-hover:text-[#B8252A] transition-transform duration-200 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      <p className="text-xs text-[#475569] mt-1.5 leading-relaxed line-clamp-2">
+                        {item.description}
+                      </p>
+                    </a>
+                  ))}
+                </div>
+
+                <div className="flex items-center justify-between pt-4 mt-5 border-t border-[#1B3A63]/10">
+                  <a
+                    href="/#services"
+                    onClick={(e) => handleAnchor(e, '#services')}
+                    className="text-xs font-semibold text-[#1B3A63]/80 hover:text-[#B8252A] transition-colors"
+                  >
+                    See all our services ↗
+                  </a>
+
                   <button
                     type="button"
                     onClick={() => {
@@ -296,43 +311,6 @@ export default function Navbar({ onScrollTo, onNavigate, onOpenEnquiry }) {
                   >
                     Request a custom quote →
                   </button>
-                </div>
-
-                <div className="grid grid-cols-3 gap-3.5">
-                  {MEGA_MENU_SERVICES.map((item) => {
-                    const IconComponent = SERVICE_ICONS[item.iconName] || Globe
-                    return (
-                      <a
-                        key={item.id}
-                        href={`/services/${item.slug}`}
-                        onClick={(e) => handleServiceLink(e, item.slug)}
-                        className="group rounded-xl border border-[#1B3A63]/12 bg-white hover:border-[#1B3A63]/40 p-4 transition-all duration-200 flex flex-col justify-between shadow-2xs"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between gap-2 mb-2.5">
-                            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#FAF8F5] border border-[#1B3A63]/12 text-[#1B3A63] group-hover:bg-[#1B3A63] group-hover:text-white transition-colors">
-                              <IconComponent className="w-4 h-4" aria-hidden="true" />
-                            </span>
-                            <span className="font-mono text-[11px] font-bold text-[#B8252A]">
-                              {item.num}
-                            </span>
-                          </div>
-                          <div className="flex items-start justify-between gap-2">
-                            <h3 className="font-heading text-sm font-bold text-[#1B3A63] group-hover:text-[#B8252A] transition-colors leading-snug">
-                              {item.title}
-                            </h3>
-                            <ArrowRight
-                              className="w-4 h-4 shrink-0 mt-0.5 text-[#1B3A63] group-hover:text-[#B8252A] transition-transform duration-200 group-hover:translate-x-1"
-                              aria-hidden="true"
-                            />
-                          </div>
-                          <p className="text-xs text-[#475569] mt-1.5 leading-relaxed line-clamp-2">
-                            {item.description}
-                          </p>
-                        </div>
-                      </a>
-                    )
-                  })}
                 </div>
               </motion.div>
             </div>

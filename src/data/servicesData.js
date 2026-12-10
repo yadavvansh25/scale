@@ -3,6 +3,7 @@ export const SERVICES_DATA = [
     slug: 'website-redesign',
     num: '01',
     title: 'Website & Website Redesign',
+    heroImage: '/services/website-redesign.png',
     enquiryValue: 'Website & Website Redesign',
     tag: 'Fast & High-Converting',
     tagline:
@@ -61,6 +62,7 @@ export const SERVICES_DATA = [
     slug: 'custom-software',
     num: '02',
     title: 'Custom Software',
+    heroImage: '/services/custom-software.png',
     enquiryValue: 'Custom Software',
     tag: 'Workflow Systems',
     tagline:
@@ -119,6 +121,7 @@ export const SERVICES_DATA = [
     slug: 'web-mobile-applications',
     num: '03',
     title: 'Web & Mobile Applications',
+    heroImage: '/services/web-mobile-applications.png',
     enquiryValue: 'Web & Mobile Applications',
     tag: 'Cross-Platform',
     tagline:
@@ -177,6 +180,7 @@ export const SERVICES_DATA = [
     slug: 'wedding-websites',
     num: '04',
     title: 'Wedding Websites & Digital Invites',
+    heroImage: '/services/wedding-websites.png',
     enquiryValue: 'Wedding Website & Digital Invite',
     tag: 'RSVP & Showcases',
     tagline:
@@ -235,6 +239,7 @@ export const SERVICES_DATA = [
     slug: 'booking-dashboards',
     num: '05',
     title: 'Custom Booking & Management Dashboards',
+    heroImage: '/services/booking-dashboards.png',
     enquiryValue: 'Custom Booking & Management Dashboard',
     tag: 'Admin & Scheduling',
     tagline:
@@ -293,6 +298,7 @@ export const SERVICES_DATA = [
     slug: 'startup-mvp',
     num: '06',
     title: 'Startup MVP Software',
+    heroImage: '/services/startup-mvp.png',
     enquiryValue: 'Startup MVP Software',
     tag: 'Launch-Ready Speed',
     tagline:
