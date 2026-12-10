@@ -364,28 +364,6 @@ export default function PortfolioGrid({ onScrollTo }) {
   ).padStart(2, '0')}`
   const isNearEnd = activeIndex >= Math.max(0, filteredProjects.length - 1)
 
-  const topSlot = (
-    <div className="flex flex-wrap items-center justify-between gap-2.5">
-      <span className="inline-flex items-center gap-2 rounded-full bg-[#FCF9F4]/95 border border-[#D99B38]/40 px-3 py-1 text-xs font-semibold text-[#4A2C1D] shadow-2xs">
-        <span className="font-mono font-bold text-[#B85D19]">
-          {formattedCount}
-        </span>
-        <span className="text-[#D99B38]/50" aria-hidden="true">
-          |
-        </span>
-        <span>{activeProject.category}</span>
-      </span>
-
-      <div
-        aria-hidden="true"
-        className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#FCF9F4]/95 border border-[#D99B38]/40 px-3 py-1 text-[11px] font-semibold text-[#4A2C1D] shadow-2xs"
-      >
-        <span className="h-1.5 w-1.5 rounded-full bg-[#D99B38]" />
-        Drag, scroll, click or ← →
-      </div>
-    </div>
-  )
-
   const bottomSlot = (
     <div
       aria-live="polite"
@@ -484,7 +462,7 @@ export default function PortfolioGrid({ onScrollTo }) {
       className="bg-[#FAF8F5] border-b border-[#E5DFD3]"
     >
       {/* Centered Luxury Editorial Header & Category Filter Pills Above Cover Stage */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-20 sm:pt-24 pb-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-14 sm:pt-16 pb-2 mb-1 sm:mb-2">
         {/* Stacked Title Group on z-10 so it emerges cleanly from behind z-20 cover card */}
         <div className="flex flex-col items-center text-center relative z-10">
           <p
@@ -496,7 +474,7 @@ export default function PortfolioGrid({ onScrollTo }) {
             <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#D99B38]" />
           </p>
 
-          <h2 className="mt-3 flex flex-col items-center">
+          <h2 className="mt-2.5 flex flex-col items-center">
             <span
               ref={projectsTitleRef}
               className="font-['Cinzel','Cormorant_Garamond',serif] font-bold uppercase text-[clamp(3.6rem,9.5vw,8.2rem)] leading-[0.9] tracking-[0.04em] text-[#3E2212] block will-change-transform"
@@ -518,7 +496,7 @@ export default function PortfolioGrid({ onScrollTo }) {
             ref={filtersWrapRef}
             role="group"
             aria-label="Filter projects by industry"
-            className="flex flex-wrap items-center justify-center gap-2.5 mt-6"
+            className="flex flex-wrap items-center justify-center gap-2.5 mt-5"
           >
             {FILTER_GROUPS.map((group) => {
               const isActive = activeFilter === group
@@ -546,7 +524,7 @@ export default function PortfolioGrid({ onScrollTo }) {
 
           <p
             ref={hintLineRef}
-            className="mt-4 text-xs sm:text-sm font-medium text-[#4A2C1D]/75 flex flex-wrap items-center justify-center gap-x-2 gap-y-1"
+            className="mt-3 text-xs sm:text-sm font-medium text-[#4A2C1D]/75 flex flex-wrap items-center justify-center gap-x-2 gap-y-1"
           >
             <span className="font-mono font-bold text-[#B85D19]">
               {formattedCount}
@@ -561,7 +539,7 @@ export default function PortfolioGrid({ onScrollTo }) {
         </div>
       </div>
 
-      {/* Full-Screen 100svh Scroll-Driven 3D Tumble Deck */}
+      {/* Full-Screen Scroll-Driven 3D Tumble Deck */}
       <TumbleDeckShowcase
         key={activeFilter}
         ref={deckRef}
@@ -570,7 +548,6 @@ export default function PortfolioGrid({ onScrollTo }) {
         aspect={16 / 9}
         onActiveChange={setActiveIndex}
         onInspectActive={handleInspectActive}
-        topSlot={topSlot}
         bottomSlot={bottomSlot}
       />
 

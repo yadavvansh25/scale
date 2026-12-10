@@ -171,7 +171,7 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
         trigger: wrapper,
-        start: 'top top',
+        start: () => (window.innerWidth < 640 ? 'top 64px' : 'top 72px'),
         end: 'bottom bottom',
         scrub: true,
         invalidateOnRefresh: true,
@@ -360,7 +360,7 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
       }}
       className={cn('relative z-20 w-full', className)}
     >
-      {/* Full-Screen 100svh Sticky Stage (Centered, Tight Proportions, Zero Dead Gaps) */}
+      {/* Full-Screen Sticky Stage Aligned Right Below Navbar & Tight Under Header */}
       <div
         ref={stageRef}
         tabIndex={0}
@@ -373,24 +373,25 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         className={cn(
-          'w-full bg-[#FAF8F5] overflow-hidden flex flex-col justify-center items-center px-4 sm:px-8 select-none touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-[#1B3A63] focus-visible:ring-inset cursor-grab active:cursor-grabbing',
+          'w-full bg-[#FAF8F5] overflow-hidden flex flex-col justify-start items-center px-4 sm:px-8 select-none touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-[#1B3A63] focus-visible:ring-inset cursor-grab active:cursor-grabbing',
           reducedMotion
-            ? 'min-h-[85svh] py-10'
-            : 'sticky top-0 h-[100svh] pt-16 sm:pt-20 pb-6'
+            ? 'min-h-[80svh] py-6'
+            : 'sticky top-16 sm:top-[72px] h-[calc(100svh-4rem)] sm:h-[calc(100svh-72px)] pt-2 sm:pt-3 pb-4'
         )}
       >
-        <div className="w-full flex flex-col items-center justify-center gap-4 sm:gap-5">
-          {/* Top Overlay Slot Aligned Flush to Card Width */}
-          <div
-            style={{ width: `min(88vw, 760px, calc(54svh * ${aspect}))` }}
-            className="pointer-events-auto relative z-50 mx-auto shrink-0"
-          >
-            {topSlot}
-          </div>
+        <div className="w-full flex flex-col items-center justify-start gap-3 sm:gap-4">
+          {topSlot && (
+            <div
+              style={{ width: `min(88vw, 760px, calc(54svh * ${aspect}))` }}
+              className="pointer-events-auto relative z-50 mx-auto shrink-0"
+            >
+              {topSlot}
+            </div>
+          )}
 
           {/* Center 3D Perspective Deck (isolated z-10 so card zIndex never overlaps HUD controls) */}
           <div
-            className="relative z-10 flex items-center justify-center w-full pt-4 sm:pt-5"
+            className="relative z-10 flex items-center justify-center w-full pt-2 sm:pt-3"
             style={{
               perspective: '1600px',
               perspectiveOrigin: '50% 48%',
@@ -398,7 +399,7 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
           >
             <div
               style={{
-                width: `min(88vw, 760px, calc(54svh * ${aspect}))`,
+                width: `min(88vw, 760px, calc(52svh * ${aspect}))`,
                 aspectRatio: String(aspect),
               }}
               className="relative [transform-style:preserve-3d]"
@@ -438,7 +439,7 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
 
           {/* Bottom HUD Slot Aligned Flush to Card Width */}
           <div
-            style={{ width: `min(88vw, 760px, calc(54svh * ${aspect}))` }}
+            style={{ width: `min(88vw, 760px, calc(52svh * ${aspect}))` }}
             className="pointer-events-auto relative z-50 mx-auto shrink-0"
           >
             {bottomSlot}
