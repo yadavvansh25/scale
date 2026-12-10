@@ -17,6 +17,9 @@ import TumbleDeckShowcase from './TumbleDeckShowcase'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const HEADLINE_LINE_1_WORDS = ['PROJECTS']
+const HEADLINE_LINE_2_WORDS = ["WE'VE", 'BUILT.']
+
 function ProjectPreviewModal({ project, onClose }) {
   const shouldReduceMotion = useReducedMotion()
   const closeBtnRef = useRef(null)
@@ -211,7 +214,8 @@ function ProjectPreviewModal({ project, onClose }) {
 
 export default function PortfolioGrid({ onScrollTo }) {
   const sectionRef = useRef(null)
-  const headingWrapRef = useRef(null)
+  const headingRef = useRef(null)
+  const headlineFloatRef = useRef(null)
   const deckRef = useRef(null)
   const inspectTriggerRef = useRef(null)
 
@@ -238,28 +242,71 @@ export default function PortfolioGrid({ onScrollTo }) {
 
   useEffect(() => {
     const section = sectionRef.current
-    if (!section) return undefined
+    const headingEl = headingRef.current
+    if (!section || !headingEl) return undefined
+
+    let isMounted = true
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const headingLines = gsap.utils.toArray(
-          '.portfolio-heading-line',
-          headingWrapRef.current
-        )
-        if (headingLines.length > 0) {
+        const eyebrow = headingEl.querySelector('.portfolio-eyebrow')
+        const chars = gsap.utils.toArray('.portfolio-char', headingEl)
+
+        if (eyebrow) {
           gsap.fromTo(
-            headingLines,
-            { yPercent: 100 },
+            eyebrow,
+            { yPercent: 115, opacity: 0 },
             {
               yPercent: 0,
-              duration: 0.75,
-              stagger: 0.08,
-              ease: 'power4.out',
+              opacity: 1,
+              ease: 'power3.out',
               scrollTrigger: {
-                trigger: headingWrapRef.current,
-                start: 'top 86%',
-                once: true,
+                trigger: headingEl,
+                start: 'top 92%',
+                end: 'top 52%',
+                scrub: 1.2,
+                invalidateOnRefresh: true,
+                refreshPriority: 3,
+              },
+            }
+          )
+        }
+
+        if (chars.length > 0) {
+          gsap.fromTo(
+            chars,
+            { yPercent: 115, opacity: 0 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              stagger: 0.035,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: headingEl,
+                start: 'top 92%',
+                end: 'top 30%',
+                scrub: 1.2,
+                invalidateOnRefresh: true,
+                refreshPriority: 3,
+              },
+            }
+          )
+        }
+
+        if (headlineFloatRef.current) {
+          gsap.fromTo(
+            headlineFloatRef.current,
+            { y: 28 },
+            {
+              y: -24,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: headingEl,
+                start: 'top 92%',
+                end: 'top 20%',
+                scrub: 1.2,
+                invalidateOnRefresh: true,
                 refreshPriority: 3,
               },
             }
@@ -268,7 +315,16 @@ export default function PortfolioGrid({ onScrollTo }) {
       })
     }, sectionRef)
 
-    return () => ctx.revert()
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh())
+    document.fonts?.ready.then(() => {
+      if (isMounted) ScrollTrigger.refresh()
+    })
+
+    return () => {
+      isMounted = false
+      cancelAnimationFrame(raf)
+      ctx.revert()
+    }
   }, [])
 
   const handleSelectFilter = (group) => {
@@ -429,22 +485,65 @@ export default function PortfolioGrid({ onScrollTo }) {
       ref={sectionRef}
       className="bg-[#FAF8F5] border-b border-[#E5DFD3]"
     >
-      {/* Editorial Header & Category Filter Pills Aligned Cleanly to Deck Width */}
+      {/* Luxury Editorial Header & Category Filter Pills Above Full-Screen Deck */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-4">
         <div
-          ref={headingWrapRef}
-          className="w-full max-w-[760px] mx-auto flex flex-col gap-4"
+          ref={headingRef}
+          className="w-full max-w-[960px] mx-auto pt-8 sm:pt-12 flex flex-col gap-5"
         >
           <div>
             <div className="overflow-hidden">
-              <p className="portfolio-heading-line text-xs font-bold uppercase tracking-[0.2em] text-[#B8252A]">
-                SELECTED WORK
+              <p className="portfolio-eyebrow inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.24em] text-[#3B2314]">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-full bg-[#F2B705] ring-2 ring-[#3B2314]/20"
+                />
+                <span>SELECTED WORK</span>
               </p>
             </div>
 
-            <h2 className="font-['Archivo_Black'] uppercase text-3xl sm:text-5xl text-[#1B3A63] leading-[1.06] tracking-tight mt-2 overflow-hidden">
-              <span className="portfolio-heading-line block">
-                PROJECTS WE&apos;VE <span className="text-[#B8252A]">BUILT.</span>
+            <h2
+              ref={headlineFloatRef}
+              aria-label="PROJECTS WE'VE BUILT."
+              className="font-['Cinzel','Cormorant_Garamond',serif] font-bold uppercase tracking-[0.04em] leading-[0.95] text-[clamp(2.8rem,7.2vw,6.8rem)] mt-3 will-change-transform"
+            >
+              <span className="block text-[#3B2314]">
+                {HEADLINE_LINE_1_WORDS.map((word) => (
+                  <span key={word} className="inline-block whitespace-nowrap">
+                    {word.split('').map((char, idx) => (
+                      <span
+                        key={`${word}-${idx}`}
+                        className="inline-block overflow-hidden align-bottom py-[0.04em] -my-[0.04em]"
+                      >
+                        <span className="portfolio-char inline-block will-change-transform">
+                          {char}
+                        </span>
+                      </span>
+                    ))}
+                  </span>
+                ))}
+              </span>
+              <span className="block text-[#D99B04] [text-shadow:0_2px_12px_rgba(59,35,20,0.12)]">
+                {HEADLINE_LINE_2_WORDS.map((word, wordIdx) => (
+                  <span
+                    key={word}
+                    className={cn(
+                      'inline-block whitespace-nowrap',
+                      wordIdx === 0 && 'mr-[0.26em]'
+                    )}
+                  >
+                    {word.split('').map((char, idx) => (
+                      <span
+                        key={`${word}-${idx}`}
+                        className="inline-block overflow-hidden align-bottom py-[0.04em] -my-[0.04em]"
+                      >
+                        <span className="portfolio-char inline-block will-change-transform">
+                          {char}
+                        </span>
+                      </span>
+                    ))}
+                  </span>
+                ))}
               </span>
             </h2>
           </div>
