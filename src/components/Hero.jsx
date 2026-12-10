@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -9,6 +9,131 @@ import TornPaperDivider from './TornPaperDivider'
 gsap.registerPlugin(ScrollTrigger)
 
 const COLUMN_DURATIONS = [32, 27, 30, 25, 33, 28]
+
+const SCRAMBLE_GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+
+const HERO_HEADLINE_LINES = [
+  { text: 'WEBSITES,', isCrimson: false },
+  { text: 'SOFTWARE & APPS', isCrimson: false },
+  { text: 'THAT BRING YOU', isCrimson: false },
+  { text: 'BUSINESS.', isCrimson: true },
+]
+
+function buildHeroTokens() {
+  let letterIdx = 0
+  const lines = HERO_HEADLINE_LINES.map((line) => {
+    const chars = line.text.split('').map((char) => {
+      const isAlpha = /[A-Z]/.test(char)
+      return {
+        char,
+        isAlpha,
+        letterIdx: isAlpha ? letterIdx++ : -1,
+      }
+    })
+    return { ...line, chars }
+  })
+  return { lines, totalLetters: letterIdx }
+}
+
+const HERO_TOKEN_DATA = buildHeroTokens()
+
+function ScrambleHeroHeadline({ shouldReduceMotion }) {
+  const [activeScrambles, setActiveScrambles] = useState(null)
+  const intervalRef = useRef(null)
+
+  const runScramble = useCallback(() => {
+    if (shouldReduceMotion) return
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current)
+      intervalRef.current = null
+    }
+
+    const totalSteps = 12
+    const stepMs = 30
+    const { totalLetters } = HERO_TOKEN_DATA
+    let step = 0
+
+    intervalRef.current = setInterval(() => {
+      step += 1
+      if (step >= totalSteps) {
+        clearInterval(intervalRef.current)
+        intervalRef.current = null
+        setActiveScrambles(null)
+        return
+      }
+
+      const lockedCount = Math.floor((step / totalSteps) * totalLetters)
+      const nextMap = {}
+      for (let i = lockedCount; i < totalLetters; i++) {
+        nextMap[i] =
+          SCRAMBLE_GLYPHS[Math.floor(Math.random() * SCRAMBLE_GLYPHS.length)]
+      }
+      setActiveScrambles(nextMap)
+    }, stepMs)
+  }, [shouldReduceMotion])
+
+  useEffect(() => {
+    if (shouldReduceMotion) return undefined
+
+    const mountTimer = setTimeout(() => {
+      runScramble()
+    }, 500)
+
+    return () => {
+      clearTimeout(mountTimer)
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current)
+        intervalRef.current = null
+      }
+    }
+  }, [shouldReduceMotion, runScramble])
+
+  return (
+    <motion.h1
+      aria-label="WEBSITES, SOFTWARE & APPS THAT BRING YOU BUSINESS."
+      onMouseEnter={runScramble}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: 0.55,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      className="font-heading font-extrabold uppercase tracking-[-0.025em] text-[clamp(2.05rem,8.4vw,3.35rem)] leading-[1.02] md:text-[clamp(2.4rem,4.6vw,3.5rem)] md:leading-[0.98] lg:text-[clamp(2.4rem,3.9vw,4.15rem)] lg:leading-[0.98] text-[#162B49] cursor-default select-none"
+    >
+      {HERO_TOKEN_DATA.lines.map((line, lineIdx) => (
+        <span
+          key={lineIdx}
+          aria-hidden="true"
+          className={`block whitespace-nowrap ${
+            line.isCrimson ? 'text-[#B91C1C]' : 'text-[#162B49]'
+          }`}
+        >
+          {line.chars.map((item, charIdx) => {
+            if (item.char === ' ') {
+              return <span key={charIdx}> </span>
+            }
+
+            const scrambledGlyph =
+              item.isAlpha && activeScrambles ? activeScrambles[item.letterIdx] : null
+
+            if (!scrambledGlyph) {
+              return <span key={charIdx}>{item.char}</span>
+            }
+
+            return (
+              <span key={charIdx} className="relative inline-block">
+                <span className="invisible">{item.char}</span>
+                <span className="absolute inset-0 flex items-center justify-center">
+                  {scrambledGlyph}
+                </span>
+              </span>
+            )
+          })}
+        </span>
+      ))}
+    </motion.h1>
+  )
+}
 
 function HeroCollageCard({ project, isDuplicate = false }) {
   return (
@@ -276,20 +401,9 @@ export default function Hero({ onScrollTo, onOpenEnquiry }) {
         {/* Left Editorial Column */}
         <div
           ref={leftColRef}
-          className="relative z-20 w-full lg:w-[44%] lg:h-full flex flex-col justify-center px-4 sm:px-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-8 pt-6 pb-6 sm:pt-12 sm:pb-10 lg:py-20 will-change-transform"
+          className="relative z-20 w-full lg:w-[45%] lg:h-full flex flex-col justify-center px-4 sm:px-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-4 pt-6 pb-6 sm:pt-12 sm:pb-10 lg:py-20 will-change-transform"
         >
-          <motion.h1
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.55,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="font-heading font-bold uppercase text-[clamp(2.15rem,8.4vw,3.3rem)] lg:text-[50px] leading-[1.08] tracking-[-0.03em] text-[#1B3A63]"
-          >
-            WEBSITES, SOFTWARE &amp; APPS THAT BRING YOU{' '}
-            <span className="text-[#B8252A]">BUSINESS.</span>
-          </motion.h1>
+          <ScrambleHeroHeadline shouldReduceMotion={shouldReduceMotion} />
 
           <motion.p
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
