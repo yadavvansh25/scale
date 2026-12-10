@@ -211,6 +211,7 @@ function ProjectPreviewModal({ project, onClose }) {
 
 export default function PortfolioGrid({ onScrollTo }) {
   const sectionRef = useRef(null)
+  const headingRef = useRef(null)
   const eyebrowRef = useRef(null)
   const projectsTitleRef = useRef(null)
   const builtSubtitleRef = useRef(null)
@@ -242,7 +243,8 @@ export default function PortfolioGrid({ onScrollTo }) {
 
   useEffect(() => {
     const section = sectionRef.current
-    if (!section) return undefined
+    const headingEl = headingRef.current
+    if (!section || !headingEl) return undefined
 
     let isMounted = true
 
@@ -255,10 +257,10 @@ export default function PortfolioGrid({ onScrollTo }) {
 
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: section,
-            start: 'top 88%',
-            end: 'top 18%',
-            scrub: 1.25,
+            trigger: headingEl,
+            start: 'top 62%',
+            end: 'top 22%',
+            scrub: 1.1,
             invalidateOnRefresh: true,
             refreshPriority: 3,
           },
@@ -267,18 +269,18 @@ export default function PortfolioGrid({ onScrollTo }) {
         if (eyebrowRef.current) {
           tl.fromTo(
             eyebrowRef.current,
-            { y: 65, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' },
+            { y: 45, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out' },
             0.04
           )
         }
 
-        // Emerge cleanly upward from behind the z-20 cover card
+        // Emerge cleanly upward from behind the z-20 cover card right at mid-viewport
         if (projectsTitleRef.current) {
           tl.fromTo(
             projectsTitleRef.current,
-            { y: 130, opacity: 0, scale: 0.94 },
-            { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: 'power3.out' },
+            { y: 90, opacity: 0, scale: 0.92 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: 'power3.out' },
             0
           )
         }
@@ -286,8 +288,8 @@ export default function PortfolioGrid({ onScrollTo }) {
         if (builtSubtitleRef.current) {
           tl.fromTo(
             builtSubtitleRef.current,
-            { y: 130, opacity: 0, scale: 0.94 },
-            { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: 'power3.out' },
+            { y: 70, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' },
             0.14
           )
         }
@@ -295,7 +297,7 @@ export default function PortfolioGrid({ onScrollTo }) {
         if (filterButtons.length > 0) {
           tl.fromTo(
             filterButtons,
-            { y: 36, opacity: 0 },
+            { y: 28, opacity: 0 },
             {
               y: 0,
               opacity: 1,
@@ -303,16 +305,16 @@ export default function PortfolioGrid({ onScrollTo }) {
               duration: 0.35,
               ease: 'power2.out',
             },
-            0.42
+            0.38
           )
         }
 
         if (hintLineRef.current) {
           tl.fromTo(
             hintLineRef.current,
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out' },
-            0.65
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.28, ease: 'power2.out' },
+            0.64
           )
         }
       })
@@ -464,7 +466,10 @@ export default function PortfolioGrid({ onScrollTo }) {
       {/* Centered Luxury Editorial Header & Category Filter Pills Above Cover Stage */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-14 sm:pt-16 pb-2 mb-1 sm:mb-2">
         {/* Stacked Title Group on z-10 so it emerges cleanly from behind z-20 cover card */}
-        <div className="flex flex-col items-center text-center relative z-10">
+        <div
+          ref={headingRef}
+          className="flex flex-col items-center text-center relative z-10"
+        >
           <p
             ref={eyebrowRef}
             className="text-[11px] font-semibold tracking-[0.24em] text-[#4A2C1D] uppercase flex items-center gap-2.5 will-change-transform"
