@@ -57,8 +57,11 @@ function ScaleStudio() {
     const handlePopState = () => {
       const next = window.location.pathname || '/'
       pendingHashRef.current = null
+      lenisRef.current?.stop()
+      document.documentElement.scrollTop = 0
+      document.body.scrollTop = 0
+      window.scrollTo(0, 0)
       setPathname(next)
-      window.scrollTo({ top: 0, behavior: 'instant' })
     }
     window.addEventListener('popstate', handlePopState)
     return () => window.removeEventListener('popstate', handlePopState)
@@ -81,6 +84,35 @@ function ScaleStudio() {
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches
+
+    // Lightweight immediate top setup on standalone service pages (no GSAP pin/snap overhead)
+    if (activeServiceSlug) {
+      window.scrollTo(0, 0)
+      if (prefersReducedMotion) return undefined
+
+      const lenis = new Lenis({
+        duration: 1.05,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 0.95,
+        touchMultiplier: 1.5,
+      })
+
+      lenisRef.current = lenis
+      lenis.on('scroll', ScrollTrigger.update)
+      const updateLenis = (time) => lenis.raf(time * 1000)
+      gsap.ticker.add(updateLenis)
+      gsap.ticker.lagSmoothing(0)
+
+      const raf = requestAnimationFrame(() => ScrollTrigger.refresh())
+
+      return () => {
+        cancelAnimationFrame(raf)
+        gsap.ticker.remove(updateLenis)
+        lenis.destroy()
+        lenisRef.current = null
+      }
+    }
 
     let refreshTimer = null
     const triggerRefresh = () => {
@@ -320,12 +352,15 @@ function ScaleStudio() {
       pendingHashRef.current = options.hash || null
 
       if (targetPath !== normalizedPath) {
-        window.history.pushState({}, '', targetPath)
-        setPathname(targetPath)
         if (lenisRef.current) {
+          lenisRef.current.stop()
           lenisRef.current.scrollTo(0, { immediate: true })
         }
-        window.scrollTo({ top: 0, behavior: 'instant' })
+        document.documentElement.scrollTop = 0
+        document.body.scrollTop = 0
+        window.scrollTo(0, 0)
+        window.history.pushState({}, '', targetPath)
+        setPathname(targetPath)
       } else if (!options.hash) {
         if (lenisRef.current) {
           lenisRef.current.scrollTo(0)
@@ -441,6 +476,7 @@ function ScaleStudio() {
       </main>
 
       <Footer
+        key={activeServiceSlug ? 'service' : 'home'}
         onScrollTo={handleScrollTo}
         onNavigate={handleNavigate}
         onOpenEnquiry={handleOpenEnquiry}
