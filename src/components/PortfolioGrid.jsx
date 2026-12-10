@@ -15,6 +15,7 @@ import { FILTER_GROUPS, PROJECTS } from '../data/projects'
 import { buildWhatsAppUrl, cn } from '../lib/utils'
 import TumbleDeckShowcase from './TumbleDeckShowcase'
 import RevealText from './ui/RevealText'
+import RandomLetterSwap from './ui/RandomLetterSwap'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -496,10 +497,10 @@ export default function PortfolioGrid({ onScrollTo }) {
     >
       {/* Centered Luxury Editorial Header & Category Filter Pills Above Cover Stage */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-14 sm:pt-16 pb-2 mb-1 sm:mb-2">
-        {/* Stacked Title Group on z-10 so it emerges cleanly from behind z-20 cover card */}
+        {/* Stacked Title Group */}
         <div
           ref={headingRef}
-          className="flex flex-col items-center text-center relative z-10"
+          className="flex flex-col items-center text-center"
         >
           <p
             ref={eyebrowRef}
@@ -510,18 +511,28 @@ export default function PortfolioGrid({ onScrollTo }) {
             <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#D99B38]" />
           </p>
 
-          <h2 className="mt-2.5 flex flex-col items-center">
+          <h2 className="mt-2.5 flex flex-col items-center pointer-events-auto relative z-30">
             <span
               ref={projectsTitleRef}
-              className="font-['Cinzel','Cormorant_Garamond',serif] font-bold uppercase text-[clamp(3.6rem,9.5vw,8.2rem)] leading-[0.9] tracking-[0.04em] text-[#3E2212] block will-change-transform"
+              className="block will-change-transform pointer-events-auto relative z-30"
             >
-              PROJECTS
+              <RandomLetterSwap
+                label="PROJECTS"
+                reverse={false}
+                staggerDuration={0.03}
+                className="font-['Cinzel','Cormorant_Garamond',serif] font-bold uppercase text-[clamp(3.6rem,9.5vw,8.2rem)] leading-[0.92] tracking-[0.04em] text-[#3E2212]"
+              />
             </span>
             <span
               ref={builtSubtitleRef}
-              className="font-['Cinzel','Cormorant_Garamond',serif] font-bold uppercase text-[clamp(1.7rem,4.4vw,3.9rem)] leading-[1.05] tracking-[0.06em] text-[#D99B38] mt-1 block will-change-transform"
+              className="mt-1 block will-change-transform pointer-events-auto relative z-30"
             >
-              WE&apos;VE BUILT.
+              <RandomLetterSwap
+                label="WE'VE BUILT."
+                reverse={true}
+                staggerDuration={0.03}
+                className="font-['Cinzel','Cormorant_Garamond',serif] font-bold uppercase text-[clamp(1.7rem,4.4vw,3.9rem)] leading-[1.05] tracking-[0.06em] text-[#D99B38]"
+              />
             </span>
           </h2>
         </div>
