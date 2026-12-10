@@ -373,7 +373,7 @@ export default function PortfolioGrid({ onScrollTo }) {
       data-no-drag="true"
       onPointerDown={(e) => e.stopPropagation()}
       onMouseDown={(e) => e.stopPropagation()}
-      className="pointer-events-auto relative z-50 w-full mt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      className="pointer-events-auto relative z-50 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4"
     >
       <div className="min-w-0 space-y-1.5">
         <RevealText

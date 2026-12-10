@@ -379,11 +379,11 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
             : 'sticky top-16 sm:top-[72px] h-[calc(100svh-4rem)] sm:h-[calc(100svh-72px)] pt-2 sm:pt-3 pb-4'
         )}
       >
-        <div className="w-full flex flex-col items-center justify-start gap-3 sm:gap-4">
+        <div className="w-full flex flex-col items-center justify-start">
           {topSlot && (
             <div
-              style={{ width: `min(88vw, 760px, calc(54svh * ${aspect}))` }}
-              className="pointer-events-auto relative z-50 mx-auto shrink-0"
+              style={{ width: `min(86vw, 760px, calc(52svh * ${aspect}))` }}
+              className="pointer-events-auto relative z-50 mx-auto shrink-0 mb-3 sm:mb-4"
             >
               {topSlot}
             </div>
@@ -437,10 +437,10 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
             </div>
           </div>
 
-          {/* Frameless Bottom HUD Slot Aligned Flush to Cover Card Width */}
+          {/* Frameless Bottom HUD Slot Aligned Flush to Cover Card Width with Clean Separation */}
           <div
             style={{ width: `min(86vw, 760px, calc(52svh * ${aspect}))` }}
-            className="pointer-events-auto relative z-50 mx-auto shrink-0"
+            className="pointer-events-auto relative z-50 mx-auto shrink-0 mt-9 sm:mt-11"
           >
             {bottomSlot}
           </div>
