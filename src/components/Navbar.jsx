@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
 import { MEGA_MENU_SERVICES } from '../data/siteData'
 import { cn } from '../lib/utils'
 
@@ -93,9 +93,10 @@ export default function Navbar({ onScrollTo, onNavigate, onOpenEnquiry }) {
             <button
               type="button"
               onClick={() => onOpenEnquiry?.()}
-              className="cursor-pointer hidden sm:inline-block bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-full text-xs font-semibold transition-colors"
+              className="cursor-pointer hidden sm:inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-full text-xs font-semibold transition-colors"
             >
-              Start Your Project →
+              <span>Start Your Project</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
 
@@ -129,7 +130,7 @@ export default function Navbar({ onScrollTo, onNavigate, onOpenEnquiry }) {
             }}
             className="inline-flex items-center gap-2 shrink-0 group"
           >
-            <span className="font-['Archivo_Black'] text-xl sm:text-[22px] tracking-tight text-[#1B3A63]">
+            <span className="font-['Cinzel',serif] font-bold text-xl sm:text-[22px] tracking-[0.04em] text-[#1B3A63]">
               SCALE
             </span>
             <span
@@ -290,9 +291,10 @@ export default function Navbar({ onScrollTo, onNavigate, onOpenEnquiry }) {
                   <a
                     href="/#services"
                     onClick={(e) => handleAnchor(e, '#services')}
-                    className="text-xs font-semibold text-[#1B3A63]/80 hover:text-[#B8252A] transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#1B3A63]/80 hover:text-[#B8252A] transition-colors"
                   >
-                    See all our services ↗
+                    <span>See all our services</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
 
                   <button
@@ -301,9 +303,10 @@ export default function Navbar({ onScrollTo, onNavigate, onOpenEnquiry }) {
                       setMegaMenuOpen(false)
                       onOpenEnquiry?.()
                     }}
-                    className="cursor-pointer text-xs font-semibold text-[#1B3A63] hover:text-[#B8252A] hover:underline underline-offset-4 transition-colors"
+                    className="cursor-pointer inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B3A63] hover:text-[#B8252A] hover:underline underline-offset-4 transition-colors"
                   >
-                    Request a custom quote →
+                    <span>Request a custom quote</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 </div>
               </motion.div>

@@ -66,7 +66,7 @@ export default function RevealText({
     <div
       aria-label={text}
       className={cn(
-        "flex flex-wrap items-baseline font-['Archivo_Black'] uppercase tracking-tight select-none",
+        'flex flex-wrap items-baseline font-heading font-bold uppercase tracking-[-0.02em] select-none',
         fontSize,
         className
       )}

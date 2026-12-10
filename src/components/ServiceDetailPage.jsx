@@ -58,7 +58,7 @@ export default function ServiceDetailPage({
                 className="rounded-xl border border-[#E5DFD3] bg-white hover:border-[#162B49] p-5 flex items-center justify-between gap-3 transition-colors"
               >
                 <div>
-                  <div className="text-xs font-mono text-[#B91C1C] font-bold">
+                  <div className="text-xs tabular-nums text-[#B91C1C] font-bold">
                     {item.num}
                   </div>
                   <div className="text-base font-bold text-[#162B49] mt-1">
@@ -127,7 +127,8 @@ export default function ServiceDetailPage({
                   }}
                   className="min-h-[44px] inline-flex items-center gap-1.5 text-sm sm:text-[15px] font-semibold text-[#162B49] hover:text-[#B91C1C] transition-colors"
                 >
-                  <span>See what we have built →</span>
+                  <span>See what we have built</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -164,8 +165,8 @@ export default function ServiceDetailPage({
                 <p
                   className={
                     isDarkNavyBand
-                      ? 'text-sm font-medium tracking-wide text-white/75 mb-4'
-                      : 'text-sm font-medium tracking-wide text-[#162B49]/75 mb-4'
+                      ? 'text-sm font-medium tracking-wide tabular-nums text-white/75 mb-4'
+                      : 'text-sm font-medium tracking-wide tabular-nums text-[#162B49]/75 mb-4'
                   }
                 >
                   What we build, {index + 1} of 3

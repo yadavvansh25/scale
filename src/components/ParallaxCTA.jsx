@@ -188,7 +188,7 @@ export default function ParallaxCTA({ onOpenEnquiry }) {
 
         <h2
           ref={headlineRef}
-          className="font-['Archivo_Black'] uppercase text-[clamp(2rem,8.5vw,3.75rem)] leading-[1.06] tracking-tight mt-4 will-change-transform"
+          className="font-['Cinzel',serif] font-bold uppercase text-[clamp(2rem,8vw,3.6rem)] leading-[1.08] tracking-[0.02em] mt-4 will-change-transform"
         >
           LET&apos;S BUILD SOMETHING{' '}
           <span className="text-[#F2B705]">THAT WORKS.</span>

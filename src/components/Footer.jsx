@@ -272,7 +272,7 @@ export default function Footer({ onScrollTo, onNavigate, onOpenEnquiry }) {
         aria-hidden="true"
         className="overflow-hidden mt-10 px-2"
       >
-        <div className="font-['Archivo_Black'] uppercase text-[clamp(5rem,22vw,18rem)] leading-[0.86] tracking-tighter text-center select-none flex justify-center">
+        <div className="font-['Cinzel',serif] font-bold uppercase text-[clamp(4.75rem,21vw,17rem)] leading-[0.88] tracking-[0.02em] text-center select-none flex justify-center">
           {SCALE_LETTERS.map((letter, idx) => (
             <span
               key={`${letter}-${idx}`}

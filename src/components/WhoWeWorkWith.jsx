@@ -6,9 +6,23 @@ import {
   useScroll,
   useSpring,
 } from 'motion/react'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Building2,
+  GraduationCap,
+  Stethoscope,
+} from 'lucide-react'
 import { CLIENT_INDUSTRIES } from '../data/siteData'
 import PaperCurlCarousel from './ui/PaperCurlCarousel'
+
+const VERTICAL_ICONS = {
+  'clinics-doctors': Stethoscope,
+  'hotels-restaurants': Building2,
+  'private-schools': GraduationCap,
+}
 
 const INDUSTRY_ITEMS = CLIENT_INDUSTRIES.map((item) => ({
   id: item.id,
@@ -35,6 +49,7 @@ function IndustryCaptionRail({
   const formattedIdx = String(activeIndex + 1).padStart(2, '0')
   const formattedTotal = String(total).padStart(2, '0')
   const isExternalCaseStudy = activeItem.ctaAction === 'case-study'
+  const VerticalIcon = VERTICAL_ICONS[activeItem.id] || Building2
 
   return (
     <div className="max-w-4xl w-full mx-auto mt-5 pt-4 border-t border-[#3E2212]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -47,13 +62,17 @@ function IndustryCaptionRail({
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="flex items-center gap-2.5 mb-1">
-              <span className="font-mono text-xs font-bold tracking-wider text-[#B8252A]">
+            <div className="flex items-center gap-2 mb-1">
+              <span className="tabular-nums text-xs font-bold tracking-wider text-[#B8252A]">
                 {formattedIdx} / {formattedTotal}
               </span>
               <span className="text-[#3E2212]/30" aria-hidden="true">
-                ·
+                /
               </span>
+              <VerticalIcon
+                className="w-3.5 h-3.5 text-[#1B3A63]/75 shrink-0"
+                aria-hidden="true"
+              />
               <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#3E2212]/70">
                 High-Trust Vertical
               </span>
@@ -140,16 +159,17 @@ function DesktopScrollIndustries({ id, onAction }) {
         <div className="max-w-4xl w-full mx-auto mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B8252A]">
-              WHO WE WORK WITH · CORE VERTICALS
+              WHO WE WORK WITH — CORE VERTICALS
             </p>
-            <h2 className="font-['Archivo_Black'] uppercase text-2xl sm:text-3xl lg:text-4xl leading-[1.06] tracking-tight text-[#1B3A63] mt-1.5">
+            <h2 className="font-['Cinzel',serif] font-bold uppercase text-2xl sm:text-3xl lg:text-4xl leading-[1.08] tracking-[0.02em] text-[#1B3A63] mt-1.5">
               FOCUSED ON THREE{' '}
               <span className="text-[#B8252A]">HIGH-TRUST INDUSTRIES.</span>
             </h2>
           </div>
 
-          <p className="hidden lg:block text-xs font-mono uppercase tracking-[0.18em] text-[#3E2212]/60 shrink-0 pb-1">
-            Scroll to turn pages ↓
+          <p className="hidden lg:inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#3E2212]/60 shrink-0 pb-1">
+            <span>Scroll to turn pages</span>
+            <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
           </p>
         </div>
 
@@ -198,9 +218,9 @@ function MobileAndReducedIndustries({ id, onAction }) {
       <div className="max-w-4xl mx-auto">
         <div className="mb-6">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B8252A]">
-            WHO WE WORK WITH · CORE VERTICALS
+            WHO WE WORK WITH — CORE VERTICALS
           </p>
-          <h2 className="font-['Archivo_Black'] uppercase text-[clamp(1.65rem,6.5vw,2.75rem)] leading-[1.06] tracking-tight text-[#1B3A63] mt-2">
+          <h2 className="font-['Cinzel',serif] font-bold uppercase text-[clamp(1.65rem,6.2vw,2.75rem)] leading-[1.08] tracking-[0.02em] text-[#1B3A63] mt-2">
             FOCUSED ON THREE{' '}
             <span className="text-[#B8252A]">HIGH-TRUST INDUSTRIES.</span>
           </h2>

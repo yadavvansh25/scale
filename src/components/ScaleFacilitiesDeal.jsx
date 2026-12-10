@@ -39,7 +39,7 @@ export default function ScaleFacilitiesDeal({ id = 'services' }) {
     >
       {/* Top Row: Numbered Tag + Subtle Pill */}
       <div className="flex items-center justify-between gap-2">
-        <span className="font-heading text-[clamp(0.75rem,3.6cqw,1rem)] font-extrabold tracking-widest opacity-80">
+        <span className="font-heading tabular-nums text-[clamp(0.75rem,3.6cqw,1rem)] font-extrabold tracking-widest opacity-80">
           {item.num}
         </span>
         <span
@@ -55,7 +55,7 @@ export default function ScaleFacilitiesDeal({ id = 'services' }) {
 
       {/* Middle / Bottom: Bold Archivo Black Title + Crisp 1-Line Description */}
       <div className="space-y-[2.2cqw]">
-        <h3 className="font-['Archivo_Black'] uppercase text-[clamp(1.1rem,8.4cqw,2.15rem)] leading-[1.02] tracking-tight">
+        <h3 className="font-heading font-bold uppercase text-[clamp(1.1rem,8cqw,2rem)] leading-[1.04] tracking-[-0.02em]">
           {item.title}
         </h3>
         <p className="text-[clamp(0.72rem,3.35cqw,0.95rem)] leading-[1.45] font-medium text-[var(--deal-mute,#475569)]">
@@ -120,7 +120,7 @@ export default function ScaleFacilitiesDeal({ id = 'services' }) {
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#F2B705] mb-3">
             WHO WE ARE · WHAT WE BUILD
           </p>
-          <h2 className="font-['Archivo_Black'] uppercase text-[clamp(1.85rem,7.2vw,4.4rem)] leading-[1.04] tracking-tight text-white max-w-4xl">
+          <h2 className="font-['Cinzel',serif] font-bold uppercase text-[clamp(1.85rem,7vw,4.25rem)] leading-[1.06] tracking-[0.02em] text-white max-w-4xl">
             FOUR CORE FACILITIES.
             <span className="block text-white/55">SCROLL TO DEAL THEM.</span>
           </h2>
@@ -129,7 +129,7 @@ export default function ScaleFacilitiesDeal({ id = 'services' }) {
 
       {/* Short Transition Strip Below CardDeal */}
       <div className="bg-[#FAF8F5] py-12 sm:py-16 px-4 sm:px-6 text-center border-b border-[#E5DFD3]">
-        <p className="font-['Archivo_Black'] uppercase text-2xl sm:text-3xl text-[#1B3A63] tracking-tight">
+        <p className="font-['Cinzel',serif] font-bold uppercase text-2xl sm:text-3xl text-[#1B3A63] tracking-[0.02em]">
           Built in India. Engineered to{' '}
           <span className="text-[#B8252A]">Scale.</span>
         </p>

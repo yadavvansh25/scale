@@ -285,7 +285,7 @@ export default function Hero({ onScrollTo, onOpenEnquiry }) {
               duration: 0.55,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="font-['Archivo_Black'] uppercase text-[clamp(2.15rem,8.8vw,3.4rem)] lg:text-[52px] leading-[1.06] lg:leading-[1.08] tracking-tight text-[#1B3A63]"
+            className="font-heading font-bold uppercase text-[clamp(2.15rem,8.4vw,3.3rem)] lg:text-[50px] leading-[1.08] tracking-[-0.03em] text-[#1B3A63]"
           >
             WEBSITES, SOFTWARE &amp; APPS THAT BRING YOU{' '}
             <span className="text-[#B8252A]">BUSINESS.</span>

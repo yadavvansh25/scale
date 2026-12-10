@@ -339,13 +339,13 @@ export default function Founder() {
                 ref={leftTextRef}
                 className="origin-left will-change-transform py-0.5"
               >
-                <p className="font-['Montserrat',sans-serif] text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#F2B705]">
+                <p className="font-heading text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#F2B705]">
                   CO-FOUNDER
                 </p>
 
                 <h2
                   ref={leftNameRef}
-                  className="font-['Bebas_Neue','Archivo_Black',sans-serif] uppercase whitespace-nowrap text-[clamp(2.25rem,5.4vw,5.4rem)] leading-[0.92] text-[#FAF8F5] mt-1"
+                  className="font-heading font-bold uppercase whitespace-nowrap text-[clamp(2rem,4.6vw,4.5rem)] leading-[0.95] tracking-[-0.03em] text-[#FAF8F5] mt-1"
                 >
                   VANSH
                   <span className="block text-[#F2B705]">YADAV</span>
@@ -364,13 +364,13 @@ export default function Founder() {
                 ref={rightTextRef}
                 className="origin-right will-change-transform py-0.5"
               >
-                <p className="font-['Montserrat',sans-serif] text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#D92B32]">
+                <p className="font-heading text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#D92B32]">
                   FOUNDER
                 </p>
 
                 <h2
                   ref={rightNameRef}
-                  className="font-['Bebas_Neue','Archivo_Black',sans-serif] uppercase whitespace-nowrap text-[clamp(2.25rem,5.4vw,5.4rem)] leading-[0.92] text-white mt-1"
+                  className="font-heading font-bold uppercase whitespace-nowrap text-[clamp(2rem,4.6vw,4.5rem)] leading-[0.95] tracking-[-0.03em] text-white mt-1"
                 >
                   UTSAV
                   <span className="block text-[#C8232C]">TRIPATHI</span>
@@ -418,10 +418,10 @@ export default function Founder() {
               className="w-1.5 shrink-0 bg-[#F2B705] rounded-full"
             />
             <div>
-              <p className="font-['Montserrat',sans-serif] text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2B705]">
+              <p className="font-heading text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2B705]">
                 CO-FOUNDER
               </p>
-              <h2 className="font-['Bebas_Neue','Archivo_Black',sans-serif] uppercase text-3xl leading-[0.95] text-[#FAF8F5] mt-1">
+              <h2 className="font-heading font-bold uppercase text-2xl leading-tight tracking-[-0.02em] text-[#FAF8F5] mt-1">
                 VANSH <span className="text-[#F2B705]">YADAV</span>
               </h2>
             </div>
@@ -433,10 +433,10 @@ export default function Founder() {
               className="w-1.5 shrink-0 bg-[#D92B32] rounded-full"
             />
             <div>
-              <p className="font-['Montserrat',sans-serif] text-[11px] font-bold uppercase tracking-[0.22em] text-[#D92B32]">
+              <p className="font-heading text-[11px] font-bold uppercase tracking-[0.22em] text-[#D92B32]">
                 FOUNDER
               </p>
-              <h2 className="font-['Bebas_Neue','Archivo_Black',sans-serif] uppercase text-3xl leading-[0.95] text-white mt-1">
+              <h2 className="font-heading font-bold uppercase text-2xl leading-tight tracking-[-0.02em] text-white mt-1">
                 UTSAV <span className="text-[#C8232C]">TRIPATHI</span>
               </h2>
             </div>

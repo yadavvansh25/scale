@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ArrowRight, Check, Copy, Sparkles, X } from 'lucide-react'
+import { ArrowRight, Check, Copy, X } from 'lucide-react'
 import { ENQUIRY_INDUSTRIES, ENQUIRY_SERVICES } from '../data/siteData'
 import { buildWhatsAppUrl } from '../lib/utils'
 
@@ -101,13 +101,12 @@ function EnquiryDialogContent({
             {/* Header */}
             <div className="bg-[#1B3A63] text-white px-5 sm:px-7 py-5 flex items-start justify-between gap-4 border-b border-white/10">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2B705] flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2B705]">
                   START YOUR PROJECT
                 </p>
                 <h2
                   id="enquiry-modal-title"
-                  className="font-['Archivo_Black'] uppercase text-xl sm:text-2xl tracking-tight text-white mt-1"
+                  className="font-heading font-bold uppercase text-xl sm:text-2xl tracking-[-0.02em] text-white mt-1"
                 >
                   TELL US WHAT YOU NEED.
                 </h2>

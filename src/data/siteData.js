@@ -14,11 +14,11 @@ export const CORE_SERVICES = SERVICES_DATA.map((service) => ({
     service.slug === 'website-redesign'
       ? 'Globe'
       : service.slug === 'custom-software'
-        ? 'Settings2'
+        ? 'Code2'
         : service.slug === 'web-mobile-applications'
           ? 'Smartphone'
           : service.slug === 'wedding-websites'
-            ? 'HeartHandshake'
+            ? 'Heart'
             : service.slug === 'booking-dashboards'
               ? 'CalendarCheck'
               : 'Rocket',

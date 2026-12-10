@@ -10,19 +10,19 @@ import {
 import {
   ArrowRight,
   CalendarCheck,
+  Code2,
   Globe,
-  HeartHandshake,
+  Heart,
   Rocket,
-  Settings2,
   Smartphone,
 } from 'lucide-react'
 import { CORE_SERVICES } from '../data/siteData'
 
 const SERVICE_ICONS = {
   Globe,
-  Settings2,
+  Code2,
   Smartphone,
-  HeartHandshake,
+  Heart,
   CalendarCheck,
   Rocket,
 }
@@ -150,13 +150,13 @@ function ServiceCardSurface({ service, onSelectService, onNavigate }) {
               <span className="px-2.5 py-1 rounded-full bg-[#F3E5C8] text-[#6B3A10] text-[11px] font-semibold">
                 {service.tag}
               </span>
-              <span className="font-mono text-xs font-bold text-[#B91C1C]">
+              <span className="tabular-nums text-xs font-bold text-[#B91C1C]">
                 {service.num}
               </span>
             </div>
           </div>
 
-          <h3 className="font-['Archivo_Black'] uppercase text-lg leading-snug tracking-tight text-[#241108] font-extrabold mt-5">
+          <h3 className="font-heading uppercase text-lg leading-snug tracking-tight text-[#241108] font-bold mt-5">
             {service.title}
           </h3>
 
@@ -297,10 +297,10 @@ function DesktopTunnelServices({ id, onSelectService, onNavigate }) {
           style={{ scale: anchorScale, opacity: anchorOpacity }}
           className="pointer-events-none relative z-[5] flex flex-col items-center text-center bg-[radial-gradient(circle_at_center,rgba(28,3,6,0.72)_0%,rgba(28,3,6,0.35)_45%,transparent_72%)] px-8 py-10 rounded-3xl select-none"
         >
-          <p className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#1F0407]/90 border border-[#FFE047]/60 text-[#FFE047] text-[11px] font-mono uppercase tracking-[0.26em] shadow-lg mb-4">
-            WHAT WE ENGINEER · 6 CORE SERVICES
+          <p className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#1F0407]/90 border border-[#FFE047]/60 text-[#FFE047] text-[11px] font-semibold uppercase tracking-[0.22em] shadow-lg mb-4">
+            WHAT WE ENGINEER — 6 CORE SERVICES
           </p>
-          <h2 className="font-['Archivo_Black'] uppercase text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[0.95] max-w-4xl">
+          <h2 className="font-['Cinzel',serif] uppercase text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[0.02em] leading-[0.98] max-w-4xl">
             <span className="block text-[#FFFFFF] drop-shadow-[0_4px_20px_rgba(20,2,4,0.9)]">
               DESIGNED FOR CLARITY.
             </span>
@@ -348,7 +348,7 @@ function DesktopTunnelServices({ id, onSelectService, onNavigate }) {
           style={{ opacity: scrollCueOpacity }}
           className="pointer-events-none absolute bottom-6 inset-x-0 z-10 flex flex-col items-center gap-2.5"
         >
-          <span className="text-[11px] font-mono uppercase tracking-[0.24em] text-[#FFE047] drop-shadow-[0_2px_10px_rgba(20,2,4,0.85)]">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FFE047] drop-shadow-[0_2px_10px_rgba(20,2,4,0.85)]">
             Scroll to Explore Services
           </span>
           <div className="w-px h-9 bg-gradient-to-b from-[#FFE047] to-transparent" />
@@ -369,10 +369,10 @@ function MobileAndReducedServices({ id, onSelectService, onNavigate }) {
 
       <div className="relative z-10 max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-10 bg-[radial-gradient(circle_at_center,rgba(28,3,6,0.72)_0%,rgba(28,3,6,0.35)_48%,transparent_76%)] px-4 py-7 rounded-3xl">
-          <p className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#1F0407]/90 border border-[#FFE047]/60 text-[#FFE047] text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.24em] shadow-lg mb-4">
-            WHAT WE ENGINEER · 6 CORE SERVICES
+          <p className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#1F0407]/90 border border-[#FFE047]/60 text-[#FFE047] text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] shadow-lg mb-4">
+            WHAT WE ENGINEER — 6 CORE SERVICES
           </p>
-          <h2 className="font-['Archivo_Black'] uppercase text-3xl sm:text-5xl font-extrabold tracking-tight leading-[0.98]">
+          <h2 className="font-['Cinzel',serif] uppercase text-3xl sm:text-5xl font-bold tracking-[0.02em] leading-[1.02]">
             <span className="block text-[#FFFFFF] drop-shadow-[0_4px_20px_rgba(20,2,4,0.9)]">
               DESIGNED FOR CLARITY.
             </span>

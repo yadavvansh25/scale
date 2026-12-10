@@ -141,7 +141,7 @@ function HangingPolaroidCard({
         <PolaroidPhoto item={item} />
 
         <div className="pt-3 px-0.5 flex items-center justify-between gap-2 text-left">
-          <span className="font-mono text-[11px] font-semibold tracking-wide text-[#4A2C1D] truncate">
+          <span className="tabular-nums text-[11px] font-semibold tracking-wide text-[#4A2C1D] truncate">
             {item.caption}
           </span>
           <span
@@ -238,9 +238,9 @@ export default function ProcessSection({ id = 'process' }) {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B8252A]">
-              HOW WE WORK · 5-STEP DELIVERY PROCESS
+              HOW WE WORK — 5-STEP DELIVERY PROCESS
             </p>
-            <h2 className="font-['Archivo_Black'] uppercase text-[clamp(2rem,5vw,3.4rem)] leading-[1.06] tracking-tight text-[#1B3A63] mt-3">
+            <h2 className="font-['Cinzel',serif] font-bold uppercase text-[clamp(1.9rem,4.6vw,3.2rem)] leading-[1.08] tracking-[0.02em] text-[#1B3A63] mt-3">
               ZERO GUESSWORK.{' '}
               <span className="text-[#B8252A]">CLEAR HANDOVER.</span>
             </h2>
@@ -337,11 +337,11 @@ export default function ProcessSection({ id = 'process' }) {
                 transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               >
                 <div className="flex items-center gap-2.5 mb-1.5">
-                  <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#B91C1C]">
+                  <span className="tabular-nums text-xs font-bold uppercase tracking-[0.2em] text-[#B91C1C]">
                     STEP {activeStep.step}
                   </span>
                   <span className="text-[#3E2212]/35" aria-hidden="true">
-                    ·
+                    /
                   </span>
                   <span className="text-xs font-medium text-[#4A2C1D]/75">
                     {activeStep.caption.replace(/^Step \d+ · /, '')}
@@ -361,7 +361,7 @@ export default function ProcessSection({ id = 'process' }) {
 
           {/* Right Side: Counter + Circular Arrow Controls */}
           <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0">
-            <div className="font-mono text-sm font-semibold tracking-wider text-[#3E2212]/70">
+            <div className="tabular-nums text-sm font-semibold tracking-wider text-[#3E2212]/70">
               <span className="text-[#B91C1C] font-bold">
                 {activeStep.step}
               </span>{' '}

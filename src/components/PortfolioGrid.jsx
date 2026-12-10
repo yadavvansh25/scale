@@ -7,8 +7,8 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Code2,
   Eye,
-  Sparkles,
   X,
 } from 'lucide-react'
 import { FILTER_GROUPS, PROJECTS } from '../data/projects'
@@ -133,11 +133,11 @@ function ProjectPreviewModal({ project, onClose, onOpenEnquiry }) {
           <div className="space-y-5">
             <div>
               <span className="inline-block bg-[#1B3A63]/8 text-[#1B3A63] px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider">
-                {project.category} · {project.filterGroup}
+                {project.category} / {project.filterGroup}
               </span>
               <h3
                 id="modal-project-title"
-                className="font-['Archivo_Black'] uppercase text-2xl sm:text-3xl text-[#1B3A63] mt-3 tracking-tight leading-tight"
+                className="font-heading font-bold uppercase text-2xl sm:text-3xl text-[#1B3A63] mt-3 tracking-[-0.02em] leading-tight"
               >
                 {project.title}
               </h3>
@@ -145,7 +145,7 @@ function ProjectPreviewModal({ project, onClose, onOpenEnquiry }) {
 
             {/* Motion Style Highlight */}
             <div className="rounded-xl bg-[#FAF8F5] border border-[#E5DFD3] p-4 flex items-start gap-3">
-              <Sparkles
+              <Code2
                 className="w-5 h-5 text-[#B8252A] shrink-0 mt-0.5"
                 aria-hidden="true"
               />
@@ -171,7 +171,7 @@ function ProjectPreviewModal({ project, onClose, onOpenEnquiry }) {
                     key={metric.label}
                     className="rounded-xl border border-[#E5DFD3] bg-[#FAF8F5] p-3.5"
                   >
-                    <div className="font-['Archivo_Black'] text-xl text-[#1B3A63]">
+                    <div className="font-heading font-bold tabular-nums text-xl text-[#1B3A63]">
                       {metric.value}
                     </div>
                     <div className="text-[11px] font-medium text-slate-600 mt-0.5">
@@ -570,11 +570,9 @@ export default function PortfolioGrid({
         >
           <p
             ref={eyebrowRef}
-            className="text-[11px] font-semibold tracking-[0.24em] text-[#4A2C1D] uppercase flex items-center gap-2.5 will-change-transform"
+            className="text-[11px] font-semibold tracking-[0.24em] text-[#4A2C1D] uppercase will-change-transform"
           >
-            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#D99B38]" />
-            <span>SELECTED WORK</span>
-            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#D99B38]" />
+            SELECTED WORK
           </p>
 
           <h2 className="mt-2.5 flex flex-col items-center pointer-events-auto relative z-30">
@@ -586,7 +584,7 @@ export default function PortfolioGrid({
                 label="PROJECTS"
                 reverse={false}
                 staggerDuration={0.03}
-                className="font-['Cinzel','Cormorant_Garamond',serif] font-bold uppercase text-[clamp(2.45rem,12.5vw,4.5rem)] lg:text-[clamp(3.6rem,9.5vw,8.2rem)] leading-[0.92] tracking-[0.04em] text-[#3E2212]"
+                className="font-['Cinzel',serif] font-bold uppercase text-[clamp(2.45rem,12.5vw,4.5rem)] lg:text-[clamp(3.6rem,9.5vw,8.2rem)] leading-[0.92] tracking-[0.04em] text-[#3E2212]"
               />
             </span>
             <span
@@ -597,7 +595,7 @@ export default function PortfolioGrid({
                 label="WE'VE BUILT."
                 reverse={true}
                 staggerDuration={0.03}
-                className="font-['Cinzel','Cormorant_Garamond',serif] font-bold uppercase text-[clamp(1.2rem,5.6vw,2.2rem)] lg:text-[clamp(1.7rem,4.4vw,3.9rem)] leading-[1.05] tracking-[0.06em] text-[#D99B38]"
+                className="font-['Cinzel',serif] font-bold uppercase text-[clamp(1.2rem,5.6vw,2.2rem)] lg:text-[clamp(1.7rem,4.4vw,3.9rem)] leading-[1.05] tracking-[0.06em] text-[#D99B38]"
               />
             </span>
           </h2>
@@ -640,19 +638,19 @@ export default function PortfolioGrid({
 
           <p
             ref={hintLineRef}
-            className="mt-3 text-xs sm:text-sm font-medium text-[#4A2C1D]/75 flex flex-wrap items-center justify-center gap-x-2 gap-y-1"
+            className="mt-3 text-xs sm:text-sm font-medium text-[#4A2C1D]/75 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1"
           >
-            <span className="font-mono font-bold text-[#B85D19]">
+            <span className="tabular-nums font-bold text-[#B85D19]">
               {formattedCount}
             </span>
-            <span aria-hidden="true">·</span>
+            <span className="text-[#4A2C1D]/35" aria-hidden="true">/</span>
             <span className="font-semibold text-[#C67D24]">
               {activeProject.category}
             </span>
-            <span aria-hidden="true">·</span>
+            <span className="text-[#4A2C1D]/35" aria-hidden="true">/</span>
             <span className="sm:hidden">Swipe or tap arrows to explore</span>
             <span className="hidden sm:inline">
-              Drag, scroll, click or use ← → keys
+              Drag, scroll, click or use arrow keys
             </span>
           </p>
         </div>

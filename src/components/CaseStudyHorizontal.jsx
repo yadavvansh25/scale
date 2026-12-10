@@ -1,7 +1,14 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowUpRight, ExternalLink, Star } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  ExternalLink,
+  Star,
+  Stethoscope,
+} from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -220,8 +227,8 @@ export default function CaseStudyHorizontal({
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B8252A]">
                 REAL RESULTS, NOT PROMISES.
               </p>
-              <span className="text-xs font-semibold tracking-widest text-[#1B3A63]/60">
-                CASE STUDY · 01
+              <span className="tabular-nums text-xs font-semibold tracking-widest text-[#1B3A63]/60">
+                CASE STUDY — 01
               </span>
             </div>
 
@@ -281,8 +288,8 @@ export default function CaseStudyHorizontal({
                     className="w-4 h-4 fill-[#F2B705] text-[#F2B705] shrink-0"
                     aria-hidden="true"
                   />
-                  <span className="text-xs font-semibold text-white">
-                    4.9★ · 303+ Google Reviews
+                  <span className="tabular-nums text-xs font-semibold text-white">
+                    4.9 / 5 — 303+ Google Reviews
                   </span>
                 </div>
               </div>
@@ -290,11 +297,14 @@ export default function CaseStudyHorizontal({
               {/* Right Column: Unified SCALE Hierarchy & Metric Cards */}
               <div className="lg:col-span-5">
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1B3A63]/8 border border-[#1B3A63]/15 text-xs font-semibold text-[#1B3A63]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#B8252A]" />
-                  Healthcare · Bhopal, India
+                  <Stethoscope
+                    className="w-3.5 h-3.5 text-[#B8252A] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>Healthcare / Bhopal, India</span>
                 </span>
 
-                <h2 className="font-['Archivo_Black'] uppercase text-2xl sm:text-4xl text-[#1B3A63] leading-[1.08] tracking-tight mt-4">
+                <h2 className="font-heading font-bold uppercase text-2xl sm:text-4xl text-[#1B3A63] leading-[1.08] tracking-[-0.025em] mt-4">
                   DR. ANKITA AGRAWAL CLINIC
                 </h2>
 
@@ -311,7 +321,7 @@ export default function CaseStudyHorizontal({
                   <div className="case-metric-card bg-[#FAF8F5] border border-[#E2DACB] border-t-2 border-t-[#1B3A63] rounded-xl p-3 sm:p-4 will-change-transform">
                     <div
                       ref={bookingCountRef}
-                      className="text-base sm:text-xl lg:text-2xl font-['Archivo_Black'] text-[#1B3A63] leading-none"
+                      className="text-base sm:text-xl lg:text-2xl font-heading font-bold tabular-nums text-[#1B3A63] leading-none"
                     >
                       100%
                     </div>
@@ -323,7 +333,7 @@ export default function CaseStudyHorizontal({
                   <div className="case-metric-card bg-[#FAF8F5] border border-[#E2DACB] border-t-2 border-t-[#B8252A] rounded-xl p-3 sm:p-4 will-change-transform">
                     <div
                       ref={speedCountRef}
-                      className="text-base sm:text-xl lg:text-2xl font-['Archivo_Black'] text-[#B8252A] leading-none"
+                      className="text-base sm:text-xl lg:text-2xl font-heading font-bold tabular-nums text-[#B8252A] leading-none"
                     >
                       &lt; 0.8s
                     </div>
@@ -333,7 +343,7 @@ export default function CaseStudyHorizontal({
                   </div>
 
                   <div className="case-metric-card bg-[#FAF8F5] border border-[#E2DACB] border-t-2 border-t-[#1B3A63] rounded-xl p-3 sm:p-4 will-change-transform">
-                    <div className="text-base sm:text-xl lg:text-2xl font-['Archivo_Black'] text-[#1B3A63] leading-none">
+                    <div className="text-base sm:text-xl lg:text-2xl font-heading font-bold text-[#1B3A63] leading-none">
                       Zero
                     </div>
                     <div className="text-[11px] sm:text-xs font-medium text-[#1B3A63]/75 mt-1.5 sm:mt-2 leading-snug">
@@ -348,9 +358,10 @@ export default function CaseStudyHorizontal({
                     <button
                       type="button"
                       onClick={handleBuildSimilar}
-                      className="cursor-pointer min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center bg-[#1B3A63] hover:bg-[#B8252A] text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-colors"
+                      className="cursor-pointer min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-[#1B3A63] hover:bg-[#B8252A] text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-colors"
                     >
-                      Build Something Similar →
+                      <span>Build Something Similar</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
 
                     <a
@@ -367,8 +378,9 @@ export default function CaseStudyHorizontal({
                     </a>
                   </div>
 
-                  <span className="hidden lg:inline text-xs font-medium text-[#B8252A]">
-                    Scroll for impact ↓
+                  <span className="hidden lg:inline-flex items-center gap-1 text-xs font-medium text-[#B8252A]">
+                    <span>Scroll for impact</span>
+                    <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
                   </span>
                 </div>
               </div>
@@ -385,7 +397,7 @@ export default function CaseStudyHorizontal({
             <div className="rounded-2xl sm:rounded-3xl border border-[#FAF8F5]/20 bg-[#FAF8F5]/[0.04] p-6 sm:p-12 lg:p-16">
               <div
                 aria-hidden="true"
-                className="font-['Playfair_Display'] text-6xl sm:text-8xl leading-none text-[#B8252A] select-none -mb-2"
+                className="font-['Cinzel',serif] text-6xl sm:text-8xl leading-none text-[#B8252A] select-none -mb-2"
               >
                 “
               </div>
