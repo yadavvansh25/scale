@@ -6,7 +6,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const SCALE_LETTERS = ['S', 'C', 'A', 'L', 'E']
 
-export default function Footer({ onScrollTo, onOpenEnquiry }) {
+export default function Footer({ onScrollTo, onNavigate, onOpenEnquiry }) {
   const footerRef = useRef(null)
   const wordmarkRef = useRef(null)
 
@@ -52,6 +52,11 @@ export default function Footer({ onScrollTo, onOpenEnquiry }) {
     onScrollTo?.(href)
   }
 
+  const handleServiceLink = (e, slug) => {
+    e.preventDefault()
+    onNavigate?.(`/services/${slug}`)
+  }
+
   return (
     <footer
       data-snap-section="true"
@@ -67,8 +72,8 @@ export default function Footer({ onScrollTo, onOpenEnquiry }) {
           <ul className="mt-3 sm:mt-4 space-y-0.5 sm:space-y-2.5 text-sm text-[#475569]">
             <li>
               <a
-                href="#services"
-                onClick={(e) => handleAnchor(e, '#services')}
+                href="/services/website-redesign"
+                onClick={(e) => handleServiceLink(e, 'website-redesign')}
                 className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Website &amp; Website Redesign
@@ -76,8 +81,8 @@ export default function Footer({ onScrollTo, onOpenEnquiry }) {
             </li>
             <li>
               <a
-                href="#services"
-                onClick={(e) => handleAnchor(e, '#services')}
+                href="/services/custom-software"
+                onClick={(e) => handleServiceLink(e, 'custom-software')}
                 className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Custom Software
@@ -85,8 +90,8 @@ export default function Footer({ onScrollTo, onOpenEnquiry }) {
             </li>
             <li>
               <a
-                href="#services"
-                onClick={(e) => handleAnchor(e, '#services')}
+                href="/services/web-mobile-applications"
+                onClick={(e) => handleServiceLink(e, 'web-mobile-applications')}
                 className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Web &amp; Mobile Applications
@@ -94,8 +99,8 @@ export default function Footer({ onScrollTo, onOpenEnquiry }) {
             </li>
             <li>
               <a
-                href="#services"
-                onClick={(e) => handleAnchor(e, '#services')}
+                href="/services/wedding-websites"
+                onClick={(e) => handleServiceLink(e, 'wedding-websites')}
                 className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Wedding Websites &amp; Digital Invites
@@ -111,8 +116,8 @@ export default function Footer({ onScrollTo, onOpenEnquiry }) {
           <ul className="mt-3 sm:mt-4 space-y-0.5 sm:space-y-2.5 text-sm text-[#475569]">
             <li>
               <a
-                href="#services"
-                onClick={(e) => handleAnchor(e, '#services')}
+                href="/services/booking-dashboards"
+                onClick={(e) => handleServiceLink(e, 'booking-dashboards')}
                 className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Custom Booking &amp; Management Dashboards
@@ -120,8 +125,8 @@ export default function Footer({ onScrollTo, onOpenEnquiry }) {
             </li>
             <li>
               <a
-                href="#services"
-                onClick={(e) => handleAnchor(e, '#services')}
+                href="/services/startup-mvp"
+                onClick={(e) => handleServiceLink(e, 'startup-mvp')}
                 className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Startup MVP Software

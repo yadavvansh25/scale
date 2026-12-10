@@ -24,7 +24,7 @@ const SERVICE_ICONS = {
   Rocket,
 }
 
-export default function Navbar({ onScrollTo, onOpenEnquiry }) {
+export default function Navbar({ onScrollTo, onNavigate, onOpenEnquiry }) {
   const shouldReduceMotion = useReducedMotion()
   const [bannerVisible, setBannerVisible] = useState(true)
   const [megaMenuOpen, setMegaMenuOpen] = useState(false)
@@ -87,6 +87,13 @@ export default function Navbar({ onScrollTo, onOpenEnquiry }) {
     onScrollTo?.(selector)
   }
 
+  const handleServiceLink = (e, slug) => {
+    e.preventDefault()
+    setMegaMenuOpen(false)
+    setMobileOpen(false)
+    onNavigate?.(`/services/${slug}`)
+  }
+
   return (
     <header ref={navContainerRef} className="sticky top-0 z-50 w-full">
       <a href="#main-content" className="skip-link">
@@ -133,8 +140,13 @@ export default function Navbar({ onScrollTo, onOpenEnquiry }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
           {/* Left Wordmark */}
           <a
-            href="#top"
-            onClick={(e) => handleAnchor(e, '#top')}
+            href="/"
+            onClick={(e) => {
+              e.preventDefault()
+              setMegaMenuOpen(false)
+              setMobileOpen(false)
+              onNavigate?.('/')
+            }}
             className="inline-flex items-center gap-2 shrink-0 group"
           >
             <span className="font-['Archivo_Black'] text-xl sm:text-[22px] tracking-tight text-[#1B3A63]">
@@ -292,8 +304,8 @@ export default function Navbar({ onScrollTo, onOpenEnquiry }) {
                     return (
                       <a
                         key={item.id}
-                        href={item.href}
-                        onClick={(e) => handleAnchor(e, item.href)}
+                        href={`/services/${item.slug}`}
+                        onClick={(e) => handleServiceLink(e, item.slug)}
                         className="group rounded-xl border border-[#1B3A63]/12 bg-white hover:border-[#1B3A63]/40 p-4 transition-all duration-200 flex flex-col justify-between shadow-2xs"
                       >
                         <div>
@@ -364,8 +376,8 @@ export default function Navbar({ onScrollTo, onOpenEnquiry }) {
                   {MEGA_MENU_SERVICES.map((item) => (
                     <a
                       key={item.id}
-                      href={item.href}
-                      onClick={(e) => handleAnchor(e, item.href)}
+                      href={`/services/${item.slug}`}
+                      onClick={(e) => handleServiceLink(e, item.slug)}
                       className="min-h-[44px] flex flex-col justify-center py-1.5"
                     >
                       <div className="text-sm font-semibold text-[#1B3A63]">

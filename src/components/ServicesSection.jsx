@@ -127,7 +127,7 @@ function CrimsonPaperBackdrop() {
   )
 }
 
-function ServiceCardSurface({ service, onSelectService }) {
+function ServiceCardSurface({ service, onSelectService, onNavigate }) {
   const IconComponent = SERVICE_ICONS[service.iconName] || Globe
 
   return (
@@ -165,26 +165,40 @@ function ServiceCardSurface({ service, onSelectService }) {
           </p>
         </div>
 
-        <div className="mt-5 pt-4 border-t border-[#E6D5B8] flex items-center justify-between gap-3">
+        <div className="mt-5 pt-4 border-t border-[#E6D5B8] flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => onSelectService?.(service.enquiryValue)}
-            className="cursor-pointer min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#2A150B] text-[#FFE047] text-xs font-bold tracking-wide hover:bg-[#B91C1C] hover:text-white transition-colors shadow-xs"
+            className="cursor-pointer min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#2A150B] text-[#FFE047] text-[11px] font-bold tracking-wide hover:bg-[#B91C1C] hover:text-white transition-colors shadow-xs whitespace-nowrap"
           >
             <span>Request Quote</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
 
-          <span className="text-[11px] font-mono font-bold text-[#6B3A10]/70">
-            {service.num} / 06
-          </span>
+          <a
+            href={`/services/${service.slug}`}
+            onClick={(e) => {
+              e.preventDefault()
+              onNavigate?.(`/services/${service.slug}`)
+            }}
+            className="min-h-[44px] inline-flex items-center gap-1 text-[11px] font-bold text-[#2A150B] hover:text-[#B91C1C] hover:underline underline-offset-4 transition-colors whitespace-nowrap"
+          >
+            <span>View Full Details</span>
+            <ArrowRight className="w-3 h-3" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </div>
   )
 }
 
-function TunnelServiceCard({ service, index, smoothProgress, onSelectService }) {
+function TunnelServiceCard({
+  service,
+  index,
+  smoothProgress,
+  onSelectService,
+  onNavigate,
+}) {
   const { x, y } = getSpiralCoordinates(index)
 
   // Stagger 6 cards evenly across [0, 1] so Card 01 enters near start and Card 06 exits near 1
@@ -225,12 +239,13 @@ function TunnelServiceCard({ service, index, smoothProgress, onSelectService }) 
       <ServiceCardSurface
         service={service}
         onSelectService={onSelectService}
+        onNavigate={onNavigate}
       />
     </motion.article>
   )
 }
 
-function DesktopTunnelServices({ id, onSelectService }) {
+function DesktopTunnelServices({ id, onSelectService, onNavigate }) {
   const sectionRef = useRef(null)
 
   const { scrollYProgress } = useScroll({
@@ -321,6 +336,7 @@ function DesktopTunnelServices({ id, onSelectService }) {
                 index={index}
                 smoothProgress={smoothProgress}
                 onSelectService={onSelectService}
+                onNavigate={onNavigate}
               />
             ))}
           </motion.div>
@@ -342,7 +358,7 @@ function DesktopTunnelServices({ id, onSelectService }) {
   )
 }
 
-function MobileAndReducedServices({ id, onSelectService }) {
+function MobileAndReducedServices({ id, onSelectService, onNavigate }) {
   return (
     <section
       id={id}
@@ -379,6 +395,7 @@ function MobileAndReducedServices({ id, onSelectService }) {
               <ServiceCardSurface
                 service={service}
                 onSelectService={onSelectService}
+                onNavigate={onNavigate}
               />
             </article>
           ))}
@@ -392,6 +409,7 @@ export default function ServicesSection({
   id = 'services',
   onRequestQuote,
   onSelectService,
+  onNavigate,
 }) {
   const shouldReduceMotion = useReducedMotion()
   const [isDesktop, setIsDesktop] = useState(
@@ -409,8 +427,20 @@ export default function ServicesSection({
   const handleSelect = onSelectService || onRequestQuote
 
   if (!isDesktop || shouldReduceMotion) {
-    return <MobileAndReducedServices id={id} onSelectService={handleSelect} />
+    return (
+      <MobileAndReducedServices
+        id={id}
+        onSelectService={handleSelect}
+        onNavigate={onNavigate}
+      />
+    )
   }
 
-  return <DesktopTunnelServices id={id} onSelectService={handleSelect} />
+  return (
+    <DesktopTunnelServices
+      id={id}
+      onSelectService={handleSelect}
+      onNavigate={onNavigate}
+    />
+  )
 }

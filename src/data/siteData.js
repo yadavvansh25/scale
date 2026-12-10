@@ -1,71 +1,27 @@
-export const CORE_SERVICES = [
-  {
-    id: 'website-redesign',
-    num: '01',
-    title: 'Website & Website Redesign',
-    enquiryValue: 'Website & Website Redesign',
-    tag: 'Fast & High-Converting',
-    description:
-      'Fast, modern websites built from scratch or redesigned to turn visitors into real enquiries.',
-    href: '#services',
-    iconName: 'Globe',
-  },
-  {
-    id: 'custom-software',
-    num: '02',
-    title: 'Custom Software',
-    enquiryValue: 'Custom Software',
-    tag: 'Workflow Systems',
-    description:
-      'Tailored internal tools and business software built around your exact daily workflow.',
-    href: '#services',
-    iconName: 'Settings2',
-  },
-  {
-    id: 'web-mobile-apps',
-    num: '03',
-    title: 'Web & Mobile Applications',
-    enquiryValue: 'Web & Mobile Applications',
-    tag: 'Cross-Platform',
-    description:
-      'Smooth, cross-platform apps engineered for speed, reliability, and everyday usability.',
-    href: '#services',
-    iconName: 'Smartphone',
-  },
-  {
-    id: 'wedding-websites',
-    num: '04',
-    title: 'Wedding Websites & Digital Invites',
-    enquiryValue: 'Wedding Website & Digital Invite',
-    tag: 'RSVP & Showcases',
-    description:
-      'Bespoke, story-driven wedding websites with RSVP tracking, event schedules, and gallery showcases.',
-    href: '#services',
-    iconName: 'HeartHandshake',
-  },
-  {
-    id: 'booking-dashboards',
-    num: '05',
-    title: 'Custom Booking & Management Dashboards',
-    enquiryValue: 'Custom Booking & Management Dashboard',
-    tag: 'Admin & Scheduling',
-    description:
-      'Automated appointment, table, room, or slot booking systems with an easy admin control panel.',
-    href: '#services',
-    iconName: 'CalendarCheck',
-  },
-  {
-    id: 'startup-mvp',
-    num: '06',
-    title: 'Startup MVP Software',
-    enquiryValue: 'Startup MVP Software',
-    tag: 'Launch-Ready Speed',
-    description:
-      'Launch-ready minimum viable products built fast so you can validate, pitch, and onboard early users.',
-    href: '#services',
-    iconName: 'Rocket',
-  },
-]
+import { SERVICES_DATA } from './servicesData'
+
+export const CORE_SERVICES = SERVICES_DATA.map((service) => ({
+  id: service.slug,
+  slug: service.slug,
+  num: service.num,
+  title: service.title,
+  enquiryValue: service.enquiryValue,
+  tag: service.tag,
+  description: service.tagline,
+  href: `/services/${service.slug}`,
+  iconName:
+    service.slug === 'website-redesign'
+      ? 'Globe'
+      : service.slug === 'custom-software'
+        ? 'Settings2'
+        : service.slug === 'web-mobile-applications'
+          ? 'Smartphone'
+          : service.slug === 'wedding-websites'
+            ? 'HeartHandshake'
+            : service.slug === 'booking-dashboards'
+              ? 'CalendarCheck'
+              : 'Rocket',
+}))
 
 export const MEGA_MENU_SERVICES = CORE_SERVICES
 

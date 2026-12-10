@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { BrowserRouter } from 'react-router-dom'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -12,6 +11,7 @@ import CaseStudyHorizontal from './components/CaseStudyHorizontal'
 import PortfolioGrid from './components/PortfolioGrid'
 import Founder from './components/Founder'
 import ParallaxCTA from './components/ParallaxCTA'
+import ServiceDetailPage from './components/ServiceDetailPage'
 import Footer from './components/Footer'
 import ProjectEnquiryModal from './components/ProjectEnquiryModal'
 import WhatsAppWidget from './components/WhatsAppWidget'
@@ -33,6 +33,11 @@ function ScaleStudio() {
   const lenisRef = useRef(null)
   const programmaticScrollRef = useRef(false)
   const programmaticTimerRef = useRef(null)
+  const pendingHashRef = useRef(null)
+
+  const [pathname, setPathname] = useState(() =>
+    typeof window !== 'undefined' ? window.location.pathname || '/' : '/'
+  )
   const [whatsAppOpen, setWhatsAppOpen] = useState(false)
   const [portfolioFilter, setPortfolioFilter] = useState('All')
   const [enquiryState, setEnquiryState] = useState({
@@ -41,6 +46,23 @@ function ScaleStudio() {
     industry: ENQUIRY_INDUSTRIES[0],
     notes: '',
   })
+
+  const normalizedPath = pathname.replace(/\/+$/, '') || '/'
+  const serviceMatch = normalizedPath.match(/^\/services\/([^/]+)$/)
+  const activeServiceSlug = serviceMatch
+    ? decodeURIComponent(serviceMatch[1])
+    : null
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const next = window.location.pathname || '/'
+      pendingHashRef.current = null
+      setPathname(next)
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
 
   const handleOpenEnquiry = useCallback((overrides = {}) => {
     setEnquiryState({
@@ -254,6 +276,28 @@ function ScaleStudio() {
     const rafRefresh = requestAnimationFrame(() => {
       ScrollTrigger.refresh()
       computeSnapGeometry()
+
+      const pendingHash = pendingHashRef.current
+      if (pendingHash && !activeServiceSlug) {
+        pendingHashRef.current = null
+        const mapped = pendingHash === '#work' ? '#portfolio' : pendingHash
+        const target = document.querySelector(mapped)
+        if (target) {
+          programmaticScrollRef.current = true
+          if (programmaticTimerRef.current) {
+            clearTimeout(programmaticTimerRef.current)
+          }
+          programmaticTimerRef.current = setTimeout(() => {
+            programmaticScrollRef.current = false
+          }, 1400)
+          lenis.scrollTo(target, {
+            offset: -72,
+            onComplete: () => {
+              programmaticScrollRef.current = false
+            },
+          })
+        }
+      }
     })
 
     return () => {
@@ -268,47 +312,80 @@ function ScaleStudio() {
       lenis.destroy()
       lenisRef.current = null
     }
-  }, [])
+  }, [pathname, activeServiceSlug])
 
-  const handleScrollTo = useCallback((selector) => {
-    const unlockProgrammatic = () => {
-      if (programmaticTimerRef.current) {
-        clearTimeout(programmaticTimerRef.current)
-        programmaticTimerRef.current = null
+  const handleNavigate = useCallback(
+    (to, options = {}) => {
+      const targetPath = (to || '/').replace(/\/+$/, '') || '/'
+      pendingHashRef.current = options.hash || null
+
+      if (targetPath !== normalizedPath) {
+        window.history.pushState({}, '', targetPath)
+        setPathname(targetPath)
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(0, { immediate: true })
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' })
+      } else if (!options.hash) {
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(0)
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        }
       }
-      programmaticScrollRef.current = false
-    }
+    },
+    [normalizedPath]
+  )
 
-    const lockProgrammatic = () => {
-      if (programmaticTimerRef.current) clearTimeout(programmaticTimerRef.current)
-      programmaticScrollRef.current = true
-      programmaticTimerRef.current = setTimeout(unlockProgrammatic, 1400)
-    }
+  const handleScrollTo = useCallback(
+    (selector) => {
+      if (activeServiceSlug) {
+        handleNavigate('/', {
+          hash: selector === '#top' ? null : selector,
+        })
+        return
+      }
 
-    if (selector === '#top') {
+      const unlockProgrammatic = () => {
+        if (programmaticTimerRef.current) {
+          clearTimeout(programmaticTimerRef.current)
+          programmaticTimerRef.current = null
+        }
+        programmaticScrollRef.current = false
+      }
+
+      const lockProgrammatic = () => {
+        if (programmaticTimerRef.current) clearTimeout(programmaticTimerRef.current)
+        programmaticScrollRef.current = true
+        programmaticTimerRef.current = setTimeout(unlockProgrammatic, 1400)
+      }
+
+      if (selector === '#top') {
+        if (lenisRef.current) {
+          lockProgrammatic()
+          lenisRef.current.scrollTo(0, { onComplete: unlockProgrammatic })
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        }
+        return
+      }
+
+      const mappedSelector = selector === '#work' ? '#portfolio' : selector
+      const target = document.querySelector(mappedSelector)
+      if (!target) return
+
       if (lenisRef.current) {
         lockProgrammatic()
-        lenisRef.current.scrollTo(0, { onComplete: unlockProgrammatic })
+        lenisRef.current.scrollTo(target, {
+          offset: -72,
+          onComplete: unlockProgrammatic,
+        })
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }
-      return
-    }
-
-    const mappedSelector = selector === '#work' ? '#portfolio' : selector
-    const target = document.querySelector(mappedSelector)
-    if (!target) return
-
-    if (lenisRef.current) {
-      lockProgrammatic()
-      lenisRef.current.scrollTo(target, {
-        offset: -72,
-        onComplete: unlockProgrammatic,
-      })
-    } else {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-  }, [])
+    },
+    [activeServiceSlug, handleNavigate]
+  )
 
   return (
     <div
@@ -317,41 +394,55 @@ function ScaleStudio() {
     >
       <Navbar
         onScrollTo={handleScrollTo}
+        onNavigate={handleNavigate}
         onOpenEnquiry={handleOpenEnquiry}
       />
 
       <main id="main-content" className="flex-1">
-        <Hero
-          onScrollTo={handleScrollTo}
-          onOpenEnquiry={handleOpenEnquiry}
-        />
-        <ServicesSection
-          id="services"
-          onRequestQuote={(service) => handleOpenEnquiry({ service })}
-        />
-        <ProcessSection id="process" />
-        <WhoWeWorkWith
-          id="industries"
-          onScrollTo={handleScrollTo}
-          onSelectPortfolioFilter={setPortfolioFilter}
-          onOpenEnquiry={handleOpenEnquiry}
-        />
-        <CaseStudyHorizontal
-          id="case-study"
-          onOpenEnquiry={handleOpenEnquiry}
-        />
-        <PortfolioGrid
-          onScrollTo={handleScrollTo}
-          activeFilter={portfolioFilter}
-          onFilterChange={setPortfolioFilter}
-          onOpenEnquiry={handleOpenEnquiry}
-        />
-        <Founder />
-        <ParallaxCTA onOpenEnquiry={handleOpenEnquiry} />
+        {activeServiceSlug ? (
+          <ServiceDetailPage
+            key={activeServiceSlug}
+            slug={activeServiceSlug}
+            onNavigate={handleNavigate}
+            onOpenEnquiry={handleOpenEnquiry}
+          />
+        ) : (
+          <>
+            <Hero
+              onScrollTo={handleScrollTo}
+              onOpenEnquiry={handleOpenEnquiry}
+            />
+            <ServicesSection
+              id="services"
+              onRequestQuote={(service) => handleOpenEnquiry({ service })}
+              onNavigate={handleNavigate}
+            />
+            <ProcessSection id="process" />
+            <WhoWeWorkWith
+              id="industries"
+              onScrollTo={handleScrollTo}
+              onSelectPortfolioFilter={setPortfolioFilter}
+              onOpenEnquiry={handleOpenEnquiry}
+            />
+            <CaseStudyHorizontal
+              id="case-study"
+              onOpenEnquiry={handleOpenEnquiry}
+            />
+            <PortfolioGrid
+              onScrollTo={handleScrollTo}
+              activeFilter={portfolioFilter}
+              onFilterChange={setPortfolioFilter}
+              onOpenEnquiry={handleOpenEnquiry}
+            />
+            <Founder />
+            <ParallaxCTA onOpenEnquiry={handleOpenEnquiry} />
+          </>
+        )}
       </main>
 
       <Footer
         onScrollTo={handleScrollTo}
+        onNavigate={handleNavigate}
         onOpenEnquiry={handleOpenEnquiry}
       />
 
@@ -374,9 +465,5 @@ function ScaleStudio() {
 }
 
 export default function App() {
-  return (
-    <BrowserRouter>
-      <ScaleStudio />
-    </BrowserRouter>
-  )
+  return <ScaleStudio />
 }
