@@ -3,23 +3,23 @@ import { useEffect, useRef } from 'react'
 const FLUID_CONFIG = {
   SIM_RESOLUTION: 128,
   DYE_RESOLUTION: 1024,
-  DENSITY_DISSIPATION: 3.2,
-  VELOCITY_DISSIPATION: 2.0,
+  DENSITY_DISSIPATION: 2.8,
+  VELOCITY_DISSIPATION: 1.8,
   PRESSURE: 0.8,
   PRESSURE_ITERATIONS: 20,
-  CURL: 4,
-  SPLAT_RADIUS: 0.22,
+  CURL: 5,
+  SPLAT_RADIUS: 0.25,
   SPLAT_FORCE: 6000,
   TRANSPARENT: true,
 }
 
-// Curated SCALE editorial palette + vibrant accents (normalized RGB)
+// Rich saturated RGB colours (0.25-0.95 range) tuned for light #FAF8F5 + dark sections
 const PALETTE = [
-  { r: 0.949, g: 0.718, b: 0.02 }, // #F2B705 Warm Gold
-  { r: 0.722, g: 0.145, b: 0.165 }, // #B8252A Crimson Red
-  { r: 0.106, g: 0.227, b: 0.388 }, // #1B3A63 Royal Navy
-  { r: 0.063, g: 0.725, b: 0.506 }, // #10B981 Emerald
-  { r: 0.545, g: 0.361, b: 0.965 }, // #8B5CF6 Violet
+  { r: 0.95, g: 0.70, b: 0.08 }, // Vivid Gold
+  { r: 0.88, g: 0.18, b: 0.25 }, // Crimson Red
+  { r: 0.16, g: 0.42, b: 0.94 }, // Royal Blue
+  { r: 0.10, g: 0.78, b: 0.48 }, // Crisp Emerald
+  { r: 0.88, g: 0.24, b: 0.76 }, // Vibrant Magenta
 ]
 
 function scaleByPixelRatio(value) {
@@ -55,12 +55,12 @@ function getSupportedFormat(gl, internalFormat, format, type, filterParam) {
 
 function getWebGLContext(canvas) {
   const params = {
-    alpha: FLUID_CONFIG.TRANSPARENT,
+    alpha: true,
     depth: false,
     stencil: false,
     antialias: false,
     preserveDrawingBuffer: false,
-    premultipliedAlpha: true,
+    premultipliedAlpha: false,
   }
 
   let gl = canvas.getContext('webgl2', params)
@@ -206,8 +206,9 @@ const DISPLAY_SHADER = `
 
   void main () {
     vec3 c = texture2D(uTexture, vUv).rgb;
-    float a = clamp(max(c.r, max(c.g, c.b)) * 1.15, 0.0, 0.92);
-    gl_FragColor = vec4(c * a, a);
+    float a = max(c.r, max(c.g, c.b));
+    float alpha = clamp((a - 0.012) * 1.18, 0.0, 0.92);
+    gl_FragColor = vec4(c, alpha);
   }
 `
 
@@ -709,7 +710,7 @@ export default function FluidCursor() {
       const t = pointer.colorBlend
       const a = PALETTE[idx]
       const b = PALETTE[nextIdx]
-      const intensity = 0.42
+      const intensity = 0.82
       return {
         r: (a.r + (b.r - a.r) * t) * intensity,
         g: (a.g + (b.g - a.g) * t) * intensity,
@@ -886,9 +887,12 @@ export default function FluidCursor() {
     }
 
     const render = () => {
-      gl.clearColor(0, 0, 0, 0)
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+      gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight)
+      gl.clearColor(0.0, 0.0, 0.0, 0.0)
       gl.clear(gl.COLOR_BUFFER_BIT)
-      gl.disable(gl.BLEND)
+      gl.enable(gl.BLEND)
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
       const dispProg = programs.display
       gl.useProgram(dispProg.program)
       gl.uniform1i(dispProg.uniforms.uTexture, dye.read.attach(0))
@@ -942,7 +946,8 @@ export default function FluidCursor() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 w-screen h-screen pointer-events-none z-50 opacity-65"
+      style={{ background: 'transparent' }}
+      className="fixed inset-0 w-screen h-screen pointer-events-none z-50"
     />
   )
 }
