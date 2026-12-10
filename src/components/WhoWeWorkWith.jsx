@@ -1,190 +1,269 @@
-import { useLayoutEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowRight,
-  ArrowUpRight,
-  Building2,
-  CheckCircle2,
-  GraduationCap,
-  Stethoscope,
-} from 'lucide-react'
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from 'motion/react'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { CLIENT_INDUSTRIES } from '../data/siteData'
+import PaperCurlCarousel from './ui/PaperCurlCarousel'
 
-gsap.registerPlugin(ScrollTrigger)
+const INDUSTRY_ITEMS = CLIENT_INDUSTRIES.map((item) => ({
+  id: item.id,
+  src: item.src,
+  title: item.title,
+  caption: item.caption,
+  ctaLabel: item.ctaLabel,
+  ctaAction: item.ctaAction,
+  caseStudyHref: item.caseStudyHref,
+  suggestedService: item.suggestedService,
+  enquiryIndustry: item.enquiryIndustry,
+}))
 
-const INDUSTRY_ICONS = {
-  'clinics-doctors': Stethoscope,
-  'hotels-restaurants': Building2,
-  'private-schools': GraduationCap,
+function IndustryCaptionRail({
+  activeItem,
+  activeIndex,
+  total,
+  onAction,
+  showArrows = false,
+  onPrev,
+  onNext,
+}) {
+  const shouldReduceMotion = useReducedMotion()
+  const formattedIdx = String(activeIndex + 1).padStart(2, '0')
+  const formattedTotal = String(total).padStart(2, '0')
+  const isExternalCaseStudy = activeItem.ctaAction === 'case-study'
+
+  return (
+    <div className="max-w-4xl w-full mx-auto mt-5 pt-4 border-t border-[#3E2212]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="min-w-0 flex-1">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeItem.id}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="flex items-center gap-2.5 mb-1">
+              <span className="font-mono text-xs font-bold tracking-wider text-[#B8252A]">
+                {formattedIdx} / {formattedTotal}
+              </span>
+              <span className="text-[#3E2212]/30" aria-hidden="true">
+                ·
+              </span>
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#3E2212]/70">
+                High-Trust Vertical
+              </span>
+            </div>
+
+            <h3 className="font-['Cinzel',serif] font-bold uppercase text-xl sm:text-2xl text-[#1B3A63] tracking-tight leading-tight">
+              {activeItem.title}
+            </h3>
+
+            <p className="text-sm text-[#4A2C1D]/85 mt-1 leading-relaxed max-w-xl">
+              {activeItem.caption}
+            </p>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        {showArrows && (
+          <div className="flex items-center gap-2 mr-1">
+            <button
+              type="button"
+              onClick={onPrev}
+              aria-label="Previous industry sheet"
+              className="cursor-pointer w-11 h-11 rounded-full border border-[#3E2212]/25 text-[#3E2212] hover:bg-[#3E2212] hover:text-white transition-colors inline-flex items-center justify-center"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={onNext}
+              aria-label="Next industry sheet"
+              className="cursor-pointer w-11 h-11 rounded-full border border-[#3E2212]/25 text-[#3E2212] hover:bg-[#3E2212] hover:text-white transition-colors inline-flex items-center justify-center"
+            >
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={() => onAction(activeItem)}
+          className="cursor-pointer min-h-[44px] flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#1B3A63] hover:bg-[#B8252A] text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs whitespace-nowrap"
+        >
+          <span>{activeItem.ctaLabel.replace(/[↗→]\s*$/, '').trim()}</span>
+          {isExternalCaseStudy ? (
+            <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+          ) : (
+            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+          )}
+        </button>
+      </div>
+    </div>
+  )
 }
 
-export default function WhoWeWorkWith({
-  id = 'industries',
-  onScrollTo,
-  onSelectPortfolioFilter,
-  onOpenEnquiry,
-}) {
+function DesktopScrollIndustries({ id, onAction }) {
   const sectionRef = useRef(null)
-  const cardsRef = useRef(null)
+  const [activeIndex, setActiveIndex] = useState(0)
 
-  useLayoutEffect(() => {
-    const section = sectionRef.current
-    const cards = cardsRef.current
-    if (!section || !cards) return undefined
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end end'],
+  })
 
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia()
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const items = cards.querySelectorAll('.industry-card')
-        gsap.fromTo(
-          items,
-          { y: 36, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.65,
-            stagger: 0.1,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: cards,
-              start: 'top 82%',
-              once: true,
-            },
-          }
-        )
-      })
-    }, sectionRef)
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 28,
+    restDelta: 0.0005,
+  })
 
-    return () => ctx.revert()
-  }, [])
+  const activeItem = INDUSTRY_ITEMS[activeIndex] || INDUSTRY_ITEMS[0]
 
-  const handleCaseStudyJump = (item) => {
-    if (item.id === 'hotels-restaurants') {
-      onSelectPortfolioFilter?.('Hospitality & Food')
-    } else if (item.id === 'private-schools') {
-      onSelectPortfolioFilter?.('Education & Events')
-    }
-    onScrollTo?.(item.caseStudyHref)
+  return (
+    <section
+      id={id}
+      ref={sectionRef}
+      data-snap-section="true"
+      data-snap-hold="true"
+      className="relative h-[260vh] bg-[#FAF8F5] border-b border-[#E5DFD3]"
+    >
+      <div className="sticky top-0 h-[100svh] flex flex-col justify-center px-6 pt-20 pb-6 overflow-hidden">
+        {/* Section Header */}
+        <div className="max-w-4xl w-full mx-auto mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B8252A]">
+              WHO WE WORK WITH · CORE VERTICALS
+            </p>
+            <h2 className="font-['Archivo_Black'] uppercase text-2xl sm:text-3xl lg:text-4xl leading-[1.06] tracking-tight text-[#1B3A63] mt-1.5">
+              FOCUSED ON THREE{' '}
+              <span className="text-[#B8252A]">HIGH-TRUST INDUSTRIES.</span>
+            </h2>
+          </div>
+
+          <p className="hidden lg:block text-xs font-mono uppercase tracking-[0.18em] text-[#3E2212]/60 shrink-0 pb-1">
+            Scroll to turn pages ↓
+          </p>
+        </div>
+
+        {/* WebGL Cylindrical Paper Curl Stage */}
+        <div className="max-w-4xl w-full aspect-[4/3] max-h-[54svh] lg:max-h-[58svh] mx-auto rounded-2xl shadow-2xl border border-[#3E2212]/15 overflow-hidden bg-[#FAF6F0]">
+          <PaperCurlCarousel
+            items={INDUSTRY_ITEMS}
+            scrollProgress={smoothProgress}
+            paper="#FAF6F0"
+            activeIndex={activeIndex}
+            onActiveChange={setActiveIndex}
+          />
+        </div>
+
+        {/* Crisp Caption Rail & CTA */}
+        <IndustryCaptionRail
+          activeItem={activeItem}
+          activeIndex={activeIndex}
+          total={INDUSTRY_ITEMS.length}
+          onAction={onAction}
+        />
+      </div>
+    </section>
+  )
+}
+
+function MobileAndReducedIndustries({ id, onAction }) {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const total = INDUSTRY_ITEMS.length
+  const activeItem = INDUSTRY_ITEMS[activeIndex] || INDUSTRY_ITEMS[0]
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + total) % total)
+  }
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % total)
   }
 
   return (
     <section
       id={id}
       data-snap-section="true"
-      ref={sectionRef}
-      className="bg-white py-20 lg:py-24 px-4 sm:px-6 border-b border-[#E5DFD3]"
+      className="relative bg-[#FAF8F5] py-12 sm:py-16 px-4 sm:px-6 border-b border-[#E5DFD3] overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#E5DFD3] pb-8 mb-10 sm:mb-12">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B8252A]">
-              WHO WE WORK WITH
-            </p>
-            <h2 className="font-['Archivo_Black'] uppercase text-[clamp(2rem,5vw,3.4rem)] leading-[1.06] tracking-tight text-[#1B3A63] mt-3 max-w-3xl">
-              FOCUSED ON THREE{' '}
-              <span className="text-[#B8252A]">HIGH-TRUST INDUSTRIES.</span>
-            </h2>
-          </div>
-
-          <p className="text-sm sm:text-base text-[#475569] max-w-md leading-relaxed">
-            Deep domain workflows tailored for clinics, hospitality brands, and
-            modern educational campuses—where trust and speed convert directly.
+      <div className="max-w-4xl mx-auto">
+        <div className="mb-6">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B8252A]">
+            WHO WE WORK WITH · CORE VERTICALS
+          </p>
+          <h2 className="font-['Archivo_Black'] uppercase text-[clamp(1.65rem,6.5vw,2.75rem)] leading-[1.06] tracking-tight text-[#1B3A63] mt-2">
+            FOCUSED ON THREE{' '}
+            <span className="text-[#B8252A]">HIGH-TRUST INDUSTRIES.</span>
+          </h2>
+          <p className="text-xs text-[#3E2212]/65 font-medium mt-2">
+            Swipe poster or tap arrows to curl page
           </p>
         </div>
 
-        {/* 3 Primary Industry Verticals */}
-        <div
-          ref={cardsRef}
-          className="grid grid-cols-1 lg:grid-cols-3 gap-6"
-        >
-          {CLIENT_INDUSTRIES.map((item) => {
-            const IconComponent = INDUSTRY_ICONS[item.id] || Building2
-            return (
-              <article
-                key={item.id}
-                className="industry-card rounded-2xl bg-[#FAF8F5] border border-[#E5DFD3] p-6 sm:p-8 flex flex-col justify-between shadow-[0_14px_38px_-26px_rgba(27,58,99,0.22)] hover:border-[#1B3A63]/35 transition-colors will-change-transform"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#1B3A63] text-[#F2B705]">
-                      <IconComponent className="w-5 h-5" aria-hidden="true" />
-                    </span>
-                    <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B8252A]">
-                      {item.eyebrow}
-                    </span>
-                  </div>
-
-                  <h3 className="font-['Archivo_Black'] uppercase text-xl sm:text-2xl text-[#1B3A63] tracking-tight leading-snug mt-5">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-sm text-[#475569] leading-relaxed mt-2.5">
-                    {item.summary}
-                  </p>
-
-                  <ul className="mt-5 space-y-2.5">
-                    {item.highlights.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-2.5 text-sm text-[#1B3A63] font-medium"
-                      >
-                        <CheckCircle2
-                          className="w-4 h-4 shrink-0 text-[#B8252A] mt-0.5"
-                          aria-hidden="true"
-                        />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Case Study Jump + Pre-Filled Industry Enquiry */}
-                <div className="mt-7 pt-5 border-t border-[#E5DFD3] space-y-2.5">
-                  <button
-                    type="button"
-                    onClick={() => handleCaseStudyJump(item)}
-                    className="cursor-pointer w-full min-h-[44px] inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#E5DFD3] hover:border-[#1B3A63] text-xs font-bold text-[#1B3A63] transition-colors text-left"
-                  >
-                    <span>{item.caseStudyLabel}</span>
-                    <ArrowRight className="w-4 h-4 shrink-0 text-[#B8252A]" aria-hidden="true" />
-                  </button>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onOpenEnquiry?.({
-                          service: item.suggestedService,
-                          industry: item.enquiryIndustry,
-                        })
-                      }
-                      className="cursor-pointer flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1B3A63] hover:bg-[#B8252A] text-white text-xs font-semibold transition-colors"
-                    >
-                      <span>Start {item.title.split(' ')[0]} Project</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
-
-                    {item.liveDemoUrl && (
-                      <a
-                        href={item.liveDemoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Open live showcase for ${item.title}`}
-                        className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-3 rounded-xl border border-[#1B3A63]/25 bg-white text-[#1B3A63] hover:bg-[#1B3A63] hover:text-white transition-colors"
-                      >
-                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            )
-          })}
+        <div className="w-full aspect-[4/3] rounded-2xl shadow-xl border border-[#3E2212]/15 overflow-hidden bg-[#FAF6F0]">
+          <PaperCurlCarousel
+            items={INDUSTRY_ITEMS}
+            activeIndex={activeIndex}
+            onActiveChange={setActiveIndex}
+            paper="#FAF6F0"
+          />
         </div>
+
+        <IndustryCaptionRail
+          activeItem={activeItem}
+          activeIndex={activeIndex}
+          total={total}
+          onAction={onAction}
+          showArrows
+          onPrev={handlePrev}
+          onNext={handleNext}
+        />
       </div>
     </section>
   )
+}
+
+export default function WhoWeWorkWith({
+  id = 'industries',
+  onScrollTo,
+  onOpenEnquiry,
+}) {
+  const shouldReduceMotion = useReducedMotion()
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth >= 768
+  )
+
+  useEffect(() => {
+    const syncViewport = () => {
+      setIsDesktop(window.innerWidth >= 768)
+    }
+    window.addEventListener('resize', syncViewport, { passive: true })
+    return () => window.removeEventListener('resize', syncViewport)
+  }, [])
+
+  const handleAction = (item) => {
+    if (item.ctaAction === 'case-study') {
+      onScrollTo?.(item.caseStudyHref || '#case-study')
+      return
+    }
+    onOpenEnquiry?.({
+      service: item.suggestedService,
+      industry: item.enquiryIndustry,
+    })
+  }
+
+  if (!isDesktop || shouldReduceMotion) {
+    return <MobileAndReducedIndustries id={id} onAction={handleAction} />
+  }
+
+  return <DesktopScrollIndustries id={id} onAction={handleAction} />
 }

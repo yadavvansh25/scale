@@ -127,6 +127,11 @@ export const CLIENT_INDUSTRIES = [
     num: '01',
     eyebrow: 'HEALTHCARE & SPECIALISTS',
     title: 'Private Clinics & Doctors',
+    src: '/industries/clinics.png',
+    caption:
+      'Patient appointment booking, treatment showcases & clinic management dashboards.',
+    ctaLabel: 'View Dr. Ankita Agrawal Case Study ↗',
+    ctaAction: 'case-study',
     enquiryIndustry: 'Private Clinic / Doctor',
     suggestedService: 'Custom Booking & Management Dashboard',
     summary:
@@ -145,6 +150,11 @@ export const CLIENT_INDUSTRIES = [
     num: '02',
     eyebrow: 'HOSPITALITY & DINING',
     title: 'Hotels & Restaurants',
+    src: '/industries/hospitality.png',
+    caption:
+      'Direct room & table booking flows, digital menus & luxury editorial websites.',
+    ctaLabel: 'Start Hospitality Project →',
+    ctaAction: 'enquiry',
     enquiryIndustry: 'Hotel / Restaurant',
     suggestedService: 'Website & Website Redesign',
     summary:
@@ -163,6 +173,11 @@ export const CLIENT_INDUSTRIES = [
     num: '03',
     eyebrow: 'EDUCATION & INSTITUTIONS',
     title: 'Private Schools & Campuses',
+    src: '/industries/schools.png',
+    caption:
+      'Modern school websites, admission enquiry portals & parent-student hubs.',
+    ctaLabel: 'Start Campus Project →',
+    ctaAction: 'enquiry',
     enquiryIndustry: 'Private School',
     suggestedService: 'Website & Website Redesign',
     summary:
