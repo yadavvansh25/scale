@@ -82,30 +82,35 @@ export const DELIVERY_PROCESS = [
   {
     step: '01',
     title: 'Requirement Doc',
+    caption: 'Step 01 · Scope & Blueprint',
     description:
       'Clear scope, feature list, timeline, and deliverables locked before coding begins.',
   },
   {
     step: '02',
     title: 'Wireframe / UI Approval',
+    caption: 'Step 02 · Wireframe & UI',
     description:
       'Interactive layout structure and visual UI design shared for your approval first.',
   },
   {
     step: '03',
     title: 'Development',
+    caption: 'Step 03 · Full-Stack Build',
     description:
       'Full-stack frontend, backend, database, and admin dashboard engineered cleanly.',
   },
   {
     step: '04',
     title: 'Testing',
+    caption: 'Step 04 · QA & Speed Check',
     description:
       'End-to-end QA across mobile, desktop, speed, forms, and booking workflows.',
   },
   {
     step: '05',
     title: 'Handover',
+    caption: 'Step 05 · Live Launch',
     description:
       'Live deployment, domain/SSL setup, admin walkthrough, and full ownership handover.',
   },
