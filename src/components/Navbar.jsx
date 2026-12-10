@@ -255,7 +255,7 @@ export default function Navbar({ onScrollTo, onNavigate, onOpenEnquiry }) {
                     : { opacity: 0, y: -6, scale: 0.99 }
                 }
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="pointer-events-auto max-w-5xl mx-auto rounded-2xl shadow-2xl border border-[#1B3A63]/15 bg-[#FAF8F5] p-6"
+                className="pointer-events-auto max-w-5xl mx-auto rounded-2xl shadow-2xl border border-[#1B3A63]/15 bg-[#FAF8F5] p-6 sm:p-7"
               >
                 <div className="grid grid-cols-3 gap-5">
                   {MEGA_MENU_SERVICES.map((item) => (
@@ -265,7 +265,7 @@ export default function Navbar({ onScrollTo, onNavigate, onOpenEnquiry }) {
                       onClick={(e) => handleServiceLink(e, item.slug)}
                       className="group rounded-xl border border-[#1B3A63]/12 bg-white hover:border-[#1B3A63]/35 p-3.5 transition-all duration-200 flex flex-col shadow-2xs"
                     >
-                      <div className="h-28 w-full overflow-hidden rounded-lg mb-3.5 bg-[#EFECE6]">
+                      <div className="h-32 sm:h-36 w-full overflow-hidden rounded-lg mb-3.5 bg-[#EFECE6]">
                         <img
                           src={item.thumbnailSrc}
                           alt={item.title}
@@ -275,19 +275,13 @@ export default function Navbar({ onScrollTo, onNavigate, onOpenEnquiry }) {
                         />
                       </div>
 
-                      <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-heading text-sm font-bold text-[#1B3A63] group-hover:text-[#B8252A] transition-colors leading-snug">
-                          {item.title}
-                        </h3>
+                      <h3 className="font-heading text-[15px] sm:text-base font-semibold tracking-[-0.015em] leading-snug text-[#162B49] group-hover:text-[#B91C1C] transition-colors flex items-center justify-between gap-2">
+                        <span>{item.title}</span>
                         <ArrowRight
-                          className="w-4 h-4 shrink-0 mt-0.5 text-[#1B3A63]/70 group-hover:text-[#B8252A] transition-transform duration-200 group-hover:translate-x-0.5"
+                          className="w-4 h-4 shrink-0 text-[#162B49]/60 group-hover:text-[#B91C1C] transition-transform duration-200 group-hover:translate-x-0.5"
                           aria-hidden="true"
                         />
-                      </div>
-
-                      <p className="text-xs text-[#475569] mt-1.5 leading-relaxed line-clamp-2">
-                        {item.description}
-                      </p>
+                      </h3>
                     </a>
                   ))}
                 </div>
