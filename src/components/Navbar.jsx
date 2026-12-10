@@ -114,7 +114,7 @@ export default function Navbar({ onScrollTo, onNavigate, onOpenEnquiry }) {
       {/* Main Sticky Warm Off-White Navbar */}
       <div
         className={cn(
-          'relative w-full bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#1B3A63]/15 transition-shadow duration-200',
+          'relative w-full bg-[#FAF8F5]/[0.98] md:bg-[#FAF8F5]/95 md:backdrop-blur-md border-b border-[#1B3A63]/15 transition-shadow duration-200',
           isScrolled && 'shadow-[0_6px_24px_rgba(27,58,99,0.08)]'
         )}
       >
@@ -319,7 +319,7 @@ export default function Navbar({ onScrollTo, onNavigate, onOpenEnquiry }) {
           <nav
             id="mobile-navigation"
             aria-label="Mobile navigation"
-            className="md:hidden border-t border-[#1B3A63]/15 bg-[#FAF8F5] px-4 py-4 space-y-1.5"
+            className="md:hidden border-t border-[#1B3A63]/15 bg-[#FAF8F5] px-4 py-4 space-y-1.5 max-h-[calc(100svh-5rem)] overflow-y-auto"
           >
             <a
               href="#work"
@@ -355,10 +355,10 @@ export default function Navbar({ onScrollTo, onNavigate, onOpenEnquiry }) {
                       onClick={(e) => handleServiceLink(e, item.slug)}
                       className="min-h-[44px] flex flex-col justify-center py-1.5"
                     >
-                      <div className="text-sm font-semibold text-[#1B3A63]">
+                      <div className="text-sm font-semibold text-[#1B3A63] leading-snug">
                         {item.title}
                       </div>
-                      <div className="text-xs text-[#475569]">
+                      <div className="text-xs text-[#475569] line-clamp-1">
                         {item.description}
                       </div>
                     </a>

@@ -78,8 +78,8 @@ export default function ServiceDetailPage({
     <article className="w-full bg-[#FAF8F5]">
       {/* 1. FULL-WIDTH ARCHITECTURAL SPLIT HERO (#FAF8F5 Warm Ivory) */}
       <header className="w-full bg-[#FAF8F5] text-[#162B49] border-b border-[#3E2212]/10">
-        <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pt-8 pb-16 lg:pt-10 lg:pb-24">
-          <div className="mb-8 lg:mb-10">
+        <div className="w-full max-w-[1440px] mx-auto px-5 pt-6 pb-12 sm:px-10 sm:pt-10 sm:pb-16 lg:px-16 lg:pt-10 lg:pb-24">
+          <div className="mb-6 sm:mb-8 lg:mb-10">
             <a
               href="/"
               onClick={(e) => {
@@ -93,7 +93,7 @@ export default function ServiceDetailPage({
             </a>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-16">
             {/* Left Text Column (5 cols, calm uncrowded max-w-lg) */}
             <div className="lg:col-span-5 max-w-lg">
               <p className="text-sm font-medium tracking-wide text-[#162B49]/75 mb-4">
@@ -135,7 +135,7 @@ export default function ServiceDetailPage({
 
             {/* Right Service Studio Photograph (7 cols, clean architectural frame) */}
             <div className="lg:col-span-7">
-              <div className="w-full h-[380px] sm:h-[500px] lg:h-[620px] rounded-xl overflow-hidden border border-[#3E2212]/10 shadow-sm bg-[#EFECE6]">
+              <div className="w-full aspect-[4/3] sm:aspect-auto sm:h-[420px] lg:h-[620px] rounded-xl overflow-hidden border border-[#3E2212]/10 shadow-sm bg-[#EFECE6]">
                 <img
                   src={service.heroImage}
                   alt={service.title}
@@ -159,7 +159,7 @@ export default function ServiceDetailPage({
 
         return (
           <section key={band.heading} className={`w-full ${bandBgClass}`}>
-            <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-16">
+            <div className="w-full max-w-[1440px] mx-auto px-5 py-10 sm:px-10 sm:py-16 lg:px-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-16">
               {/* Left Text Column (5 cols) */}
               <div className="lg:col-span-5 max-w-lg">
                 <p
@@ -222,7 +222,7 @@ export default function ServiceDetailPage({
               {/* Right Full-Size Studio Poster Frame (7 cols) */}
               <div className="lg:col-span-7">
                 <div
-                  className={`w-full h-[380px] sm:h-[500px] lg:h-[620px] rounded-xl overflow-hidden shadow-sm border ${
+                  className={`w-full aspect-[4/3] sm:aspect-auto sm:h-[420px] lg:h-[620px] rounded-xl overflow-hidden shadow-sm border ${
                     isDarkNavyBand
                       ? 'bg-[#0F2A42] border-white/15'
                       : 'bg-[#EFECE6] border-[#3E2212]/10'

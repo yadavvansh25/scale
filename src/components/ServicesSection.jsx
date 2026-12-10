@@ -92,8 +92,8 @@ function CrimsonPaperBackdrop() {
         style={{ backgroundImage: "url('/red-paper-bg.jpg')" }}
       />
 
-      {/* Procedural Wrinkled Paper Fold & Crease Texture (Always Razor-Sharp at 60fps) */}
-      <svg className="absolute inset-0 w-full h-full opacity-45 mix-blend-multiply">
+      {/* Procedural Wrinkled Paper Fold & Crease Texture (Desktop GPU only so mobile scrolls cleanly) */}
+      <svg className="hidden md:block absolute inset-0 w-full h-full opacity-45 mix-blend-multiply">
         <filter id={filterId}>
           <feTurbulence
             type="fractalNoise"
@@ -165,7 +165,7 @@ function ServiceCardSurface({ service, onSelectService, onNavigate }) {
           </p>
         </div>
 
-        <div className="mt-5 pt-4 border-t border-[#E6D5B8] flex items-center justify-between gap-2">
+        <div className="mt-5 pt-4 border-t border-[#E6D5B8] flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => onSelectService?.(service.enquiryValue)}
@@ -373,14 +373,14 @@ function MobileAndReducedServices({ id, onSelectService, onNavigate }) {
             WHAT WE ENGINEER — 6 CORE SERVICES
           </p>
           <h2 className="font-['Cinzel',serif] uppercase text-3xl sm:text-5xl font-bold tracking-[0.02em] leading-[1.02]">
-            <span className="block text-[#FFFFFF] drop-shadow-[0_4px_20px_rgba(20,2,4,0.9)]">
+            <span className="block text-[#FFFFFF] drop-shadow-sm md:drop-shadow-[0_4px_20px_rgba(20,2,4,0.9)]">
               DESIGNED FOR CLARITY.
             </span>
-            <span className="block text-[#FFE047] drop-shadow-[0_4px_20px_rgba(20,2,4,0.9)] mt-1">
+            <span className="block text-[#FFE047] drop-shadow-sm md:drop-shadow-[0_4px_20px_rgba(20,2,4,0.9)] mt-1">
               BUILT TO PERFORM.
             </span>
           </h2>
-          <p className="text-sm sm:text-base text-[#FFFDF9] font-normal mt-3.5 leading-relaxed drop-shadow-[0_2px_10px_rgba(20,2,4,0.85)]">
+          <p className="text-sm sm:text-base text-[#FFFDF9] font-normal mt-3.5 leading-relaxed">
             Explore our 6 core engineering capabilities—custom-scoped around
             your exact business workflow.
           </p>
@@ -390,7 +390,7 @@ function MobileAndReducedServices({ id, onSelectService, onNavigate }) {
           {CORE_SERVICES.map((service) => (
             <article
               key={service.id}
-              className="group relative bg-[#FAF6F0] text-[#2A150B] rounded-2xl overflow-hidden border-2 border-[#E6D5B8] shadow-[0_28px_65px_-12px_rgba(28,2,5,0.88)] hover:border-[#FFE047] hover:shadow-[0_32px_75px_-10px_rgba(255,224,71,0.35)] transition-all duration-300"
+              className="group relative bg-[#FAF6F0] text-[#2A150B] rounded-2xl overflow-hidden border-2 border-[#E6D5B8] shadow-md md:shadow-[0_28px_65px_-12px_rgba(28,2,5,0.88)] hover:border-[#FFE047] transition-colors duration-200"
             >
               <ServiceCardSurface
                 service={service}

@@ -223,7 +223,14 @@ export default function ProcessSection({ id = 'process' }) {
     }
   }
 
-  const slotSpacing = stageWidth >= 960 ? 295 : stageWidth >= 640 ? 255 : 228
+  const slotSpacing =
+    stageWidth >= 960
+      ? 295
+      : stageWidth >= 640
+        ? 255
+        : stageWidth >= 420
+          ? 228
+          : 206
   const activeStep = DELIVERY_PROCESS[activeIndex]
 
   return (
@@ -231,7 +238,7 @@ export default function ProcessSection({ id = 'process' }) {
       id={id}
       data-snap-section="true"
       ref={sectionRef}
-      className="relative bg-[#FAF8F5] py-20 lg:py-24 px-4 sm:px-6 border-b border-[#E5DFD3] overflow-hidden"
+      className="relative bg-[#FAF8F5] py-14 sm:py-20 lg:py-24 px-4 sm:px-6 border-b border-[#E5DFD3] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         {/* Header */}

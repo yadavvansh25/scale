@@ -196,6 +196,12 @@ function DesktopScrollIndustries({ id, onAction }) {
   )
 }
 
+const MOBILE_PILL_LABELS = {
+  'clinics-doctors': 'Clinics & Doctors',
+  'hotels-restaurants': 'Hospitality',
+  'private-schools': 'Schools & Campuses',
+}
+
 function MobileAndReducedIndustries({ id, onAction }) {
   const [activeIndex, setActiveIndex] = useState(0)
   const total = INDUSTRY_ITEMS.length
@@ -216,7 +222,7 @@ function MobileAndReducedIndustries({ id, onAction }) {
       className="relative bg-[#FAF8F5] py-12 sm:py-16 px-4 sm:px-6 border-b border-[#E5DFD3] overflow-hidden"
     >
       <div className="max-w-4xl mx-auto">
-        <div className="mb-6">
+        <div className="mb-5">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B8252A]">
             WHO WE WORK WITH — CORE VERTICALS
           </p>
@@ -225,8 +231,35 @@ function MobileAndReducedIndustries({ id, onAction }) {
             <span className="text-[#B8252A]">HIGH-TRUST INDUSTRIES.</span>
           </h2>
           <p className="text-xs text-[#3E2212]/65 font-medium mt-2">
-            Swipe poster or tap arrows to curl page
+            Tap a vertical, swipe, or use arrows to curl page
           </p>
+        </div>
+
+        {/* Instant Tap Switcher Pills for Mobile */}
+        <div
+          role="tablist"
+          aria-label="Select industry vertical"
+          className="flex flex-wrap items-center gap-2 mb-4"
+        >
+          {INDUSTRY_ITEMS.map((item, idx) => {
+            const isSelected = idx === activeIndex
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActiveIndex(idx)}
+                className={`cursor-pointer min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                  isSelected
+                    ? 'bg-[#1B3A63] text-white'
+                    : 'bg-white border border-[#3E2212]/15 text-[#3E2212] hover:border-[#1B3A63]'
+                }`}
+              >
+                {MOBILE_PILL_LABELS[item.id] || item.title}
+              </button>
+            )
+          })}
         </div>
 
         <div className="w-full aspect-[4/3] rounded-2xl shadow-xl border border-[#3E2212]/15 overflow-hidden bg-[#FAF6F0]">

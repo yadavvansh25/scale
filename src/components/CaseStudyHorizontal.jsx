@@ -39,8 +39,8 @@ export default function CaseStudyHorizontal({
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
 
-      // Restrained GSAP stagger entrance on window, floating toast, and metric cards
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      // Desktop entrance animation (on mobile, keep elements immediately visible at opacity: 1)
+      mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
         const revealTargets = [
           windowRef.current,
           toastRef.current,
@@ -103,60 +103,38 @@ export default function CaseStudyHorizontal({
         })
       })
 
-      // Desktop Pinned Horizontal Glide + containerAnimation Quote Word Reveal
+      // Desktop Pinned Horizontal Glide + containerAnimation Quote Word Reveal (no mobile opacity scrub)
       mm.add(
         {
           isDesktop: '(min-width: 1024px)',
-          isMobile: '(max-width: 1023px)',
           noReduce: '(prefers-reduced-motion: no-preference)',
         },
         (context) => {
-          const { isDesktop, isMobile, noReduce } = context.conditions
-          if (!noReduce) return
+          const { isDesktop, noReduce } = context.conditions
+          if (!isDesktop || !noReduce) return
 
           const quoteWords = gsap.utils.toArray('.quote-word', panel2Ref.current)
 
-          if (isDesktop) {
-            const horizontalTween = gsap.to(track, {
-              xPercent: -50,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: section,
-                start: 'top top',
-                pin: true,
-                scrub: 1,
-                end: () => `+=${window.innerWidth * 1.2}`,
-                invalidateOnRefresh: true,
-                refreshPriority: 5,
-                onUpdate: (self) => {
-                  if (progressBarRef.current) {
-                    progressBarRef.current.style.transform = `scaleX(${self.progress})`
-                  }
-                },
-              },
-            })
-
-            if (quoteWords.length > 0 && panel2Ref.current) {
-              gsap.fromTo(
-                quoteWords,
-                { opacity: 0.2, y: 20 },
-                {
-                  opacity: 1,
-                  y: 0,
-                  stagger: 0.04,
-                  ease: 'none',
-                  scrollTrigger: {
-                    trigger: panel2Ref.current,
-                    containerAnimation: horizontalTween,
-                    start: 'left 82%',
-                    end: 'left 20%',
-                    scrub: true,
-                    refreshPriority: 4,
-                  },
+          const horizontalTween = gsap.to(track, {
+            xPercent: -50,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top top',
+              pin: true,
+              scrub: 1,
+              end: () => `+=${window.innerWidth * 1.2}`,
+              invalidateOnRefresh: true,
+              refreshPriority: 5,
+              onUpdate: (self) => {
+                if (progressBarRef.current) {
+                  progressBarRef.current.style.transform = `scaleX(${self.progress})`
                 }
-              )
-            }
-          } else if (isMobile && quoteWords.length > 0 && panel2Ref.current) {
+              },
+            },
+          })
+
+          if (quoteWords.length > 0 && panel2Ref.current) {
             gsap.fromTo(
               quoteWords,
               { opacity: 0.2, y: 20 },
@@ -167,8 +145,9 @@ export default function CaseStudyHorizontal({
                 ease: 'none',
                 scrollTrigger: {
                   trigger: panel2Ref.current,
-                  start: 'top 82%',
-                  end: 'top 32%',
+                  containerAnimation: horizontalTween,
+                  start: 'left 82%',
+                  end: 'left 20%',
                   scrub: true,
                   refreshPriority: 4,
                 },

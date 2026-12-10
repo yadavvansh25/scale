@@ -452,7 +452,7 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
               perspectiveOrigin: '50% 48%',
             }}
           >
-            <div className="relative [transform-style:preserve-3d] w-[92vw] max-w-[760px] h-[240px] sm:h-[360px] lg:h-auto lg:w-[min(86vw,760px,calc(52svh*1.7778))] lg:aspect-video">
+            <div className="relative [transform-style:preserve-3d] w-full max-w-[760px] aspect-video lg:h-auto lg:w-[min(86vw,760px,calc(52svh*1.7778))] lg:aspect-video">
               {slots.map(({ poolSlot, card, virtualIndex }) => (
                 <div
                   key={poolSlot}

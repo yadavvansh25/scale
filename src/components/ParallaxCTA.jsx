@@ -35,8 +35,8 @@ export default function ParallaxCTA({ onOpenEnquiry }) {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
 
-      // Headline Scale-In on Scroll
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      // Headline Scale-In on Scroll (Tablet/Desktop so mobile stays instant at opacity: 1)
+      mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
         if (headlineRef.current) {
           gsap.fromTo(
             headlineRef.current,
@@ -133,7 +133,7 @@ export default function ParallaxCTA({ onOpenEnquiry }) {
       id="contact"
       data-snap-section="true"
       ref={sectionRef}
-      className="relative py-28 sm:py-32 overflow-hidden bg-[#0E1F3A] text-white"
+      className="relative py-16 sm:py-28 lg:py-32 overflow-hidden bg-[#0E1F3A] text-white"
     >
       {/* Subtle Ambient Glow */}
       <div

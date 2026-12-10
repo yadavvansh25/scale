@@ -19,7 +19,9 @@ function isDesktopFinePointer() {
     '(prefers-reduced-motion: reduce)'
   ).matches
   const isTouchOrMobile =
-    window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768
+    window.matchMedia('(pointer: coarse)').matches ||
+    window.matchMedia('(hover: none)').matches ||
+    window.innerWidth < 768
   return !reducedMotion && !isTouchOrMobile
 }
 

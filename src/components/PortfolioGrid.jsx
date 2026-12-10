@@ -314,74 +314,83 @@ export default function PortfolioGrid({
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const filterButtons = filtersWrapRef.current
-          ? gsap.utils.toArray('.portfolio-filter-btn', filtersWrapRef.current)
-          : []
+      mm.add(
+        {
+          isDesktopOrTablet: '(min-width: 768px)',
+          noReduce: '(prefers-reduced-motion: no-preference)',
+        },
+        (context) => {
+          const { isDesktopOrTablet, noReduce } = context.conditions
+          if (!isDesktopOrTablet || !noReduce) return
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: headingEl,
-            start: 'top 62%',
-            end: 'top 22%',
-            scrub: 1.1,
-            invalidateOnRefresh: true,
-            refreshPriority: 3,
-          },
-        })
+          const filterButtons = filtersWrapRef.current
+            ? gsap.utils.toArray('.portfolio-filter-btn', filtersWrapRef.current)
+            : []
 
-        if (eyebrowRef.current) {
-          tl.fromTo(
-            eyebrowRef.current,
-            { y: 45, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out' },
-            0.04
-          )
-        }
-
-        // Emerge cleanly upward from behind the z-20 cover card right at mid-viewport
-        if (projectsTitleRef.current) {
-          tl.fromTo(
-            projectsTitleRef.current,
-            { y: 90, opacity: 0, scale: 0.92 },
-            { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: 'power3.out' },
-            0
-          )
-        }
-
-        if (builtSubtitleRef.current) {
-          tl.fromTo(
-            builtSubtitleRef.current,
-            { y: 70, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' },
-            0.14
-          )
-        }
-
-        if (filterButtons.length > 0) {
-          tl.fromTo(
-            filterButtons,
-            { y: 28, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              stagger: 0.06,
-              duration: 0.35,
-              ease: 'power2.out',
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: headingEl,
+              start: 'top 62%',
+              end: 'top 22%',
+              scrub: 1.1,
+              invalidateOnRefresh: true,
+              refreshPriority: 3,
             },
-            0.38
-          )
-        }
+          })
 
-        if (hintLineRef.current) {
-          tl.fromTo(
-            hintLineRef.current,
-            { y: 18, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.28, ease: 'power2.out' },
-            0.64
-          )
+          if (eyebrowRef.current) {
+            tl.fromTo(
+              eyebrowRef.current,
+              { y: 45, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out' },
+              0.04
+            )
+          }
+
+          // Emerge cleanly upward from behind the z-20 cover card right at mid-viewport
+          if (projectsTitleRef.current) {
+            tl.fromTo(
+              projectsTitleRef.current,
+              { y: 90, opacity: 0, scale: 0.92 },
+              { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: 'power3.out' },
+              0
+            )
+          }
+
+          if (builtSubtitleRef.current) {
+            tl.fromTo(
+              builtSubtitleRef.current,
+              { y: 70, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' },
+              0.14
+            )
+          }
+
+          if (filterButtons.length > 0) {
+            tl.fromTo(
+              filterButtons,
+              { y: 28, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                stagger: 0.06,
+                duration: 0.35,
+                ease: 'power2.out',
+              },
+              0.38
+            )
+          }
+
+          if (hintLineRef.current) {
+            tl.fromTo(
+              hintLineRef.current,
+              { y: 18, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.28, ease: 'power2.out' },
+              0.64
+            )
+          }
         }
-      })
+      )
     }, sectionRef)
 
     const raf = requestAnimationFrame(() => ScrollTrigger.refresh())
@@ -607,7 +616,7 @@ export default function PortfolioGrid({
             ref={filtersWrapRef}
             role="group"
             aria-label="Filter projects by industry"
-            className="flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center overflow-x-auto sm:overflow-visible no-scrollbar w-full px-1 sm:px-0 gap-2 sm:gap-2.5 mt-5 pb-1 sm:pb-0"
+            className="flex flex-wrap items-center justify-center w-full px-1 sm:px-0 gap-2 sm:gap-2.5 mt-5"
           >
             {FILTER_GROUPS.map((group) => {
               const isActive = activeFilter === group

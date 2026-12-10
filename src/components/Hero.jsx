@@ -27,7 +27,7 @@ function HoverRollHeroHeadline({ shouldReduceMotion }) {
         duration: 0.55,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="group/headline font-heading font-extrabold uppercase tracking-[-0.025em] text-[clamp(2.15rem,8.8vw,3.5rem)] leading-[1.01] md:text-[clamp(2.55rem,4.9vw,3.85rem)] md:leading-[0.97] lg:text-[clamp(2.55rem,4.05vw,4.65rem)] lg:leading-[0.97] text-[#162B49] cursor-default select-none"
+      className="group/headline font-heading font-extrabold uppercase tracking-[-0.025em] text-[clamp(1.95rem,8.4vw,3.35rem)] leading-[1.01] md:text-[clamp(2.55rem,4.9vw,3.85rem)] md:leading-[0.97] lg:text-[clamp(2.55rem,4.05vw,4.65rem)] lg:leading-[0.97] text-[#162B49] cursor-default select-none"
     >
       {HERO_HEADLINE_LINES.map((line, lineIdx) => {
         const words = line.text.split(' ')
@@ -169,35 +169,45 @@ export default function Hero({ onScrollTo, onOpenEnquiry }) {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
 
-      // Infinite 6-column GSAP marquee loops (Col 1, 3, 5 Up · Col 2, 4, 6 Down)
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        marqueeTweensRef.current = trackRefs.current.map((track, colIndex) => {
-          if (!track) return null
+      // Infinite marquee loops (Desktop: all 6 cols; Mobile: only the 2 visible cols for fast frame pacing)
+      mm.add(
+        {
+          isDesktop: '(min-width: 1024px)',
+          noReduce: '(prefers-reduced-motion: no-preference)',
+        },
+        (context) => {
+          const { isDesktop, noReduce } = context.conditions
+          if (!noReduce) return
 
-          const duration = COLUMN_DURATIONS[colIndex] || 30
-          const isDown = colIndex % 2 === 1
+          marqueeTweensRef.current = trackRefs.current.map((track, colIndex) => {
+            if (!track) return null
+            if (!isDesktop && colIndex >= 2) return null
 
-          if (isDown) {
-            return gsap.fromTo(
-              track,
-              { yPercent: -50 },
-              {
-                yPercent: 0,
-                repeat: -1,
-                ease: 'none',
-                duration,
-              }
-            )
-          }
+            const duration = COLUMN_DURATIONS[colIndex] || 30
+            const isDown = colIndex % 2 === 1
 
-          return gsap.to(track, {
-            yPercent: -50,
-            repeat: -1,
-            ease: 'none',
-            duration,
+            if (isDown) {
+              return gsap.fromTo(
+                track,
+                { yPercent: -50 },
+                {
+                  yPercent: 0,
+                  repeat: -1,
+                  ease: 'none',
+                  duration,
+                }
+              )
+            }
+
+            return gsap.to(track, {
+              yPercent: -50,
+              repeat: -1,
+              ease: 'none',
+              duration,
+            })
           })
-        })
-      })
+        }
+      )
 
       // Desktop resting zoomed 3-col state -> cinematic zoom-out & 6-col full-screen hold
       mm.add(
@@ -370,7 +380,7 @@ export default function Hero({ onScrollTo, onOpenEnquiry }) {
         {/* Left Editorial Column */}
         <div
           ref={leftColRef}
-          className="relative z-20 w-full lg:w-[47%] lg:h-full flex flex-col justify-center px-4 sm:px-6 lg:pl-[max(2rem,min(7rem,calc((100vw-80rem)/2+2rem)))] lg:pr-4 pt-6 pb-6 sm:pt-12 sm:pb-10 lg:py-20 will-change-transform"
+          className="relative z-20 w-full lg:w-[47%] lg:h-full flex flex-col justify-center px-5 pt-6 pb-8 sm:px-6 sm:pt-12 sm:pb-10 lg:pl-[max(2rem,min(7rem,calc((100vw-80rem)/2+2rem)))] lg:pr-4 lg:py-20 will-change-transform"
         >
           <HoverRollHeroHeadline shouldReduceMotion={shouldReduceMotion} />
 

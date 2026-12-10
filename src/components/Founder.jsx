@@ -84,6 +84,7 @@ export default function Founder() {
     if (!section || !pinWrap || !stage || !canvas) return undefined
 
     let isDisposed = false
+    const isMobileViewport = window.innerWidth < 768
     const total = SEQUENCE_CONFIG.totalFrames
     const frames = new Array(total)
     const playhead = { frame: 0 }
@@ -136,20 +137,34 @@ export default function Founder() {
     })
     resizeObserver.observe(stage)
 
-    // Preload JPG image sequence (ezgif-frame-001.jpg .. ezgif-frame-107.jpg)
-    for (let i = 0; i < total; i++) {
-      const img = new Image()
-      img.decoding = 'async'
-      img.src = SEQUENCE_CONFIG.getFramePath(i + 1)
-      if (i === 0) {
-        img.onload = () => {
-          if (!isDisposed && lastDrawnIndex <= 0) {
-            drawFrameWithHeadroom(canvas, img)
-            lastDrawnIndex = 0
-          }
+    // On mobile (< 768px), load ONLY the final sharp keyframe (107) with zero 107-image preload overhead
+    if (isMobileViewport) {
+      const mobileImg = new Image()
+      mobileImg.decoding = 'async'
+      mobileImg.src = SEQUENCE_CONFIG.getFramePath(total)
+      mobileImg.onload = () => {
+        if (!isDisposed) {
+          drawFrameWithHeadroom(canvas, mobileImg)
+          lastDrawnIndex = total - 1
         }
       }
-      frames[i] = img
+      frames[total - 1] = mobileImg
+      playhead.frame = total - 1
+    } else {
+      for (let i = 0; i < total; i++) {
+        const img = new Image()
+        img.decoding = 'async'
+        img.src = SEQUENCE_CONFIG.getFramePath(i + 1)
+        if (i === 0) {
+          img.onload = () => {
+            if (!isDisposed && lastDrawnIndex <= 0) {
+              drawFrameWithHeadroom(canvas, img)
+              lastDrawnIndex = 0
+            }
+          }
+        }
+        frames[i] = img
+      }
     }
 
     const applyTypographyStyles = () => {
@@ -263,25 +278,6 @@ export default function Founder() {
             const frameProgress = clamp01(p / 0.68)
             targetFrame = Math.round(frameProgress * (total - 1))
             animTarget.progress = p
-          },
-        })
-
-        gsap.ticker.add(stepSequence)
-        return () => {
-          gsap.ticker.remove(stepSequence)
-        }
-      })
-
-      mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
-        ScrollTrigger.create({
-          trigger: pinWrap,
-          start: 'top 85%',
-          end: 'bottom 20%',
-          scrub: 0.35,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const p = clamp01(self.progress)
-            targetFrame = Math.round(p * (total - 1))
           },
         })
 

@@ -84,6 +84,38 @@ function ScaleStudio() {
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches
+    const isTouchOrMobile =
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(hover: none)').matches ||
+      window.innerWidth < 768
+
+    // Ignore mobile address-bar resize jumps and keep ScrollTrigger calibrated
+    ScrollTrigger.config({ ignoreMobileResize: true })
+
+    // On mobile/touch devices, use pure hardware-accelerated native scrolling with zero Lenis/snap overhead
+    if (isTouchOrMobile) {
+      window.scrollTo(0, 0)
+      const raf = requestAnimationFrame(() => {
+        ScrollTrigger.refresh()
+        const pendingHash = pendingHashRef.current
+        if (pendingHash && !activeServiceSlug) {
+          pendingHashRef.current = null
+          const mapped = pendingHash === '#work' ? '#portfolio' : pendingHash
+          const target = document.querySelector(mapped)
+          if (target) {
+            const top = Math.max(
+              0,
+              target.getBoundingClientRect().top + window.scrollY - 72
+            )
+            window.scrollTo({ top, behavior: 'smooth' })
+          }
+        }
+      })
+
+      return () => {
+        cancelAnimationFrame(raf)
+      }
+    }
 
     // Lightweight immediate top setup on standalone service pages (no GSAP pin/snap overhead)
     if (activeServiceSlug) {
@@ -139,10 +171,7 @@ function ScaleStudio() {
       }
     }
 
-    // Ignore mobile address-bar resize jumps and keep ScrollTrigger calibrated
-    ScrollTrigger.config({ ignoreMobileResize: true })
-
-    // Tuned buttery-smooth Lenis momentum synced directly with GSAP ScrollTrigger
+    // Tuned buttery-smooth Lenis momentum synced directly with GSAP ScrollTrigger (Desktop)
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -416,7 +445,11 @@ function ScaleStudio() {
           onComplete: unlockProgrammatic,
         })
       } else {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        const top = Math.max(
+          0,
+          target.getBoundingClientRect().top + window.scrollY - 72
+        )
+        window.scrollTo({ top, behavior: 'smooth' })
       }
     },
     [activeServiceSlug, handleNavigate]
