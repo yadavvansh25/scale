@@ -358,7 +358,7 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
         '--color-foreground': '#1B3A63',
         '--color-primary': '#B8252A',
       }}
-      className={cn('relative w-full', className)}
+      className={cn('relative z-20 w-full', className)}
     >
       {/* Full-Screen 100svh Sticky Stage (Centered, Tight Proportions, Zero Dead Gaps) */}
       <div

@@ -17,9 +17,6 @@ import TumbleDeckShowcase from './TumbleDeckShowcase'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const HEADLINE_LINE_1_WORDS = ['PROJECTS']
-const HEADLINE_LINE_2_WORDS = ["WE'VE", 'BUILT.']
-
 function ProjectPreviewModal({ project, onClose }) {
   const shouldReduceMotion = useReducedMotion()
   const closeBtnRef = useRef(null)
@@ -214,8 +211,11 @@ function ProjectPreviewModal({ project, onClose }) {
 
 export default function PortfolioGrid({ onScrollTo }) {
   const sectionRef = useRef(null)
-  const headingRef = useRef(null)
-  const headlineFloatRef = useRef(null)
+  const eyebrowRef = useRef(null)
+  const projectsTitleRef = useRef(null)
+  const builtSubtitleRef = useRef(null)
+  const filtersWrapRef = useRef(null)
+  const hintLineRef = useRef(null)
   const deckRef = useRef(null)
   const inspectTriggerRef = useRef(null)
 
@@ -242,74 +242,77 @@ export default function PortfolioGrid({ onScrollTo }) {
 
   useEffect(() => {
     const section = sectionRef.current
-    const headingEl = headingRef.current
-    if (!section || !headingEl) return undefined
+    if (!section) return undefined
 
     let isMounted = true
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const eyebrow = headingEl.querySelector('.portfolio-eyebrow')
-        const chars = gsap.utils.toArray('.portfolio-char', headingEl)
+        const filterButtons = filtersWrapRef.current
+          ? gsap.utils.toArray('.portfolio-filter-btn', filtersWrapRef.current)
+          : []
 
-        if (eyebrow) {
-          gsap.fromTo(
-            eyebrow,
-            { yPercent: 115, opacity: 0 },
-            {
-              yPercent: 0,
-              opacity: 1,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: headingEl,
-                start: 'top 92%',
-                end: 'top 52%',
-                scrub: 1.2,
-                invalidateOnRefresh: true,
-                refreshPriority: 3,
-              },
-            }
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 88%',
+            end: 'top 18%',
+            scrub: 1.25,
+            invalidateOnRefresh: true,
+            refreshPriority: 3,
+          },
+        })
+
+        if (eyebrowRef.current) {
+          tl.fromTo(
+            eyebrowRef.current,
+            { y: 65, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' },
+            0.04
           )
         }
 
-        if (chars.length > 0) {
-          gsap.fromTo(
-            chars,
-            { yPercent: 115, opacity: 0 },
-            {
-              yPercent: 0,
-              opacity: 1,
-              stagger: 0.035,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: headingEl,
-                start: 'top 92%',
-                end: 'top 30%',
-                scrub: 1.2,
-                invalidateOnRefresh: true,
-                refreshPriority: 3,
-              },
-            }
+        // Emerge cleanly upward from behind the z-20 cover card
+        if (projectsTitleRef.current) {
+          tl.fromTo(
+            projectsTitleRef.current,
+            { y: 130, opacity: 0, scale: 0.94 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: 'power3.out' },
+            0
           )
         }
 
-        if (headlineFloatRef.current) {
-          gsap.fromTo(
-            headlineFloatRef.current,
-            { y: 28 },
+        if (builtSubtitleRef.current) {
+          tl.fromTo(
+            builtSubtitleRef.current,
+            { y: 130, opacity: 0, scale: 0.94 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: 'power3.out' },
+            0.14
+          )
+        }
+
+        if (filterButtons.length > 0) {
+          tl.fromTo(
+            filterButtons,
+            { y: 36, opacity: 0 },
             {
-              y: -24,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: headingEl,
-                start: 'top 92%',
-                end: 'top 20%',
-                scrub: 1.2,
-                invalidateOnRefresh: true,
-                refreshPriority: 3,
-              },
-            }
+              y: 0,
+              opacity: 1,
+              stagger: 0.06,
+              duration: 0.35,
+              ease: 'power2.out',
+            },
+            0.42
+          )
+        }
+
+        if (hintLineRef.current) {
+          tl.fromTo(
+            hintLineRef.current,
+            { y: 20, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out' },
+            0.65
           )
         }
       })
@@ -363,26 +366,21 @@ export default function PortfolioGrid({ onScrollTo }) {
 
   const topSlot = (
     <div className="flex flex-wrap items-center justify-between gap-2.5">
-      <div className="flex items-center gap-2.5">
-        <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B8252A]">
-          SELECTED WORK
+      <span className="inline-flex items-center gap-2 rounded-full bg-[#FCF9F4]/95 border border-[#D99B38]/40 px-3 py-1 text-xs font-semibold text-[#4A2C1D] shadow-2xs">
+        <span className="font-mono font-bold text-[#B85D19]">
+          {formattedCount}
         </span>
-        <span className="inline-flex items-center gap-2 rounded-full bg-white/95 border border-[#E5DFD3] px-3 py-1 text-xs font-semibold text-[#1B3A63] shadow-2xs">
-          <span className="font-mono font-bold text-[#B8252A]">
-            {formattedCount}
-          </span>
-          <span className="text-[#E5DFD3]" aria-hidden="true">
-            |
-          </span>
-          <span>{activeProject.category}</span>
+        <span className="text-[#D99B38]/50" aria-hidden="true">
+          |
         </span>
-      </div>
+        <span>{activeProject.category}</span>
+      </span>
 
       <div
         aria-hidden="true"
-        className="hidden sm:inline-flex items-center gap-2 rounded-full bg-white/95 border border-[#E5DFD3] px-3 py-1 text-[11px] font-semibold text-[#1B3A63] shadow-2xs"
+        className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#FCF9F4]/95 border border-[#D99B38]/40 px-3 py-1 text-[11px] font-semibold text-[#4A2C1D] shadow-2xs"
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-[#B8252A]" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#D99B38]" />
         Drag, scroll, click or ← →
       </div>
     </div>
@@ -485,98 +483,81 @@ export default function PortfolioGrid({ onScrollTo }) {
       ref={sectionRef}
       className="bg-[#FAF8F5] border-b border-[#E5DFD3]"
     >
-      {/* Luxury Editorial Header & Category Filter Pills Above Full-Screen Deck */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-4">
-        <div
-          ref={headingRef}
-          className="w-full max-w-[960px] mx-auto pt-8 sm:pt-12 flex flex-col gap-5"
-        >
-          <div>
-            <div className="overflow-hidden">
-              <p className="portfolio-eyebrow inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.24em] text-[#3B2314]">
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 rounded-full bg-[#F2B705] ring-2 ring-[#3B2314]/20"
-                />
-                <span>SELECTED WORK</span>
-              </p>
-            </div>
+      {/* Centered Luxury Editorial Header & Category Filter Pills Above Cover Stage */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-20 sm:pt-24 pb-4">
+        {/* Stacked Title Group on z-10 so it emerges cleanly from behind z-20 cover card */}
+        <div className="flex flex-col items-center text-center relative z-10">
+          <p
+            ref={eyebrowRef}
+            className="text-[11px] font-semibold tracking-[0.24em] text-[#4A2C1D] uppercase flex items-center gap-2.5 will-change-transform"
+          >
+            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#D99B38]" />
+            <span>SELECTED WORK</span>
+            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#D99B38]" />
+          </p>
 
-            <h2
-              ref={headlineFloatRef}
-              aria-label="PROJECTS WE'VE BUILT."
-              className="font-['Cinzel','Cormorant_Garamond',serif] font-bold uppercase tracking-[0.04em] leading-[0.95] text-[clamp(2.8rem,7.2vw,6.8rem)] mt-3 will-change-transform"
+          <h2 className="mt-3 flex flex-col items-center">
+            <span
+              ref={projectsTitleRef}
+              className="font-['Cinzel','Cormorant_Garamond',serif] font-bold uppercase text-[clamp(3.6rem,9.5vw,8.2rem)] leading-[0.9] tracking-[0.04em] text-[#3E2212] block will-change-transform"
             >
-              <span className="block text-[#3B2314]">
-                {HEADLINE_LINE_1_WORDS.map((word) => (
-                  <span key={word} className="inline-block whitespace-nowrap">
-                    {word.split('').map((char, idx) => (
-                      <span
-                        key={`${word}-${idx}`}
-                        className="inline-block overflow-hidden align-bottom py-[0.04em] -my-[0.04em]"
-                      >
-                        <span className="portfolio-char inline-block will-change-transform">
-                          {char}
-                        </span>
-                      </span>
-                    ))}
-                  </span>
-                ))}
-              </span>
-              <span className="block text-[#D99B04] [text-shadow:0_2px_12px_rgba(59,35,20,0.12)]">
-                {HEADLINE_LINE_2_WORDS.map((word, wordIdx) => (
-                  <span
-                    key={word}
-                    className={cn(
-                      'inline-block whitespace-nowrap',
-                      wordIdx === 0 && 'mr-[0.26em]'
-                    )}
-                  >
-                    {word.split('').map((char, idx) => (
-                      <span
-                        key={`${word}-${idx}`}
-                        className="inline-block overflow-hidden align-bottom py-[0.04em] -my-[0.04em]"
-                      >
-                        <span className="portfolio-char inline-block will-change-transform">
-                          {char}
-                        </span>
-                      </span>
-                    ))}
-                  </span>
-                ))}
-              </span>
-            </h2>
-          </div>
+              PROJECTS
+            </span>
+            <span
+              ref={builtSubtitleRef}
+              className="font-['Cinzel','Cormorant_Garamond',serif] font-bold uppercase text-[clamp(1.7rem,4.4vw,3.9rem)] leading-[1.05] tracking-[0.06em] text-[#D99B38] mt-1 block will-change-transform"
+            >
+              WE&apos;VE BUILT.
+            </span>
+          </h2>
+        </div>
 
-          {/* Interactive Category Filter Pills */}
+        {/* Filter Pills & Compact Index Hint strictly on z-30 above z-20 cover stage */}
+        <div className="relative z-30 pointer-events-auto flex flex-col items-center text-center">
           <div
+            ref={filtersWrapRef}
             role="group"
             aria-label="Filter projects by industry"
-            className="flex flex-wrap gap-2"
+            className="flex flex-wrap items-center justify-center gap-2.5 mt-6"
           >
-          {FILTER_GROUPS.map((group) => {
-            const isActive = activeFilter === group
-            const label =
-              group === 'All' ? `All (${PROJECTS.length})` : group
+            {FILTER_GROUPS.map((group) => {
+              const isActive = activeFilter === group
+              const label =
+                group === 'All' ? `All (${PROJECTS.length})` : group
 
-            return (
-              <button
-                key={group}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => handleSelectFilter(group)}
-                className={cn(
-                  'cursor-pointer px-4 py-2 rounded-md text-xs sm:text-sm font-semibold border transition-all duration-200',
-                  isActive
-                    ? 'bg-[#1B3A63] text-white border-[#1B3A63] shadow-sm'
-                    : 'bg-white text-[#1B3A63] border-[#E5DFD3] hover:border-[#1B3A63]/50 hover:bg-[#FAF8F5]'
-                )}
-              >
-                {label}
-              </button>
-            )
-          })}
+              return (
+                <button
+                  key={group}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => handleSelectFilter(group)}
+                  className={cn(
+                    'portfolio-filter-btn cursor-pointer px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 will-change-transform',
+                    isActive
+                      ? 'bg-[#3E2212] text-[#FAF6F0] border border-[#3E2212] shadow-[0_6px_18px_-6px_rgba(62,34,18,0.45)]'
+                      : 'bg-[#FCF9F4] text-[#4A2C1D] border border-[#D99B38]/45 hover:bg-[#F4E9D6] hover:border-[#3E2212] hover:text-[#3E2212]'
+                  )}
+                >
+                  {label}
+                </button>
+              )
+            })}
           </div>
+
+          <p
+            ref={hintLineRef}
+            className="mt-4 text-xs sm:text-sm font-medium text-[#4A2C1D]/75 flex flex-wrap items-center justify-center gap-x-2 gap-y-1"
+          >
+            <span className="font-mono font-bold text-[#B85D19]">
+              {formattedCount}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span className="font-semibold text-[#C67D24]">
+              {activeProject.category}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>Drag, scroll, click or use ← → keys</span>
+          </p>
         </div>
       </div>
 
