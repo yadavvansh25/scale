@@ -8,16 +8,16 @@ export const FILTER_GROUPS = [
 
 export const PROJECTS = [
   {
-    id: 'postcard-manor',
-    title: 'The Postcard Manor',
-    category: '5-Star Hotel',
-    filterGroup: 'Hospitality & Food',
-    tagline: 'Boutique Heritage Estates Across Goa & Coorg',
+    id: 'aarogyadham-kutir',
+    title: 'Aarogyadham Swasthya Kutir',
+    category: 'Ayurveda & Wellness',
+    filterGroup: 'Health & Fitness',
+    tagline: 'Holistic Ayurveda, Naturopathy & Wellness Retreat',
     description:
-      'Editorial hospitality experience featuring slow-luxury estate storytelling, real-time suite availability, and instant direct reservations.',
-    motionStyle: 'Full-Bleed Cinematic Scroll & Live Suite Booking Bar',
+      'Serene sanctuary web experience featuring holistic Ayurveda therapies, naturopathy retreat programs, cottage stays, and instant wellness consultation booking.',
+    motionStyle: 'Full-Bleed Serenity Scroll & Wellness Retreat Booking Bar',
     metrics: [
-      { value: '+64%', label: 'Direct Suite Bookings' },
+      { value: '+68%', label: 'Retreat Enquiries' },
       { value: '0.7s', label: 'Hero First Paint' },
     ],
     techStack: ['React', 'GSAP', 'Supabase'],
@@ -25,7 +25,7 @@ export const PROJECTS = [
     accentColor: '#D4AF37',
     portraitCover: '/covers-portrait/hotel.png',
     landscapeCover: '/covers-landscape/hotel1.png',
-    liveUrl: 'https://www.postcardresorts.com', // Replace with custom live domain anytime
+    liveUrl: 'https://arogyadham-swasthya-kutir-vudc.vercel.app/',
   },
   {
     id: 'plaksha-ridge',

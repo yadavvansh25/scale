@@ -8,7 +8,7 @@ import { PROJECTS } from '../data/projects'
 gsap.registerPlugin(ScrollTrigger)
 
 const LEFT_FLANK = [
-  { project: PROJECTS[0], pos: 'top-6 -left-6 lg:left-6 opacity-35' }, // The Postcard Manor
+  { project: PROJECTS[0], pos: 'top-6 -left-6 lg:left-6 opacity-35' }, // Aarogyadham Swasthya Kutir
   { project: PROJECTS[6], pos: 'bottom-6 left-2 lg:left-14 opacity-30' }, // AtherFlow D2C
 ]
 

@@ -164,9 +164,9 @@ export const CLIENT_INDUSTRIES = [
       'Interactive digital menus, chef tasting stories & private events',
       'Mobile-first performance tailored for travellers & diners',
     ],
-    caseStudyLabel: 'Explore Hospitality Work (The Postcard & Masque)',
+    caseStudyLabel: 'Explore Retreat & Hospitality Work (Aarogyadham & Masque)',
     caseStudyHref: '#portfolio',
-    liveDemoUrl: 'https://www.postcardresorts.com',
+    liveDemoUrl: 'https://arogyadham-swasthya-kutir-vudc.vercel.app/',
   },
   {
     id: 'private-schools',

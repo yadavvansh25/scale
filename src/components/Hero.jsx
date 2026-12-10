@@ -17,26 +17,33 @@ function HeroCollageCard({ project, isDuplicate = false }) {
       target="_blank"
       rel="noopener noreferrer"
       tabIndex={isDuplicate ? -1 : undefined}
-      aria-label={`Visit ${project.title} website`}
+      aria-label={`Visit ${project.title} (${project.category}) website`}
+      title={`${project.title} — ${project.category}`}
       style={{ backgroundColor: project.cardBg }}
       className="group relative block overflow-hidden rounded-2xl aspect-[3/4] shadow-lg cursor-pointer pointer-events-auto"
     >
       <img
         src={project.portraitCover}
-        alt={project.title}
+        alt={`${project.title} — ${project.category}`}
         loading="eager"
         decoding="async"
         className="w-full h-full object-cover [backface-visibility:hidden] transition-transform duration-500 group-hover:scale-105 select-none"
       />
 
-      {/* Desktop GPU Opacity Scrim & Centered "Visit ↗" Pill */}
+      {/* Desktop GPU Opacity Scrim & Centered "Visit ↗" Pill + Title/Category */}
       <div
         aria-hidden="true"
-        className="hidden lg:flex pointer-events-none absolute inset-0 items-center justify-center bg-[#1B3A63]/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        className="hidden lg:flex pointer-events-none absolute inset-0 flex-col items-center justify-end p-3.5 bg-gradient-to-t from-[#0E1F3A]/90 via-[#1B3A63]/35 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-center"
       >
-        <span className="bg-[#1B3A63] text-white border border-white/20 shadow-lg rounded-full px-3.5 py-2 flex items-center gap-1.5 text-xs font-semibold tracking-wide transform scale-90 group-hover:scale-100 transition-transform duration-300">
+        <span className="bg-[#1B3A63] text-white border border-white/25 shadow-lg rounded-full px-3.5 py-1.5 flex items-center gap-1.5 text-xs font-semibold tracking-wide mb-2.5 transform scale-90 group-hover:scale-100 transition-transform duration-300">
           <span>Visit</span>
           <ArrowUpRight className="w-3.5 h-3.5 text-[#F2B705]" />
+        </span>
+        <span className="text-[11px] font-bold uppercase tracking-wider text-white leading-tight line-clamp-2">
+          {project.title}
+        </span>
+        <span className="text-[10px] font-medium text-[#F2B705] mt-0.5 truncate max-w-full">
+          {project.category}
         </span>
       </div>
 

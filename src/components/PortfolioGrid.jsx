@@ -446,7 +446,7 @@ export default function PortfolioGrid({
         <RevealText
           key={activeProject.id}
           text={activeProject.title.toUpperCase()}
-          fontSize="text-2xl sm:text-3xl lg:text-[34px] leading-none"
+          fontSize="text-xl sm:text-2xl lg:text-[30px] leading-[1.08]"
           textColor="text-[#3E2212]"
           overlayColor="text-[#D99B38]"
           letterDelay={0.045}
@@ -613,8 +613,11 @@ export default function PortfolioGrid({
           >
             {FILTER_GROUPS.map((group) => {
               const isActive = activeFilter === group
-              const label =
-                group === 'All' ? `All (${PROJECTS.length})` : group
+              const count =
+                group === 'All'
+                  ? PROJECTS.length
+                  : PROJECTS.filter((p) => p.filterGroup === group).length
+              const label = `${group} (${count})`
 
               return (
                 <button
