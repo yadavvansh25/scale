@@ -35,19 +35,21 @@ export default function FluidCursor() {
     let vw = window.innerWidth
     let vh = window.innerHeight
 
+    // Render crisp 14px-16px grid squares at dpr = 1 (75% less GPU fill work on Retina)
     const syncCanvasSize = () => {
-      vw = window.innerWidth
-      vh = window.innerHeight
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      canvas.width = Math.max(1, Math.round(vw * dpr))
-      canvas.height = Math.max(1, Math.round(vh * dpr))
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      vw = Math.max(1, window.innerWidth)
+      vh = Math.max(1, window.innerHeight)
+      canvas.width = vw
+      canvas.height = vh
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
     }
 
     syncCanvasSize()
 
     const activeCells = new Map()
     const prevCell = { col: 0, row: 0, initialized: false }
+    let lastTime = performance.now()
+    let rafId = 0
 
     const activateCell = (col, row) => {
       const key = `${col},${row}`
@@ -79,34 +81,6 @@ export default function FluidCursor() {
       }
     }
 
-    const onMouseMove = (e) => {
-      const col = Math.floor(e.clientX / PIXEL_SIZE)
-      const row = Math.floor(e.clientY / PIXEL_SIZE)
-
-      if (!prevCell.initialized) {
-        prevCell.initialized = true
-        prevCell.col = col
-        prevCell.row = row
-        activateCell(col, row)
-        return
-      }
-
-      if (col === prevCell.col && row === prevCell.row) {
-        activateCell(col, row)
-        return
-      }
-
-      traceBresenham(prevCell.col, prevCell.row, col, row)
-      prevCell.col = col
-      prevCell.row = row
-    }
-
-    window.addEventListener('mousemove', onMouseMove, { passive: true })
-    window.addEventListener('resize', syncCanvasSize, { passive: true })
-
-    let lastTime = performance.now()
-    let rafId = 0
-
     const renderFrame = (now) => {
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000))
       lastTime = now
@@ -124,7 +98,6 @@ export default function FluidCursor() {
             continue
           }
 
-          // Blend newest leading pixels (#D99B38 Gold) cleanly into trailing (#3E2212 Espresso Brown)
           const goldWeight = Math.max(0, Math.min(1, (cell.alpha - 0.65) / 0.35))
           const r = mixChannel(ESPRESSO[0], SANDSTONE_GOLD[0], goldWeight)
           const g = mixChannel(ESPRESSO[1], SANDSTONE_GOLD[1], goldWeight)
@@ -140,13 +113,51 @@ export default function FluidCursor() {
         }
       }
 
-      rafId = requestAnimationFrame(renderFrame)
+      // Idle-pause RAF loop automatically when no active pixels remain
+      if (activeCells.size > 0) {
+        rafId = requestAnimationFrame(renderFrame)
+      } else {
+        rafId = 0
+      }
     }
 
-    rafId = requestAnimationFrame(renderFrame)
+    const startLoopIfIdle = () => {
+      if (!rafId) {
+        lastTime = performance.now()
+        rafId = requestAnimationFrame(renderFrame)
+      }
+    }
+
+    const onMouseMove = (e) => {
+      const col = Math.floor(e.clientX / PIXEL_SIZE)
+      const row = Math.floor(e.clientY / PIXEL_SIZE)
+
+      if (!prevCell.initialized) {
+        prevCell.initialized = true
+        prevCell.col = col
+        prevCell.row = row
+        activateCell(col, row)
+        startLoopIfIdle()
+        return
+      }
+
+      if (col === prevCell.col && row === prevCell.row) {
+        activateCell(col, row)
+        startLoopIfIdle()
+        return
+      }
+
+      traceBresenham(prevCell.col, prevCell.row, col, row)
+      prevCell.col = col
+      prevCell.row = row
+      startLoopIfIdle()
+    }
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true })
+    window.addEventListener('resize', syncCanvasSize, { passive: true })
 
     return () => {
-      cancelAnimationFrame(rafId)
+      if (rafId) cancelAnimationFrame(rafId)
       window.removeEventListener('mousemove', onMouseMove)
       window.removeEventListener('resize', syncCanvasSize)
     }

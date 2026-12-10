@@ -27,13 +27,13 @@ function HeroCollageCard({ project, isDuplicate = false }) {
         alt={project.title}
         loading="eager"
         decoding="async"
-        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 select-none"
+        className="w-full h-full object-cover [backface-visibility:hidden] transition-transform duration-500 group-hover:scale-105 select-none"
       />
 
-      {/* Sleek Hover Scrim & Centered "Visit ↗" Pill */}
+      {/* Fast GPU Opacity Scrim & Centered "Visit ↗" Pill (no backdrop-blur tile eviction) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#1B3A63]/35 backdrop-blur-[1.5px] opacity-0 group-hover:opacity-100 transition-all duration-300"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#1B3A63]/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
       >
         <span className="bg-[#1B3A63] text-white border border-white/20 shadow-lg rounded-full px-3.5 py-2 flex items-center gap-1.5 text-xs font-semibold tracking-wide transform scale-90 group-hover:scale-100 transition-transform duration-300">
           <span>Visit</span>
@@ -134,15 +134,14 @@ export default function Hero({ onScrollTo }) {
             },
           })
 
-          // Phase 1 (0 -> 0.45): Left Hero copy fades, drifts left, scales & blurs cleanly
+          // Phase 1 (0 -> 0.45): Left Hero copy fades, drifts left & scales cleanly (GPU transform + opacity only)
           tl.fromTo(
             leftColRef.current,
-            { x: 0, opacity: 1, scale: 1, filter: 'blur(0px)' },
+            { x: 0, opacity: 1, scale: 1 },
             {
               x: -80,
               opacity: 0,
               scale: 0.94,
-              filter: 'blur(6px)',
               duration: 0.45,
               ease: 'power2.inOut',
             },
@@ -353,7 +352,7 @@ export default function Hero({ onScrollTo }) {
                   ref={(el) => {
                     trackRefs.current[colIndex] = el
                   }}
-                  className="collage-track gap-3.5 sm:gap-4 pb-3.5 sm:pb-4"
+                  className="collage-track will-change-transform gap-3.5 sm:gap-4 pb-3.5 sm:pb-4"
                 >
                   {[...columnProjects, ...columnProjects].map((project, idx) => (
                     <div
