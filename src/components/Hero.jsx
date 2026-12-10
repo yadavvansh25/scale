@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -10,8 +10,6 @@ gsap.registerPlugin(ScrollTrigger)
 
 const COLUMN_DURATIONS = [32, 27, 30, 25, 33, 28]
 
-const SCRAMBLE_GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-
 const HERO_HEADLINE_LINES = [
   { text: 'WEBSITES,', isCrimson: false },
   { text: 'SOFTWARE & APPS', isCrimson: false },
@@ -19,118 +17,89 @@ const HERO_HEADLINE_LINES = [
   { text: 'BUSINESS.', isCrimson: true },
 ]
 
-function buildHeroTokens() {
-  let letterIdx = 0
-  const lines = HERO_HEADLINE_LINES.map((line) => {
-    const chars = line.text.split('').map((char) => {
-      const isAlpha = /[A-Z]/.test(char)
-      return {
-        char,
-        isAlpha,
-        letterIdx: isAlpha ? letterIdx++ : -1,
-      }
-    })
-    return { ...line, chars }
-  })
-  return { lines, totalLetters: letterIdx }
-}
-
-const HERO_TOKEN_DATA = buildHeroTokens()
-
-function ScrambleHeroHeadline({ shouldReduceMotion }) {
-  const [activeScrambles, setActiveScrambles] = useState(null)
-  const intervalRef = useRef(null)
-
-  const runScramble = useCallback(() => {
-    if (shouldReduceMotion) return
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current)
-      intervalRef.current = null
-    }
-
-    const totalSteps = 12
-    const stepMs = 30
-    const { totalLetters } = HERO_TOKEN_DATA
-    let step = 0
-
-    intervalRef.current = setInterval(() => {
-      step += 1
-      if (step >= totalSteps) {
-        clearInterval(intervalRef.current)
-        intervalRef.current = null
-        setActiveScrambles(null)
-        return
-      }
-
-      const lockedCount = Math.floor((step / totalSteps) * totalLetters)
-      const nextMap = {}
-      for (let i = lockedCount; i < totalLetters; i++) {
-        nextMap[i] =
-          SCRAMBLE_GLYPHS[Math.floor(Math.random() * SCRAMBLE_GLYPHS.length)]
-      }
-      setActiveScrambles(nextMap)
-    }, stepMs)
-  }, [shouldReduceMotion])
-
-  useEffect(() => {
-    if (shouldReduceMotion) return undefined
-
-    const mountTimer = setTimeout(() => {
-      runScramble()
-    }, 500)
-
-    return () => {
-      clearTimeout(mountTimer)
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current)
-        intervalRef.current = null
-      }
-    }
-  }, [shouldReduceMotion, runScramble])
-
+function HoverRollHeroHeadline({ shouldReduceMotion }) {
   return (
     <motion.h1
       aria-label="WEBSITES, SOFTWARE & APPS THAT BRING YOU BUSINESS."
-      onMouseEnter={runScramble}
       initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
         duration: 0.55,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="font-heading font-extrabold uppercase tracking-[-0.025em] text-[clamp(2.05rem,8.4vw,3.35rem)] leading-[1.02] md:text-[clamp(2.4rem,4.6vw,3.5rem)] md:leading-[0.98] lg:text-[clamp(2.4rem,3.9vw,4.15rem)] lg:leading-[0.98] text-[#162B49] cursor-default select-none"
+      className="group/headline font-heading font-extrabold uppercase tracking-[-0.025em] text-[clamp(2.15rem,8.8vw,3.5rem)] leading-[1.01] md:text-[clamp(2.55rem,4.9vw,3.85rem)] md:leading-[0.97] lg:text-[clamp(2.55rem,4.05vw,4.65rem)] lg:leading-[0.97] text-[#162B49] cursor-default select-none"
     >
-      {HERO_TOKEN_DATA.lines.map((line, lineIdx) => (
-        <span
-          key={lineIdx}
-          aria-hidden="true"
-          className={`block whitespace-nowrap ${
-            line.isCrimson ? 'text-[#B91C1C]' : 'text-[#162B49]'
-          }`}
-        >
-          {line.chars.map((item, charIdx) => {
-            if (item.char === ' ') {
-              return <span key={charIdx}> </span>
-            }
+      {HERO_HEADLINE_LINES.map((line, lineIdx) => {
+        const words = line.text.split(' ')
+        let lineCharCursor = 0
 
-            const scrambledGlyph =
-              item.isAlpha && activeScrambles ? activeScrambles[item.letterIdx] : null
+        return (
+          <span
+            key={lineIdx}
+            aria-hidden="true"
+            className={`block whitespace-nowrap ${
+              line.isCrimson ? 'text-[#B91C1C]' : 'text-[#162B49]'
+            }`}
+          >
+            {words.map((word, wordIdx) => {
+              const wordChars = word.split('')
+              const wordEl = (
+                <span
+                  key={wordIdx}
+                  className="inline-flex items-baseline whitespace-nowrap"
+                >
+                  {wordChars.map((char, cIdx) => {
+                    const colIdx = lineCharCursor++
+                    const delayMs = Math.min(colIdx * 14 + lineIdx * 14, 210)
+                    const delayStyle = shouldReduceMotion
+                      ? undefined
+                      : { transitionDelay: `${delayMs}ms` }
 
-            if (!scrambledGlyph) {
-              return <span key={charIdx}>{item.char}</span>
-            }
+                    return (
+                      <span
+                        key={cIdx}
+                        className="inline-block relative overflow-hidden align-top py-[0.08em] -my-[0.08em]"
+                      >
+                        <span
+                          style={delayStyle}
+                          className={
+                            shouldReduceMotion
+                              ? 'inline-block'
+                              : 'inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover/headline:-translate-y-[115%]'
+                          }
+                        >
+                          {char}
+                        </span>
 
-            return (
-              <span key={charIdx} className="relative inline-block">
-                <span className="invisible">{item.char}</span>
-                <span className="absolute inset-0 flex items-center justify-center">
-                  {scrambledGlyph}
+                        {!shouldReduceMotion && (
+                          <span
+                            style={delayStyle}
+                            className="inline-block absolute inset-x-0 top-[0.08em] translate-y-[115%] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover/headline:translate-y-0"
+                          >
+                            {char}
+                          </span>
+                        )}
+                      </span>
+                    )
+                  })}
                 </span>
-              </span>
-            )
-          })}
-        </span>
-      ))}
+              )
+
+              if (wordIdx < words.length - 1) {
+                lineCharCursor += 1
+                return (
+                  <span key={wordIdx} className="inline-flex items-baseline">
+                    {wordEl}
+                    <span className="inline-block w-[0.26em]">{'\u00A0'}</span>
+                  </span>
+                )
+              }
+
+              return wordEl
+            })}
+          </span>
+        )
+      })}
     </motion.h1>
   )
 }
@@ -242,7 +211,7 @@ export default function Hero({ onScrollTo, onOpenEnquiry }) {
 
           if (collageRef.current) {
             gsap.set(collageRef.current, {
-              left: '46%',
+              left: '48%',
               scale: 1.28,
               rotateZ: 1.5,
               transformOrigin: 'left center',
@@ -288,7 +257,7 @@ export default function Hero({ onScrollTo, onOpenEnquiry }) {
           tl.fromTo(
             collageRef.current,
             {
-              left: '46%',
+              left: '48%',
               scale: 1.28,
               rotateZ: 1.5,
               transformOrigin: 'left center',
@@ -401,9 +370,9 @@ export default function Hero({ onScrollTo, onOpenEnquiry }) {
         {/* Left Editorial Column */}
         <div
           ref={leftColRef}
-          className="relative z-20 w-full lg:w-[45%] lg:h-full flex flex-col justify-center px-4 sm:px-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-4 pt-6 pb-6 sm:pt-12 sm:pb-10 lg:py-20 will-change-transform"
+          className="relative z-20 w-full lg:w-[47%] lg:h-full flex flex-col justify-center px-4 sm:px-6 lg:pl-[max(2rem,min(7rem,calc((100vw-80rem)/2+2rem)))] lg:pr-4 pt-6 pb-6 sm:pt-12 sm:pb-10 lg:py-20 will-change-transform"
         >
-          <ScrambleHeroHeadline shouldReduceMotion={shouldReduceMotion} />
+          <HoverRollHeroHeadline shouldReduceMotion={shouldReduceMotion} />
 
           <motion.p
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
