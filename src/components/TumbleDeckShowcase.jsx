@@ -47,9 +47,9 @@ function deckAdvance(progress, virtualIndex) {
 
 function cardPose(rel, depth) {
   if (rel >= 0) {
-    const z = -rel * 28
-    const y = -rel * 12
-    const scale = Math.max(0.74, 1 - rel * 0.034)
+    const z = -rel * 24
+    const y = -rel * 6
+    const scale = Math.max(0.78, 1 - rel * 0.03)
     const shade = clamp01(rel / (depth + 1)) * 0.42
     const opacity = rel > depth ? clamp01(1 - (rel - depth)) : 1
     const zIndex = Math.round(100 - rel * 10)
@@ -360,7 +360,7 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
       }}
       className={cn('relative w-full', className)}
     >
-      {/* Full-Screen 100svh Sticky Stage */}
+      {/* Full-Screen 100svh Sticky Stage (Centered, Tight Proportions, Zero Dead Gaps) */}
       <div
         ref={stageRef}
         tabIndex={0}
@@ -373,71 +373,76 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         className={cn(
-          'w-full bg-[#FAF8F5] overflow-hidden flex flex-col justify-between select-none touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-[#1B3A63] focus-visible:ring-inset cursor-grab active:cursor-grabbing',
+          'w-full bg-[#FAF8F5] overflow-hidden flex flex-col justify-center items-center px-4 sm:px-8 select-none touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-[#1B3A63] focus-visible:ring-inset cursor-grab active:cursor-grabbing',
           reducedMotion
             ? 'min-h-[85svh] py-10'
-            : 'sticky top-0 h-[100svh] pt-20 sm:pt-24 pb-5 sm:pb-7'
+            : 'sticky top-0 h-[100svh] pt-16 sm:pt-20 pb-6'
         )}
       >
-        {/* Top Overlay Slot (e.g., Counter + Drag/Scroll Pill) */}
-        <div className="pointer-events-auto relative z-50 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 shrink-0">
-          {topSlot}
-        </div>
-
-        {/* Center 3D Perspective Deck (isolated z-10 so card zIndex never overlaps HUD controls) */}
-        <div
-          className="relative z-10 flex-1 flex items-center justify-center w-full"
-          style={{
-            perspective: '1500px',
-            perspectiveOrigin: '50% 44%',
-          }}
-        >
-          {/* Subtle Floor Horizon Shading */}
+        <div className="w-full flex flex-col items-center justify-center gap-4 sm:gap-5">
+          {/* Top Overlay Slot Aligned Flush to Card Width */}
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#E5DFD3]/55 via-[#E5DFD3]/15 to-transparent"
-          />
-
-          <div
-            style={{ aspectRatio: String(aspect) }}
-            className="relative w-[88vw] max-w-[540px] lg:max-w-[660px] [transform-style:preserve-3d]"
+            style={{ width: `min(88vw, 760px, calc(54svh * ${aspect}))` }}
+            className="pointer-events-auto relative z-50 mx-auto shrink-0"
           >
-            {slots.map(({ poolSlot, card, virtualIndex }) => (
-              <div
-                key={poolSlot}
-                ref={(node) => {
-                  if (node) slotRefs.current.set(poolSlot, node)
-                  else slotRefs.current.delete(poolSlot)
-                }}
-                onClick={() => handleCardClick(virtualIndex)}
-                style={{
-                  transformOrigin: '50% 100%',
-                  backfaceVisibility: 'hidden',
-                  '--td-shade': '0',
-                }}
-                className="absolute inset-0 rounded-2xl overflow-hidden shadow-[0_24px_56px_rgba(27,58,99,0.22)] ring-1 ring-[#1B3A63]/15 will-change-transform bg-[#1B3A63]"
-              >
-                <img
-                  src={card.src}
-                  alt={card.alt}
-                  draggable={false}
-                  className="w-full h-full object-cover block pointer-events-none select-none"
-                />
-
-                {/* Dynamic --td-shade Atmospheric Depth & Floor Shadow Overlay */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[#0E1F3A]"
-                  style={{ opacity: 'var(--td-shade, 0)' }}
-                />
-              </div>
-            ))}
+            {topSlot}
           </div>
-        </div>
 
-        {/* Bottom HUD Slot (Active Project Details, Prev/Next, Inspect, Visit Website, Scroll Cue) */}
-        <div className="pointer-events-auto relative z-50 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 shrink-0">
-          {bottomSlot}
+          {/* Center 3D Perspective Deck (isolated z-10 so card zIndex never overlaps HUD controls) */}
+          <div
+            className="relative z-10 flex items-center justify-center w-full pt-4 sm:pt-5"
+            style={{
+              perspective: '1600px',
+              perspectiveOrigin: '50% 48%',
+            }}
+          >
+            <div
+              style={{
+                width: `min(88vw, 760px, calc(54svh * ${aspect}))`,
+                aspectRatio: String(aspect),
+              }}
+              className="relative [transform-style:preserve-3d]"
+            >
+              {slots.map(({ poolSlot, card, virtualIndex }) => (
+                <div
+                  key={poolSlot}
+                  ref={(node) => {
+                    if (node) slotRefs.current.set(poolSlot, node)
+                    else slotRefs.current.delete(poolSlot)
+                  }}
+                  onClick={() => handleCardClick(virtualIndex)}
+                  style={{
+                    transformOrigin: '50% 100%',
+                    backfaceVisibility: 'hidden',
+                    '--td-shade': '0',
+                  }}
+                  className="absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_24px_60px_rgba(27,58,99,0.22)] ring-1 ring-[#1B3A63]/15 will-change-transform bg-[#1B3A63]"
+                >
+                  <img
+                    src={card.src}
+                    alt={card.alt}
+                    draggable={false}
+                    className="w-full h-full object-cover block pointer-events-none select-none"
+                  />
+
+                  {/* Dynamic --td-shade Atmospheric Depth & Floor Shadow Overlay */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[#0E1F3A]"
+                    style={{ opacity: 'var(--td-shade, 0)' }}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom HUD Slot Aligned Flush to Card Width */}
+          <div
+            style={{ width: `min(88vw, 760px, calc(54svh * ${aspect}))` }}
+            className="pointer-events-auto relative z-50 mx-auto shrink-0"
+          >
+            {bottomSlot}
+          </div>
         </div>
       </div>
     </div>

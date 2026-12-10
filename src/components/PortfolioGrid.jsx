@@ -306,23 +306,28 @@ export default function PortfolioGrid({ onScrollTo }) {
   const isNearEnd = activeIndex >= Math.max(0, filteredProjects.length - 1)
 
   const topSlot = (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <div className="inline-flex items-center gap-2 rounded-full bg-white/90 backdrop-blur-sm border border-[#E5DFD3] px-3.5 py-1.5 text-xs font-semibold text-[#1B3A63] shadow-2xs">
-        <span className="font-mono font-bold text-[#B8252A]">
-          {formattedCount}
+    <div className="flex flex-wrap items-center justify-between gap-2.5">
+      <div className="flex items-center gap-2.5">
+        <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B8252A]">
+          SELECTED WORK
         </span>
-        <span className="text-[#E5DFD3]" aria-hidden="true">
-          |
+        <span className="inline-flex items-center gap-2 rounded-full bg-white/95 border border-[#E5DFD3] px-3 py-1 text-xs font-semibold text-[#1B3A63] shadow-2xs">
+          <span className="font-mono font-bold text-[#B8252A]">
+            {formattedCount}
+          </span>
+          <span className="text-[#E5DFD3]" aria-hidden="true">
+            |
+          </span>
+          <span>{activeProject.category}</span>
         </span>
-        <span>{activeProject.category}</span>
       </div>
 
       <div
         aria-hidden="true"
-        className="hidden sm:inline-flex items-center gap-2 rounded-full bg-white/90 backdrop-blur-sm border border-[#E5DFD3] px-3.5 py-1.5 text-[11px] font-semibold text-[#1B3A63] shadow-2xs"
+        className="hidden sm:inline-flex items-center gap-2 rounded-full bg-white/95 border border-[#E5DFD3] px-3 py-1 text-[11px] font-semibold text-[#1B3A63] shadow-2xs"
       >
         <span className="h-1.5 w-1.5 rounded-full bg-[#B8252A]" />
-        Drag, scroll, click or use ← → keys
+        Drag, scroll, click or ← →
       </div>
     </div>
   )
@@ -333,46 +338,44 @@ export default function PortfolioGrid({ onScrollTo }) {
       data-no-drag="true"
       onPointerDown={(e) => e.stopPropagation()}
       onMouseDown={(e) => e.stopPropagation()}
-      className="pointer-events-auto relative z-50 rounded-2xl border border-[#E5DFD3] bg-white/95 backdrop-blur-sm p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+      className="pointer-events-auto relative z-50 rounded-2xl border border-[#E5DFD3] bg-white/95 backdrop-blur-sm p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"
     >
-      <div className="space-y-1 max-w-2xl">
+      <div className="min-w-0 space-y-0.5">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-['Archivo_Black'] uppercase text-xl sm:text-2xl text-[#1B3A63] tracking-tight">
+          <h3 className="font-['Archivo_Black'] uppercase text-lg sm:text-xl text-[#1B3A63] tracking-tight truncate">
             {activeProject.title}
           </h3>
-          <span className="hidden sm:inline-block text-xs font-medium text-slate-500">
-            · {activeProject.tagline}
+          <span className="inline-flex items-center rounded-full bg-[#FAF8F5] border border-[#E5DFD3] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#B8252A]">
+            {activeProject.category}
           </span>
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-600 flex items-center gap-2">
+        <p className="text-xs text-slate-600 flex items-center gap-1.5 truncate">
           <Sparkles
             className="w-3.5 h-3.5 text-[#B8252A] shrink-0"
             aria-hidden="true"
           />
-          <span className="truncate">{activeProject.motionStyle}</span>
+          <span className="truncate">{activeProject.tagline}</span>
         </p>
       </div>
 
-      {/* Controls & Scroll Cue */}
-      <div className="flex flex-wrap items-center gap-2 shrink-0">
+      {/* Controls Aligned Tightly Inside Card Width */}
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
         <button
           type="button"
           onClick={handlePrev}
           aria-label="Previous project card"
-          className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#E5DFD3] bg-[#FAF8F5] hover:border-[#1B3A63] text-xs sm:text-sm font-semibold text-[#1B3A63] transition-colors"
+          className="cursor-pointer inline-flex items-center justify-center p-2 rounded-full border border-[#E5DFD3] bg-[#FAF8F5] hover:border-[#1B3A63] text-[#1B3A63] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-          <span className="hidden sm:inline">Prev</span>
         </button>
 
         <button
           type="button"
           onClick={handleNext}
           aria-label="Next project card"
-          className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#E5DFD3] bg-[#FAF8F5] hover:border-[#1B3A63] text-xs sm:text-sm font-semibold text-[#1B3A63] transition-colors"
+          className="cursor-pointer inline-flex items-center justify-center p-2 rounded-full border border-[#E5DFD3] bg-[#FAF8F5] hover:border-[#1B3A63] text-[#1B3A63] transition-colors"
         >
-          <span className="hidden sm:inline">Next</span>
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </button>
 
@@ -380,7 +383,7 @@ export default function PortfolioGrid({ onScrollTo }) {
           ref={inspectTriggerRef}
           type="button"
           onClick={handleInspectActive}
-          className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#1B3A63]/25 bg-[#FAF8F5] hover:border-[#1B3A63] text-[#1B3A63] text-xs font-semibold transition-colors"
+          className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#1B3A63]/25 bg-[#FAF8F5] hover:border-[#1B3A63] text-[#1B3A63] text-xs font-semibold transition-colors"
         >
           <Eye className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Inspect Project</span>
@@ -394,7 +397,7 @@ export default function PortfolioGrid({ onScrollTo }) {
             onPointerDown={(e) => e.stopPropagation()}
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
-            className="pointer-events-auto relative z-50 cursor-pointer bg-[#1B3A63] text-white hover:bg-[#B8252A] transition rounded-full px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs"
+            className="pointer-events-auto relative z-50 cursor-pointer bg-[#1B3A63] text-white hover:bg-[#B8252A] transition rounded-full px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs"
           >
             <span>Visit Website</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -404,14 +407,15 @@ export default function PortfolioGrid({ onScrollTo }) {
         <button
           type="button"
           onClick={() => onScrollTo?.('#founder')}
+          title="Scroll to next section"
+          aria-label="Continue to next section"
           className={cn(
-            'cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold transition-colors',
+            'cursor-pointer inline-flex items-center justify-center p-2 rounded-full text-xs font-semibold transition-colors',
             isNearEnd
-              ? 'bg-[#F2B705]/25 text-[#1B3A63] border border-[#F2B705]/60'
+              ? 'bg-[#F2B705]/30 text-[#1B3A63] border border-[#F2B705]/60'
               : 'text-[#475569] hover:text-[#1B3A63] hover:bg-[#FAF8F5]'
           )}
         >
-          <span>Scroll to continue</span>
           <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
         </button>
       </div>
@@ -425,36 +429,32 @@ export default function PortfolioGrid({ onScrollTo }) {
       ref={sectionRef}
       className="bg-[#FAF8F5] border-b border-[#E5DFD3]"
     >
-      {/* Editorial Header & Category Filter Pills Above Full-Screen Deck */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 pb-8">
-        <div ref={headingWrapRef} className="max-w-3xl">
-          <div className="overflow-hidden">
-            <p className="portfolio-heading-line text-xs font-bold uppercase tracking-[0.2em] text-[#B8252A]">
-              SELECTED WORK
-            </p>
-          </div>
-
-          <h2 className="font-['Archivo_Black'] uppercase text-4xl sm:text-5xl text-[#1B3A63] leading-[1.08] tracking-tight mt-3 overflow-hidden">
-            <span className="portfolio-heading-line block">
-              PROJECTS WE&apos;VE <span className="text-[#B8252A]">BUILT.</span>
-            </span>
-          </h2>
-
-          <div className="overflow-hidden mt-4">
-            <p className="portfolio-heading-line text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed">
-              10 bespoke industry showcases inspired by India&apos;s finest 3D
-              and editorial digital products. Scroll to flip through the 3D deck
-              or inspect any project.
-            </p>
-          </div>
-        </div>
-
-        {/* Interactive Category Filter Pills */}
+      {/* Editorial Header & Category Filter Pills Aligned Cleanly to Deck Width */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-4">
         <div
-          role="group"
-          aria-label="Filter projects by industry"
-          className="flex flex-wrap gap-2.5 mt-8"
+          ref={headingWrapRef}
+          className="w-full max-w-[760px] mx-auto flex flex-col gap-4"
         >
+          <div>
+            <div className="overflow-hidden">
+              <p className="portfolio-heading-line text-xs font-bold uppercase tracking-[0.2em] text-[#B8252A]">
+                SELECTED WORK
+              </p>
+            </div>
+
+            <h2 className="font-['Archivo_Black'] uppercase text-3xl sm:text-5xl text-[#1B3A63] leading-[1.06] tracking-tight mt-2 overflow-hidden">
+              <span className="portfolio-heading-line block">
+                PROJECTS WE&apos;VE <span className="text-[#B8252A]">BUILT.</span>
+              </span>
+            </h2>
+          </div>
+
+          {/* Interactive Category Filter Pills */}
+          <div
+            role="group"
+            aria-label="Filter projects by industry"
+            className="flex flex-wrap gap-2"
+          >
           {FILTER_GROUPS.map((group) => {
             const isActive = activeFilter === group
             const label =
@@ -477,6 +477,7 @@ export default function PortfolioGrid({ onScrollTo }) {
               </button>
             )
           })}
+          </div>
         </div>
       </div>
 
