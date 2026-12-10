@@ -399,7 +399,7 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
           >
             <div
               style={{
-                width: `min(88vw, 760px, calc(52svh * ${aspect}))`,
+                width: `min(86vw, 760px, calc(52svh * ${aspect}))`,
                 aspectRatio: String(aspect),
               }}
               className="relative [transform-style:preserve-3d]"
@@ -437,9 +437,9 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
             </div>
           </div>
 
-          {/* Bottom HUD Slot Aligned Flush to Card Width */}
+          {/* Frameless Bottom HUD Slot Aligned Flush to Cover Card Width */}
           <div
-            style={{ width: `min(88vw, 760px, calc(52svh * ${aspect}))` }}
+            style={{ width: `min(86vw, 760px, calc(52svh * ${aspect}))` }}
             className="pointer-events-auto relative z-50 mx-auto shrink-0"
           >
             {bottomSlot}

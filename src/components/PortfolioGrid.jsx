@@ -14,6 +14,7 @@ import {
 import { FILTER_GROUPS, PROJECTS } from '../data/projects'
 import { buildWhatsAppUrl, cn } from '../lib/utils'
 import TumbleDeckShowcase from './TumbleDeckShowcase'
+import RevealText from './ui/RevealText'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -372,43 +373,65 @@ export default function PortfolioGrid({ onScrollTo }) {
       data-no-drag="true"
       onPointerDown={(e) => e.stopPropagation()}
       onMouseDown={(e) => e.stopPropagation()}
-      className="pointer-events-auto relative z-50 rounded-2xl border border-[#E5DFD3] bg-white/95 backdrop-blur-sm p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+      className="pointer-events-auto relative z-50 w-full mt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
     >
-      <div className="min-w-0 space-y-0.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-['Archivo_Black'] uppercase text-lg sm:text-xl text-[#1B3A63] tracking-tight truncate">
-            {activeProject.title}
-          </h3>
-          <span className="inline-flex items-center rounded-full bg-[#FAF8F5] border border-[#E5DFD3] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#B8252A]">
-            {activeProject.category}
+      <div className="min-w-0 space-y-1.5">
+        <RevealText
+          key={activeProject.id}
+          text={activeProject.title.toUpperCase()}
+          fontSize="text-2xl sm:text-3xl lg:text-[34px] leading-none"
+          textColor="text-[#3E2212]"
+          overlayColor="text-[#D99B38]"
+          letterDelay={0.045}
+          overlayDelay={0.035}
+          overlayDuration={0.35}
+          springDuration={450}
+          letterImages={[
+            activeProject.landscapeCover,
+            activeProject.portraitCover,
+            '/covers-landscape/hotel1.png',
+            '/covers-landscape/restaurant1.png',
+            '/covers-landscape/ecommerce1.png',
+          ]}
+        />
+
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="font-bold uppercase tracking-[0.14em] text-[#B85D19]">
+            {activeProject.category.toUpperCase()}
+          </span>
+          <span className="text-[#D99B38]" aria-hidden="true">
+            ·
+          </span>
+          <span className="text-[#4A2C1D]/75 font-medium truncate">
+            {activeProject.tagline}
           </span>
         </div>
-
-        <p className="text-xs text-slate-600 flex items-center gap-1.5 truncate">
-          <Sparkles
-            className="w-3.5 h-3.5 text-[#B8252A] shrink-0"
-            aria-hidden="true"
-          />
-          <span className="truncate">{activeProject.tagline}</span>
-        </p>
       </div>
 
-      {/* Controls Aligned Tightly Inside Card Width */}
-      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+      {/* Controls Cleanly Aligned on Right */}
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0 pointer-events-auto relative z-50">
         <button
           type="button"
-          onClick={handlePrev}
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation()
+            handlePrev()
+          }}
           aria-label="Previous project card"
-          className="cursor-pointer inline-flex items-center justify-center p-2 rounded-full border border-[#E5DFD3] bg-[#FAF8F5] hover:border-[#1B3A63] text-[#1B3A63] transition-colors"
+          className="cursor-pointer inline-flex items-center justify-center p-2 rounded-full border border-[#D99B38]/45 bg-[#FCF9F4] hover:border-[#3E2212] text-[#3E2212] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
         </button>
 
         <button
           type="button"
-          onClick={handleNext}
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation()
+            handleNext()
+          }}
           aria-label="Next project card"
-          className="cursor-pointer inline-flex items-center justify-center p-2 rounded-full border border-[#E5DFD3] bg-[#FAF8F5] hover:border-[#1B3A63] text-[#1B3A63] transition-colors"
+          className="cursor-pointer inline-flex items-center justify-center p-2 rounded-full border border-[#D99B38]/45 bg-[#FCF9F4] hover:border-[#3E2212] text-[#3E2212] transition-colors"
         >
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </button>
@@ -416,8 +439,12 @@ export default function PortfolioGrid({ onScrollTo }) {
         <button
           ref={inspectTriggerRef}
           type="button"
-          onClick={handleInspectActive}
-          className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#1B3A63]/25 bg-[#FAF8F5] hover:border-[#1B3A63] text-[#1B3A63] text-xs font-semibold transition-colors"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation()
+            handleInspectActive()
+          }}
+          className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#D99B38]/45 bg-[#FCF9F4] hover:border-[#3E2212] text-[#3E2212] text-xs font-semibold transition-colors"
         >
           <Eye className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Inspect Project</span>
@@ -440,14 +467,18 @@ export default function PortfolioGrid({ onScrollTo }) {
 
         <button
           type="button"
-          onClick={() => onScrollTo?.('#founder')}
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation()
+            onScrollTo?.('#founder')
+          }}
           title="Scroll to next section"
           aria-label="Continue to next section"
           className={cn(
             'cursor-pointer inline-flex items-center justify-center p-2 rounded-full text-xs font-semibold transition-colors',
             isNearEnd
-              ? 'bg-[#F2B705]/30 text-[#1B3A63] border border-[#F2B705]/60'
-              : 'text-[#475569] hover:text-[#1B3A63] hover:bg-[#FAF8F5]'
+              ? 'bg-[#F2B705]/30 text-[#3E2212] border border-[#F2B705]/60'
+              : 'text-[#4A2C1D]/75 hover:text-[#3E2212] hover:bg-[#F4E9D6]/70'
           )}
         >
           <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
