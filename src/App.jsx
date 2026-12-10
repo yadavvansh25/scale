@@ -12,6 +12,7 @@ import Founder from './components/Founder'
 import ParallaxCTA from './components/ParallaxCTA'
 import Footer from './components/Footer'
 import WhatsAppWidget from './components/WhatsAppWidget'
+import FluidCursor from './components/ui/FluidCursor'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -303,6 +304,8 @@ function ScaleStudio() {
         isOpen={whatsAppOpen}
         onToggle={(next) => setWhatsAppOpen(next)}
       />
+
+      <FluidCursor />
     </div>
   )
 }
