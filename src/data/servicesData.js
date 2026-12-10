@@ -6,118 +6,54 @@ export const SERVICES_DATA = [
     enquiryValue: 'Website & Website Redesign',
     tag: 'Fast & High-Converting',
     tagline:
-      'Fast, high-converting websites built from scratch or redesigned to turn visitors into real enquiries.',
-    heroSummary:
-      'Your website should never look like an outdated template or lose leads on slow mobile networks. We engineer bespoke editorial and conversion-focused websites built to load sub-second and turn local visitors into booked calls and WhatsApp enquiries.',
-    highlights: [
-      'Custom Scoped',
-      '100% Code & Domain Ownership',
-      'Mobile-First Engineered',
-    ],
-    techStack: ['React', 'Tailwind CSS', 'Vite', 'GSAP', 'SEO Schema'],
-    idealFor: [
+      'Fast websites built from scratch or redesigned to turn visitors into real enquiries.',
+    heroHeadline: 'Built to Convert. Built to Last.',
+    heroSubheadline:
+      "We don't do templates. Every site we build is designed around your business, coded by hand, and backed by an admin panel you can actually use.",
+    previewLabel: 'scale.studio / storefront',
+    previewStat: '0.7s LCP · 99 Mobile',
+    bands: [
       {
-        title: 'Clinics & Medical Practices',
-        outcome:
-          'Showcase doctor credentials, treatments, and Google reviews clearly so local patients trust your clinic and book appointments right away.',
-      },
-      {
-        title: 'Hotels, Retreats & Restaurants',
-        outcome:
-          'Replace generic brochure templates with immersive visual storytelling, digital menus, and commission-free direct enquiry buttons.',
-      },
-      {
-        title: 'Established Brands With Slow Sites',
-        outcome:
-          'Modernize aging WordPress or Wix pages into razor-sharp, sub-1s web experiences without losing existing search equity.',
-      },
-    ],
-    deliverables: [
-      {
-        icon: 'LayoutTemplate',
-        title: 'Custom Editorial UI/UX Design',
+        heading: 'Custom-Coded Business Websites',
         description:
-          'Bespoke visual hierarchy, typography, and brand-matched colour system designed around your customers—never recycled templates.',
+          'Built for clinics, hotels, schools, and growing brands that need a credible first impression and steady customer enquiries every week.',
+        bullets: [
+          'Mobile-first speed tuned for 4G smartphones',
+          'Conversion-focused layout with direct WhatsApp enquiry flows',
+          'Simple admin panel to update text and photos cleanly',
+          '100% ownership of your source code and custom domain',
+        ],
+        mockupTitle: 'Clinic & Brand Storefront',
+        mockupTag: 'Direct Leads',
+        mockupRows: ['Online Enquiry Form', 'WhatsApp Instant Chat', 'Google Review Block'],
       },
       {
-        icon: 'Smartphone',
-        title: 'Mobile-First Responsive Build',
+        heading: 'Complete Website Redesigns',
         description:
-          'Pixel-clean layouts tested across Android and iOS viewports with thumb-friendly 44px+ buttons and zero horizontal overflow.',
+          'Turn an outdated, slow website into a fast, modern storefront without losing your existing search rankings or traffic.',
+        bullets: [
+          'Cleaner navigation that guides visitors straight to action',
+          'Phone-ready responsive layouts replacing pinched desktop pages',
+          'Direct call, form, and WhatsApp enquiry buttons across key sections',
+          'Existing URLs, metadata, and SEO equity preserved cleanly',
+        ],
+        mockupTitle: 'Before → After Speed Upgrade',
+        mockupTag: 'SEO Safe',
+        mockupRows: ['Old 4.8s Load → 0.7s', 'Mobile Usability 100%', 'URL Redirects Mapped'],
       },
       {
-        icon: 'MessageSquare',
-        title: 'Direct WhatsApp & Lead Enquiry Forms',
+        heading: 'High-Converting Landing Pages',
         description:
-          'Pre-filled WhatsApp enquiries, structured lead forms, and click-to-call triggers routed directly to your team.',
-      },
-      {
-        icon: 'Gauge',
-        title: 'On-Page Technical SEO & Speed Optimization',
-        description:
-          'Semantic HTML, clean heading structure, OpenGraph metadata, and compressed assets tuned for top Lighthouse performance.',
-      },
-      {
-        icon: 'ShieldCheck',
-        title: 'Custom Domain & SSL Deployment',
-        description:
-          'Full production setup on your custom domain with HTTPS SSL certificates, DNS configuration, and edge CDN caching.',
-      },
-      {
-        icon: 'BookOpenCheck',
-        title: 'Easy Content Editing & Handover Training',
-        description:
-          'Clean data-separated architecture and a walkthrough session so updating text, photos, or listings stays simple.',
-      },
-    ],
-    process: [
-      {
-        step: '01',
-        title: 'Requirement Doc',
-        description:
-          'Lock sitemap, page sections, brand assets, conversion goals, and delivery timeline before design starts.',
-      },
-      {
-        step: '02',
-        title: 'Wireframe / UI Approval',
-        description:
-          'Review homepage & inner section wireframes plus visual typography and colour direction for sign-off.',
-      },
-      {
-        step: '03',
-        title: 'Development',
-        description:
-          'Build clean modular React components, smooth scroll/motion choreography, and lead capture hooks.',
-      },
-      {
-        step: '04',
-        title: 'Testing',
-        description:
-          'Verify mobile/desktop layouts, Core Web Vitals speed, form delivery, and SEO tags end-to-end.',
-      },
-      {
-        step: '05',
-        title: 'Handover',
-        description:
-          'Connect custom domain & SSL, push live to production, and deliver source repo + walkthrough.',
-      },
-    ],
-    faqs: [
-      {
-        q: 'Can you redesign my existing website without hurting our Google rankings?',
-        a: 'Yes. We preserve existing URL slugs, set up clean redirects for any changed paths, migrate metadata/OpenGraph tags, and improve mobile load speed—all of which help strengthen organic search visibility.',
-      },
-      {
-        q: 'How long does a custom website or redesign typically take?',
-        a: 'Most single-page editorial websites or multi-section business sites launch in 2 to 3 weeks from Requirement Doc approval, depending on content readiness and custom animations.',
-      },
-      {
-        q: 'Will my website work cleanly on budget Android phones and slow 4G connections?',
-        a: 'Yes. We build mobile-first with optimized images, clean bundle splitting, and adaptive motion so pages stay fast and responsive on everyday smartphones.',
-      },
-      {
-        q: 'Who handles updates once the website is live?',
-        a: 'You receive 100% ownership of the code, repository, and hosting account along with a guided handover walkthrough. You can manage updates in-house or partner with us whenever you need new sections.',
+          'Focused single-page builds engineered for ad campaigns, new launches, and local city lead generation.',
+        bullets: [
+          'Sub-second initial load so paid ad clicks do not bounce',
+          'Clear offer hierarchy answering buyer objections upfront',
+          'Instant enquiry capture wired straight to your phone or CRM',
+          'Conversion tracking and event analytics ready from day one',
+        ],
+        mockupTitle: 'Campaign Landing System',
+        mockupTag: '+3.1x Enquiries',
+        mockupRows: ['Headline & Trust Proof', '2-Field Lead Form', 'Meta & GA4 Events'],
       },
     ],
   },
@@ -128,118 +64,54 @@ export const SERVICES_DATA = [
     enquiryValue: 'Custom Software',
     tag: 'Workflow Systems',
     tagline:
-      'Tailored internal tools and business software built around your exact daily operations and workflow.',
-    heroSummary:
-      'Off-the-shelf SaaS tools force your team to change how they operate—and leave gaps filled by fragile Excel sheets. We engineer clean, role-based internal software built specifically around your staff, approvals, billing, and reporting.',
-    highlights: [
-      'Custom Scoped',
-      '100% Code & Domain Ownership',
-      'Mobile-First Engineered',
-    ],
-    techStack: ['React', 'FastAPI', 'PostgreSQL', 'Supabase', 'REST APIs'],
-    idealFor: [
+      'Internal web software built around your exact daily operations and team workflow.',
+    heroHeadline: 'Software Built Around How You Work.',
+    heroSubheadline:
+      'Stop running daily operations on scattered Excel sheets and WhatsApp threads. We build private web software tailored to your exact team workflow.',
+    previewLabel: 'ops.internal / workspace',
+    previewStat: 'Role-Based · Live Sync',
+    bands: [
       {
-        title: 'Teams Outgrowing Spreadsheets',
-        outcome:
-          'Eliminate copy-paste errors, version conflicts, and slow manual lookups with one structured searchable database.',
-      },
-      {
-        title: 'Multi-Department Operations',
-        outcome:
-          'Give reception, operations, finance, and management dedicated views with strict role permissions and audit trails.',
-      },
-      {
-        title: 'Businesses Paying for Unused SaaS',
-        outcome:
-          'Own focused internal software built around the 20% of workflows your team actually uses every single day.',
-      },
-    ],
-    deliverables: [
-      {
-        icon: 'KeyRound',
-        title: 'Custom Role-Based Access & Staff Logins',
+        heading: 'Internal Operations & Workflow Tools',
         description:
-          'Granular Admin, Manager, and Staff accounts with secure authentication so sensitive records stay protected.',
+          'Replace repetitive manual tracking with a single organized dashboard built around how your staff actually works.',
+        bullets: [
+          'Step-by-step approval flows matching your real process',
+          'Instant search and filtering across clients, jobs, and records',
+          'Clean uncluttered screens built for daily speed',
+          'Role-based permissions for staff, managers, and owners',
+        ],
+        mockupTitle: 'Operations Pipeline',
+        mockupTag: 'Daily Desk',
+        mockupRows: ['Pending Approvals (12)', 'Assigned to Desk Team', 'Completed Today (34)'],
       },
       {
-        icon: 'GitBranch',
-        title: 'Automated Workflow & Approval Pipelines',
+        heading: 'Billing, Invoicing & Report Systems',
         description:
-          'Custom status stages, multi-step sign-offs, and automated task routing matching your real-world process.',
+          'Generate accurate GST or custom invoices, payment receipts, and daily summaries in a single click.',
+        bullets: [
+          'Branded PDF invoice and receipt generation on demand',
+          'Complete client ledger and payment status history',
+          'Exportable Excel and CSV reports for accounting review',
+          'Automated totals and tax rules eliminating manual errors',
+        ],
+        mockupTitle: 'GST Billing & Ledgers',
+        mockupTag: '1-Click PDF',
+        mockupRows: ['INV-2041 · Paid (UPI)', 'INV-2042 · Pending', 'Export Monthly CSV'],
       },
       {
-        icon: 'Database',
-        title: 'Centralized Database & Search',
+        heading: 'Cloud Deployment & Team Handover',
         description:
-          'Fast relational PostgreSQL storage with instant filtering by client, date, status, invoice ID, or staff member.',
-      },
-      {
-        icon: 'FileText',
-        title: 'Automated PDF/Invoice & Report Generation',
-        description:
-          'One-click branded PDF invoices, summaries, receipts, and CSV/Excel exports generated cleanly from live records.',
-      },
-      {
-        icon: 'Webhook',
-        title: 'Third-Party API & WhatsApp Integrations',
-        description:
-          'Seamless sync with WhatsApp alerts, payment gateways, email triggers, or existing accounting APIs.',
-      },
-      {
-        icon: 'CloudCheck',
-        title: 'Cloud Hosting & Automated Backups',
-        description:
-          'Reliable cloud deployment with scheduled daily database backups, SSL security, and uptime monitoring.',
-      },
-    ],
-    process: [
-      {
-        step: '01',
-        title: 'Requirement Doc',
-        description:
-          'Audit current spreadsheets/SOPs and lock exact user roles, database fields, and automation rules.',
-      },
-      {
-        step: '02',
-        title: 'Wireframe / UI Approval',
-        description:
-          'Review clean table layouts, operator forms, and dashboard screens with your staff before coding.',
-      },
-      {
-        step: '03',
-        title: 'Development',
-        description:
-          'Engineer frontend modules, backend business logic, role security, PDF outputs, and API integrations.',
-      },
-      {
-        step: '04',
-        title: 'Testing',
-        description:
-          'Stress-test role permissions, edge-case inputs, calculations, exports, and real sample data migrations.',
-      },
-      {
-        step: '05',
-        title: 'Handover',
-        description:
-          'Deploy to production, train your staff live, and hand over full repository and infrastructure access.',
-      },
-    ],
-    faqs: [
-      {
-        q: 'How is our business and customer data kept secure?',
-        a: 'We enforce encrypted HTTPS transport, row-level database access controls, hashed credentials, and automated cloud backups inside your own dedicated cloud workspace.',
-      },
-      {
-        q: 'Can we set different permissions for front-desk staff vs. owners?',
-        a: 'Yes. We design clean role-based permissions so front-desk staff only see operational actions while founders/managers control billing, exports, and analytics.',
-      },
-      {
-        q: 'Can you migrate our existing Excel or Google Sheets records?',
-        a: 'Yes. During development and testing we clean, validate, and import your existing CSV/Excel data so your team starts with complete historical context on day one.',
-      },
-      {
-        q: 'Can we add new modules or reports later as our business grows?',
-        a: 'Yes. Because the database schema and API layer are built cleanly without spaghetti dependencies, adding new reports or workflows later is straightforward.',
+          'Private cloud hosting with automated daily backups, smooth onboarding, and complete ownership transfer.',
+        bullets: [
+          'Secure browser access across office desktops, laptops, and phones',
+          'Clean import of your historical Excel and spreadsheet records',
+          'Hands-on walkthrough and training for your office staff',
+          'Full Git repository, database, and cloud account ownership',
+        ],
+        mockupTitle: 'Cloud & Backup Status',
+        mockupTag: '100% Owned',
+        mockupRows: ['Daily Snapshot Verified', 'Excel Import Complete', 'Team Walkthrough Done'],
       },
     ],
   },
@@ -250,118 +122,54 @@ export const SERVICES_DATA = [
     enquiryValue: 'Web & Mobile Applications',
     tag: 'Cross-Platform',
     tagline:
-      'Smooth, cross-platform web and mobile applications engineered for speed, reliability, and everyday usability.',
-    heroSummary:
-      'Whether your users log in from a desktop browser, an Android phone, or an iPhone, we craft responsive web apps and mobile applications with native-feeling speed, reliable offline resilience, and clean UX.',
-    highlights: [
-      'Custom Scoped',
-      '100% Code & Domain Ownership',
-      'Mobile-First Engineered',
-    ],
-    techStack: ['React Native', 'Jetpack Compose', 'React', 'PWA', 'Supabase'],
-    idealFor: [
+      'Fast cross-platform web and mobile apps built for everyday usability and reliability.',
+    heroHeadline: 'Fast Apps Built for Everyday Users.',
+    heroSubheadline:
+      'We design and engineer reliable web and mobile applications that stay smooth on everyday smartphones and scale cleanly as your users grow.',
+    previewLabel: 'app.mobile / release',
+    previewStat: 'iOS · Android · Web',
+    bands: [
       {
-        title: 'Service & Consumer Platforms',
-        outcome:
-          'Put effortless bookings, order tracking, and account self-service directly in your customers’ pockets.',
-      },
-      {
-        title: 'Field Teams & On-Site Staff',
-        outcome:
-          'Equip field operators with fast mobile checklists, status updates, and reliable syncing on mobile networks.',
-      },
-      {
-        title: 'Member Portals & Communities',
-        outcome:
-          'Unify profiles, content feeds, notifications, and payments inside one clean cross-platform application.',
-      },
-    ],
-    deliverables: [
-      {
-        icon: 'TabletSmartphone',
-        title: 'Cross-Platform Android, iOS & PWA Support',
+        heading: 'Cross-Platform Mobile & Web Apps',
         description:
-          'Consistent native/cross-platform mobile experiences paired with responsive web access from a unified backend.',
+          'Reach customers smoothly across Android, iOS, and desktop browsers from one unified product experience.',
+        bullets: [
+          'Responsive thumb-friendly interfaces across phones and tablets',
+          'Smooth load times and resilient handling on slower 4G networks',
+          'Clear bottom navigation and focused task flows',
+          'Reliable offline state caching for uninterrupted sessions',
+        ],
+        mockupTitle: 'Mobile & Web Client',
+        mockupTag: '60fps UX',
+        mockupRows: ['Home Feed & Quick Actions', 'Saved Offline Requests', 'Mobile Checkout Flow'],
       },
       {
-        icon: 'Sparkles',
-        title: 'Fast Intuitive User Interface',
+        heading: 'Accounts, Payments & Real-Time Alerts',
         description:
-          'Ergonomic navigation, clear tap targets, smooth screen transitions, and uncluttered mobile-first screens.',
+          'Everything required to run a live customer-facing app or service marketplace reliably every day.',
+        bullets: [
+          'OTP phone and email authentication with persistent sessions',
+          'UPI and card payment integration via Razorpay or Stripe',
+          'Automated push notifications and WhatsApp status updates',
+          'Clean customer profiles, order tracking, and saved preferences',
+        ],
+        mockupTitle: 'Auth & Payments Core',
+        mockupTag: 'Live Hooks',
+        mockupRows: ['Phone OTP Verified', 'UPI Payment Captured', 'Push Alert Dispatched'],
       },
       {
-        icon: 'BellRing',
-        title: 'Push Notifications & Real-Time Alerts',
+        heading: 'Founder Control Panel & Store Launch',
         description:
-          'Timely in-app status updates, push alerts, and real-time sync across user and admin sessions.',
-      },
-      {
-        icon: 'UserCheck',
-        title: 'Secure Authentication & User Profiles',
-        description:
-          'OTP, email, or OAuth sign-in flows with encrypted session tokens and customizable customer profile dashboards.',
-      },
-      {
-        icon: 'CreditCard',
-        title: 'Payment Gateway & API Integration',
-        description:
-          'Integrated UPI/card checkouts (Razorpay/Stripe), webhooks, maps, and media uploads with full verification.',
-      },
-      {
-        icon: 'Rocket',
-        title: 'Store/Cloud Deployment & Post-Launch Support',
-        description:
-          'Guided Play Store / App Store / cloud web deployment with crash monitoring and post-launch stabilization.',
-      },
-    ],
-    process: [
-      {
-        step: '01',
-        title: 'Requirement Doc',
-        description:
-          'Define core user journeys, target platforms (Web/Android/iOS), notifications, and API integrations.',
-      },
-      {
-        step: '02',
-        title: 'Wireframe / UI Approval',
-        description:
-          'Walk through interactive mobile/web screen flows and navigation ergonomics for early sign-off.',
-      },
-      {
-        step: '03',
-        title: 'Development',
-        description:
-          'Build responsive app screens, state management, auth flows, notifications, and cloud APIs.',
-      },
-      {
-        step: '04',
-        title: 'Testing',
-        description:
-          'Test across physical Android/iOS screen sizes, slow 3G/4G networks, payment callbacks, and edge cases.',
-      },
-      {
-        step: '05',
-        title: 'Handover',
-        description:
-          'Publish store builds / web production release and transfer signing keys, repos, and docs.',
-      },
-    ],
-    faqs: [
-      {
-        q: 'Do you build for both Android and iOS, or web as well?',
-        a: 'Yes. Depending on your goals, we build cross-platform React Native apps for Android & iOS, native Jetpack Compose Android apps, or progressive web applications synced to one backend.',
-      },
-      {
-        q: 'How does the app handle poor mobile network or brief offline drops?',
-        a: 'We implement optimistic UI states, cached local reads, retry queues, and clear connection states so users never lose form entries on spotty cellular connections.',
-      },
-      {
-        q: 'Can you integrate push notifications and WhatsApp status updates?',
-        a: 'Yes. We wire Firebase Cloud Messaging push alerts alongside automated WhatsApp or email notifications for high-priority events.',
-      },
-      {
-        q: 'Do you help with Google Play Store / Apple App Store publishing and maintenance?',
-        a: 'Yes. We prepare store screenshots, privacy declarations, signed release bundles, and guide the submission review through approval.',
+          'Manage every user, listing, and update from a private web dashboard backed by smooth store publishing.',
+        bullets: [
+          'Real-time user activity logs and order management controls',
+          'Instant content, banner, and pricing rules editing',
+          'Guided Play Store, App Store, and cloud production launch',
+          'Complete source code, keys, and store account ownership',
+        ],
+        mockupTitle: 'Admin & Release Console',
+        mockupTag: 'Store Ready',
+        mockupRows: ['Active Users Synced', 'Play Store v1.0 Live', 'Crash-Free 99.9%'],
       },
     ],
   },
@@ -372,118 +180,54 @@ export const SERVICES_DATA = [
     enquiryValue: 'Wedding Website & Digital Invite',
     tag: 'RSVP & Showcases',
     tagline:
-      'Bespoke, story-driven wedding websites and interactive digital invites crafted for unforgettable celebrations.',
-    heroSummary:
-      'Replace static PDF forwards with a timeless editorial wedding website your guests love opening. Share your story, multi-day function schedules, venue directions, dress codes, and collect clean RSVPs in one private hub.',
-    highlights: [
-      'Custom Scoped',
-      'Custom Couple Domain (.com / .in)',
-      'Instant WhatsApp Share Ready',
-    ],
-    techStack: ['React', 'GSAP', 'Motion', 'Supabase', 'Custom Domain'],
-    idealFor: [
+      'One private editorial website on your domain for schedules, venue maps, and guest RSVPs.',
+    heroHeadline: 'One Link for Every Celebration.',
+    heroSubheadline:
+      'Replace heavy PDF invites with a private editorial wedding website on your own domain—giving guests schedules, venue maps, and RSVP in one place.',
+    previewLabel: 'ananya-rohan.in / invite',
+    previewStat: 'RSVP Live · Private Pin',
+    bands: [
       {
-        title: 'Multi-Day Destination Weddings',
-        outcome:
-          'Keep out-of-town guests informed on Haldi, Mehendi, Sangeet, and Baraat timings, hotel check-ins, and travel contacts.',
-      },
-      {
-        title: 'Couples Wanting Effortless RSVPs',
-        outcome:
-          'Track exact guest headcounts, arrival dates, meal preferences, and room requirements cleanly without chasing messages.',
-      },
-      {
-        title: 'Families Sharing Memories Privately',
-        outcome:
-          'Showcase curated pre-wedding photography and post-wedding albums behind an optional family PIN.',
-      },
-    ],
-    deliverables: [
-      {
-        icon: 'HeartHandshake',
-        title: 'Custom Editorial Story & Couple Timeline',
+        heading: 'Custom Domain & Couple Story',
         description:
-          'Bespoke typography, crest/monogram styling, and an animated story timeline reflecting your aesthetic.',
+          'A dedicated wedding website on a personal domain like yournames.in styled thoughtfully around your celebration.',
+        bullets: [
+          'Refined editorial typography and custom monogram styling',
+          'Clean couple timeline and family welcome note',
+          'Custom WhatsApp link preview image and title when shared',
+          'Mobile-friendly reading designed for elders and guests',
+        ],
+        mockupTitle: 'Couple Story & Crest',
+        mockupTag: 'Custom Domain',
+        mockupRows: ['01 · How We Met', '02 · The Engagement', 'WhatsApp Invite Card Ready'],
       },
       {
-        icon: 'MapPinned',
-        title: 'Multi-Event Itinerary with Venue Maps',
+        heading: 'Multi-Event Schedule & Venue Maps',
         description:
-          'Clear event cards for every ceremony with dates, timings, dress code notes, and 1-tap Google Maps directions.',
+          'Keep local and outstation guests clear on every ceremony timing, dress code, and hotel route without endless calls.',
+        bullets: [
+          'Structured timelines for Mehendi, Haldi, Sangeet, and Wedding',
+          'Clear attire hints and venue arrival instructions',
+          'One-tap Google Maps directions for every venue',
+          'Travel desk and hotel check-in details for outstation family',
+        ],
+        mockupTitle: '3-Day Event Itinerary',
+        mockupTag: 'Live Maps',
+        mockupRows: ['Day 01 · Haldi & Mehendi', 'Day 02 · Sangeet Night', 'Day 03 · Phere & Reception'],
       },
       {
-        icon: 'ClipboardList',
-        title: 'Smart Guest RSVP & Meal/Stay Tracker',
+        heading: 'Smart Guest RSVP & Photo Gallery',
         description:
-          'Interactive RSVP form capturing guest count per function, dietary/meal notes, and airport/hotel details.',
-      },
-      {
-        icon: 'Images',
-        title: 'Curated Pre-Wedding & Ceremony Photo Gallery',
-        description:
-          'Fast, crisp masonry or editorial carousel showcasing your engagement and pre-wedding portraits.',
-      },
-      {
-        icon: 'Lock',
-        title: 'Password-Protected Private Family Access',
-        description:
-          'Optional invite code or passkey gate so ceremony venues and family photos stay strictly invite-only.',
-      },
-      {
-        icon: 'Share2',
-        title: 'Custom Domain Name & WhatsApp Share Card',
-        description:
-          'Dedicated couple domain (couple-name.com / .in) with custom OpenGraph WhatsApp preview crest & message.',
-      },
-    ],
-    process: [
-      {
-        step: '01',
-        title: 'Requirement Doc',
-        description:
-          'Collect event dates, venue links, colour theme, couple story copy, and RSVP fields needed.',
-      },
-      {
-        step: '02',
-        title: 'Wireframe / UI Approval',
-        description:
-          'Preview bespoke crest/typography direction, itinerary card styling, and photo framing.',
-      },
-      {
-        step: '03',
-        title: 'Development',
-        description:
-          'Craft animated reveal transitions, map embeds, RSVP database syncing, and WhatsApp share metadata.',
-      },
-      {
-        step: '04',
-        title: 'Testing',
-        description:
-          'Test WhatsApp link previews, mobile speed for family elders, and RSVP CSV/sheet syncing.',
-      },
-      {
-        step: '05',
-        title: 'Handover',
-        description:
-          'Launch on your custom couple domain and share live RSVP sheet access with you and your planner.',
-      },
-    ],
-    faqs: [
-      {
-        q: 'How fast can our wedding website go live?',
-        a: 'Once your event details and photos are ready, most bespoke wedding websites go live in 7 to 12 days—leaving plenty of time before invites go out.',
-      },
-      {
-        q: 'How does sharing on WhatsApp work?',
-        a: 'We configure custom OpenGraph preview artwork and titles so pasting your website URL into WhatsApp generates an elegant bespoke invitation card.',
-      },
-      {
-        q: 'Can we export RSVPs for our wedding planner or hospitality team?',
-        a: 'Yes. Every RSVP is saved neatly to a live dashboard where you or your planner can filter by event and export to Excel/CSV anytime.',
-      },
-      {
-        q: 'Can we keep the website online as a keepsake after the wedding?',
-        a: 'Yes. After the celebrations, we can swap in your wedding photography album so the domain remains a permanent digital keepsake.',
+          'Collect confirmed headcounts automatically before catering deadlines and share pre-wedding memories privately.',
+        bullets: [
+          'Per-function RSVP counts with meal and room notes',
+          'Optional family PIN or password gate for full privacy',
+          'Clean Excel/CSV RSVP export for your hospitality planner',
+          'Pre-wedding showcase ready for official wedding albums later',
+        ],
+        mockupTitle: 'Guest RSVP & Gallery',
+        mockupTag: 'Export Ready',
+        mockupRows: ['214 Guests Confirmed', 'Airport Pickup List', 'Private Family Gallery'],
       },
     ],
   },
@@ -494,118 +238,54 @@ export const SERVICES_DATA = [
     enquiryValue: 'Custom Booking & Management Dashboard',
     tag: 'Admin & Scheduling',
     tagline:
-      'Automated appointment, table, room, or slot booking systems paired with a clean admin control panel.',
-    heroSummary:
-      'Stop losing leads to missed phone calls, manual calendar juggling, or 20% third-party commission fees. We build real-time booking engines tailored to your exact time slots, staff, rooms, or tables—paired with a simple daily admin dashboard.',
-    highlights: [
-      'Zero Booking Commissions',
-      'Automated WhatsApp Alerts',
-      'Real-Time Slot Control',
-    ],
-    techStack: ['React', 'Supabase', 'FastAPI', 'PostgreSQL', 'WhatsApp API'],
-    idealFor: [
+      'Direct appointment, room, and table booking systems paired with a clean front-desk panel.',
+    heroHeadline: 'Direct Bookings. Zero Commissions.',
+    heroSubheadline:
+      'Stop losing patients and guests to missed calls or paying heavy aggregator fees. Take direct reservations on your site with a simple front-desk dashboard.',
+    previewLabel: 'bookings / reception-desk',
+    previewStat: '0% Commission · Auto Sync',
+    bands: [
       {
-        title: 'Private Clinics & Doctors',
-        outcome:
-          'Let patients pick consultation slots online, cut reception call overload, and reduce no-shows with automated reminders.',
-      },
-      {
-        title: 'Hotels, Resorts & Fine Dining',
-        outcome:
-          'Capture commission-free direct room stays and table reservations straight from your website.',
-      },
-      {
-        title: 'Salons, Studios & Coaching Academies',
-        outcome:
-          'Manage multi-specialist schedules, walk-ins, blocked holiday hours, and returning client history in one view.',
-      },
-    ],
-    deliverables: [
-      {
-        icon: 'CalendarCheck',
-        title: 'Real-Time Slot, Room & Table Availability Calendar',
+        heading: 'Live Slot, Room & Table Booking Flow',
         description:
-          'Conflict-free booking availability that automatically hides booked slots, buffers prep gaps, and enforces working hours.',
+          'Let patients, diners, or travellers check real availability and lock their booking in under a minute.',
+        bullets: [
+          'Real-time calendar sync blocking booked hours automatically',
+          'Database-level protection against double-bookings',
+          'Fast 3-tap booking experience tailored for mobile browsers',
+          'Flexible rules for buffers, holidays, and staff availability',
+        ],
+        mockupTitle: 'Live Availability Slots',
+        mockupTag: 'No Overlaps',
+        mockupRows: ['10:30 AM · Available', '11:00 AM · Booked', '11:30 AM · Available'],
       },
       {
-        icon: 'BellRing',
-        title: 'Instant WhatsApp & Email Booking Confirmations',
+        heading: 'Front-Desk & Staff Control Panel',
         description:
-          'Immediate confirmation messages sent to both the customer and your reception/operations desk.',
+          'A straightforward daily schedule built specifically for receptionists, doctors, and hospitality managers.',
+        bullets: [
+          'One-click confirm, reschedule, or slot cancel actions',
+          'Fast phone and walk-in booking entry from the reception desk',
+          'Clear today, week, and specialist/room occupancy views',
+          'Private customer visit history and staff preparation notes',
+        ],
+        mockupTitle: 'Reception Daily Board',
+        mockupTag: 'Walk-In + Online',
+        mockupRows: ['09:45 AM · Dr. Room 1', '10:15 AM · Walk-In Logged', 'Block Lunch Break 1–2 PM'],
       },
       {
-        icon: 'BadgeCheck',
-        title: 'Zero-Commission Direct Customer Bookings',
+        heading: 'Automated WhatsApp Confirmations & Reminders',
         description:
-          'Own 100% of every booking and customer relationship without paying per-booking marketplace cuts.',
-      },
-      {
-        icon: 'LayoutDashboard',
-        title: 'Staff & Admin Control Dashboard',
-        description:
-          'Clean today/week/month schedule board to confirm, reschedule, block dates, or add walk-in bookings in seconds.',
-      },
-      {
-        icon: 'RefreshCw',
-        title: 'Automated Reminder & Reschedule Flows',
-        description:
-          'Scheduled pre-visit reminders and simple one-click reschedule options that sharply cut missed appointments.',
-      },
-      {
-        icon: 'BarChart3',
-        title: 'Daily Analytics & Customer History Logs',
-        description:
-          'Track booking volume, peak hours, repeat visitors, and service demand from an uncluttered owner overview.',
-      },
-    ],
-    process: [
-      {
-        step: '01',
-        title: 'Requirement Doc',
-        description:
-          'Map exact slot durations, practitioner/room capacities, holidays, buffers, and notification triggers.',
-      },
-      {
-        step: '02',
-        title: 'Wireframe / UI Approval',
-        description:
-          'Approve both the customer-facing 3-tap booking flow and the staff daily schedule dashboard.',
-      },
-      {
-        step: '03',
-        title: 'Development',
-        description:
-          'Engineer atomic booking locks, admin controls, WhatsApp/email hooks, and optional advance payment support.',
-      },
-      {
-        step: '04',
-        title: 'Testing',
-        description:
-          'Simulate concurrent bookings, time-zone boundaries, walk-in overrides, and reschedule alerts.',
-      },
-      {
-        step: '05',
-        title: 'Handover',
-        description:
-          'Deploy live on your domain and train reception/staff with real test bookings before opening to customers.',
-      },
-    ],
-    faqs: [
-      {
-        q: 'How do you prevent double-bookings if two customers pick the same slot?',
-        a: 'Every slot reservation uses transactional database-level validation so once a slot or room is claimed, concurrent attempts immediately receive updated availability.',
-      },
-      {
-        q: 'Can patients or guests receive automated WhatsApp confirmations and reminders?',
-        a: 'Yes. We wire automated WhatsApp and email confirmations on booking creation plus timely pre-appointment reminders.',
-      },
-      {
-        q: 'Can our reception desk still add phone or walk-in bookings manually?',
-        a: 'Yes. Your admin dashboard includes a quick "Add Walk-In / Phone Booking" action that immediately blocks that slot online.',
-      },
-      {
-        q: 'Is it easy for non-technical clinic or hotel staff to use daily?',
-        a: 'Yes. We strip away clutter so staff see today’s schedule, status badges, and search right on screen—and we include a live team training session at handover.',
+          'Dramatically reduce missed appointments and empty tables without asking your staff to make reminder calls.',
+        bullets: [
+          'Instant booking confirmation sent straight to WhatsApp & email',
+          'Automated pre-visit reminder alerts with venue pin link',
+          'Clean one-tap reschedule request flow for customers',
+          'Complete returning patient and guest database you own',
+        ],
+        mockupTitle: 'Automated Alert Queue',
+        mockupTag: '-65% No-Shows',
+        mockupRows: ['Receipt Sent · 10:02 AM', 'Reminder Queued · -24h', 'Location Map Attached'],
       },
     ],
   },
@@ -616,118 +296,54 @@ export const SERVICES_DATA = [
     enquiryValue: 'Startup MVP Software',
     tag: 'Launch-Ready Speed',
     tagline:
-      'Launch-ready minimum viable products built fast so founders can validate, pitch investors, and onboard early users.',
-    heroSummary:
-      'Great startup ideas stall when agencies spend 6 months building bloated features before a single real user touches the product. We help founders scope strictly, ship a reliable V1 in weeks, and own clean scalable code from day one.',
-    highlights: [
-      'Weekly Live Demos',
-      '100% IP & Code Ownership',
-      'Built to Scale to V2',
-    ],
-    techStack: ['React', 'FastAPI', 'PostgreSQL', 'Supabase', 'Stripe / Razorpay'],
-    idealFor: [
+      'Working first-version software products shipped fast for early users and investor demos.',
+    heroHeadline: 'From Idea to Live Product, Fast.',
+    heroSubheadline:
+      'When validating a new startup, spending six months over-engineering is a risk. We scope, design, and ship a working first version ready for real users and investors.',
+    previewLabel: 'mvp.launch / production',
+    previewStat: '3–5 Wks · Full IP',
+    bands: [
       {
-        title: 'Pre-Seed & Seed Founders',
-        outcome:
-          'Replace static Figma pitch decks with a working live product investors and early customers can actually use.',
-      },
-      {
-        title: 'Non-Technical Domain Experts',
-        outcome:
-          'Partner with an experienced engineering team that translates your industry insight into crisp architecture without agency bloat.',
-      },
-      {
-        title: 'Teams Validating New Verticals',
-        outcome:
-          'Test real market demand, pricing, and onboarding funnels rapidly before committing massive capital.',
-      },
-    ],
-    deliverables: [
-      {
-        icon: 'Compass',
-        title: 'Core Feature Prioritization & Product Blueprint',
+        heading: 'Focused Feature Scoping & UI Design',
         description:
-          'Focused V1 scope trimming away non-essentials so your launch hits market fast with maximum core value.',
+          'Cut out unnecessary bloat and build only the core product loop that proves real user demand.',
+        bullets: [
+          'Strict prioritization around your primary user action',
+          'Clean investor-ready product screens reviewed upfront',
+          'Rapid UI prototype walkthrough before backend build starts',
+          'Weekly milestone demos you can test on your own phone',
+        ],
+        mockupTitle: 'MVP V1 Scope Lock',
+        mockupTag: 'No Bloat',
+        mockupRows: ['Core Auth & Onboarding', 'Primary Action Loop', 'V2 Backlog Separated'],
       },
       {
-        icon: 'Layers',
-        title: 'Interactive UI Prototype for User Testing',
+        heading: 'Full-Stack Working Product Build',
         description:
-          'Clean, modern product screens validated early with target users before heavy backend engineering begins.',
+          'A real functioning web or mobile software product—not a fragile no-code prototype you have to throw away later.',
+        bullets: [
+          'Clean modular frontend and structured backend REST APIs',
+          'User authentication, workspaces, and role permissions',
+          'Scalable PostgreSQL database engineered for V2 growth',
+          'Integrated Stripe/Razorpay subscriptions and email hooks',
+        ],
+        mockupTitle: 'Production Full-Stack Core',
+        mockupTag: 'Real Code',
+        mockupRows: ['React + Tailwind Client', 'FastAPI + Auth Layer', 'PostgreSQL Live Schema'],
       },
       {
-        icon: 'Cpu',
-        title: 'Scalable Full-Stack MVP Architecture',
+        heading: 'Analytics, Launch & 100% IP Ownership',
         description:
-          'Clean, documented React + FastAPI/PostgreSQL architecture engineered to extend into V2 without a rewrite.',
-      },
-      {
-        icon: 'Users',
-        title: 'User Onboarding, Auth & Admin Panel',
-        description:
-          'Complete signup/login, user workspace, billing hooks, and founder admin dashboard to monitor active accounts.',
-      },
-      {
-        icon: 'LineChart',
-        title: 'Analytics & Feedback Capture Setup',
-        description:
-          'Event tracking, funnel visibility, and inline user feedback loops to measure real activation and retention.',
-      },
-      {
-        icon: 'Shield',
-        title: 'Investor-Ready Live Deployment & Full IP Ownership',
-        description:
-          'Production hosting, CI setup, environment docs, and 100% intellectual property and source repo transfer.',
-      },
-    ],
-    process: [
-      {
-        step: '01',
-        title: 'Requirement Doc',
-        description:
-          'Cut scope ruthlessly down to the must-have V1 user loop, data models, and launch milestone.',
-      },
-      {
-        step: '02',
-        title: 'Wireframe / UI Approval',
-        description:
-          'Review interactive core product flows and founder admin screens so UX feels crisp before build.',
-      },
-      {
-        step: '03',
-        title: 'Development',
-        description:
-          'Ship weekly staging milestones covering auth, core workflow engine, payments, and admin views.',
-      },
-      {
-        step: '04',
-        title: 'Testing',
-        description:
-          'Verify onboarding, security rules, mobile responsiveness, API performance, and analytics events.',
-      },
-      {
-        step: '05',
-        title: 'Handover',
-        description:
-          'Launch live for beta users & investor demos with full Git repo, docs, and clean V2 roadmap.',
-      },
-    ],
-    faqs: [
-      {
-        q: 'How fast can we launch an MVP with SCALE?',
-        a: 'Focused V1 MVPs typically go live in 3 to 5 weeks from Requirement Doc sign-off, with clickable staging demos shared every week.',
-      },
-      {
-        q: 'Do we keep 100% ownership of the source code and IP?',
-        a: 'Yes, always. Everything we build lives cleanly in your GitHub/cloud organization with zero proprietary lock-in.',
-      },
-      {
-        q: 'Will we have to rebuild from scratch when we raise or scale to V2?',
-        a: 'No. We avoid no-code dead ends and write modular React, API, and PostgreSQL code designed to scale smoothly into V2 and in-house hires.',
-      },
-      {
-        q: 'How do communication and progress tracking work during the build?',
-        a: 'You get weekly live demo check-ins, shared staging URLs you can test on your own phone anytime, and direct WhatsApp/call access to the engineering founders.',
+          'Go live rapidly, measure what early adopters actually do, and own every line of code and cloud infrastructure.',
+        bullets: [
+          'Founder admin panel to manage signups and key metrics',
+          'Clean event and funnel tracking ready from launch day',
+          'Deployed directly onto your own cloud and GitHub accounts',
+          'Complete intellectual property and source handover',
+        ],
+        mockupTitle: 'Founder Launch Console',
+        mockupTag: '100% IP',
+        mockupRows: ['Early Adopters Onboarded', 'Conversion Funnel Active', 'Git Repo Transferred'],
       },
     ],
   },
