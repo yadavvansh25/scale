@@ -368,7 +368,7 @@ export default function CardDeal({
         <div
           ref={gridRef}
           className={cn(
-            'relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-4 sm:gap-6 [transform-style:preserve-3d]',
+            'relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-3 sm:gap-6 [transform-style:preserve-3d]',
             columns === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 md:grid-cols-3'
           )}
         >
@@ -378,7 +378,7 @@ export default function CardDeal({
             return (
               <div
                 key={idx}
-                className="relative w-full max-h-[19svh] sm:max-h-[34svh] [transform-style:preserve-3d]"
+                className="relative w-full max-h-[20svh] sm:max-h-[34svh] [transform-style:preserve-3d]"
                 style={{
                   aspectRatio: `${1 / aspect}`,
                 }}

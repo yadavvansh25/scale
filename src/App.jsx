@@ -61,6 +61,9 @@ function ScaleStudio() {
       }
     }
 
+    // Ignore mobile address-bar resize jumps and keep ScrollTrigger calibrated
+    ScrollTrigger.config({ ignoreMobileResize: true })
+
     // Tuned buttery-smooth Lenis momentum synced directly with GSAP ScrollTrigger
     const lenis = new Lenis({
       duration: 1.15,
@@ -162,8 +165,12 @@ function ScaleStudio() {
         refreshPriority: -10,
         snap: {
           snapTo: (value, st) => {
+            const isTouchOrMobile =
+              window.matchMedia('(pointer: coarse)').matches ||
+              window.innerWidth < 768
             const { maxScroll, snapPoints, blockedRanges } = snapState
             if (
+              isTouchOrMobile ||
               programmaticScrollRef.current ||
               maxScroll <= 0 ||
               snapPoints.length === 0

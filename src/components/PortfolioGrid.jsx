@@ -65,14 +65,14 @@ function ProjectPreviewModal({ project, onClose }) {
         }
         transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-3xl rounded-2xl bg-white border border-[#E5DFD3] shadow-2xl overflow-hidden my-auto"
+        className="relative w-[94vw] max-w-3xl max-h-[88svh] overflow-y-auto rounded-2xl bg-white border border-[#E5DFD3] shadow-2xl my-auto"
       >
         <button
           ref={closeBtnRef}
           type="button"
           onClick={onClose}
           aria-label="Close project preview"
-          className="cursor-pointer absolute top-4 right-4 z-20 h-9 w-9 rounded-lg bg-white/95 border border-[#E5DFD3] text-[#1B3A63] hover:bg-[#1B3A63] hover:text-white flex items-center justify-center transition-colors shadow-sm"
+          className="cursor-pointer absolute top-3 right-3 sm:top-4 sm:right-4 z-20 h-11 w-11 rounded-lg bg-white/95 border border-[#E5DFD3] text-[#1B3A63] hover:bg-[#1B3A63] hover:text-white flex items-center justify-center transition-colors shadow-sm"
         >
           <X className="w-4 h-4" aria-hidden="true" />
         </button>
@@ -80,7 +80,7 @@ function ProjectPreviewModal({ project, onClose }) {
         {/* Top: Full High-Res 16:9 Landscape Studio Cover */}
         <div
           style={{ backgroundColor: project.cardBg }}
-          className="p-4 sm:p-6 border-b border-[#E5DFD3]"
+          className="p-3.5 sm:p-6 border-b border-[#E5DFD3]"
         >
           <div className="w-full aspect-video rounded-xl overflow-hidden shadow-xl">
             <img
@@ -92,7 +92,7 @@ function ProjectPreviewModal({ project, onClose }) {
         </div>
 
         {/* Bottom: Project Details, Motion Style, Metrics, Stack & CTA */}
-        <div className="p-6 sm:p-8 flex flex-col justify-between space-y-6">
+        <div className="p-5 sm:p-8 flex flex-col justify-between space-y-5 sm:space-y-6">
           <div className="space-y-5">
             <div>
               <span className="inline-block bg-[#1B3A63]/8 text-[#1B3A63] px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider">
@@ -163,8 +163,8 @@ function ProjectPreviewModal({ project, onClose }) {
           </div>
 
           {/* Action CTA */}
-          <div className="pt-4 border-t border-[#E5DFD3] flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-3">
+          <div className="pt-4 border-t border-[#E5DFD3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full sm:w-auto">
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
@@ -173,7 +173,7 @@ function ProjectPreviewModal({ project, onClose }) {
                   onPointerDown={(e) => e.stopPropagation()}
                   onMouseDown={(e) => e.stopPropagation()}
                   onClick={(e) => e.stopPropagation()}
-                  className="pointer-events-auto relative z-50 cursor-pointer group inline-flex items-center gap-2 bg-[#1B3A63] hover:bg-[#B8252A] text-white px-5 py-3 rounded-full text-sm font-semibold transition-colors shadow-sm"
+                  className="pointer-events-auto relative z-50 cursor-pointer group min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#1B3A63] hover:bg-[#B8252A] text-white px-5 py-3 rounded-full text-sm font-semibold transition-colors shadow-sm"
                 >
                   <span>Visit Live Website</span>
                   <ArrowUpRight
@@ -187,7 +187,7 @@ function ProjectPreviewModal({ project, onClose }) {
                 href={whatsAppHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 border border-[#1B3A63] text-[#1B3A63] hover:bg-[#1B3A63] hover:text-white px-5 py-3 rounded-full text-sm font-semibold transition-colors"
+                className="group min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-[#1B3A63] text-[#1B3A63] hover:bg-[#1B3A63] hover:text-white px-5 py-3 rounded-full text-sm font-semibold transition-colors"
               >
                 <span>Build Something Similar</span>
                 <ArrowRight
@@ -200,7 +200,7 @@ function ProjectPreviewModal({ project, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              className="cursor-pointer px-4 py-2.5 rounded-full border border-[#E5DFD3] text-sm font-semibold text-[#475569] hover:text-[#1B3A63] hover:bg-[#FAF8F5] transition-colors"
+              className="cursor-pointer min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-[#E5DFD3] text-sm font-semibold text-[#475569] hover:text-[#1B3A63] hover:bg-[#FAF8F5] transition-colors"
             >
               Close
             </button>
@@ -374,7 +374,7 @@ export default function PortfolioGrid({ onScrollTo }) {
       data-no-drag="true"
       onPointerDown={(e) => e.stopPropagation()}
       onMouseDown={(e) => e.stopPropagation()}
-      className="pointer-events-auto relative z-50 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      className="pointer-events-auto relative z-50 w-full flex flex-col lg:flex-row lg:items-center justify-between gap-4"
     >
       <div className="min-w-0 space-y-1.5">
         <RevealText
@@ -410,7 +410,7 @@ export default function PortfolioGrid({ onScrollTo }) {
       </div>
 
       {/* Controls Cleanly Aligned on Right */}
-      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0 pointer-events-auto relative z-50">
+      <div className="flex flex-wrap items-center gap-2 shrink-0 pointer-events-auto relative z-50 w-full lg:w-auto">
         <button
           type="button"
           onPointerDown={(e) => e.stopPropagation()}
@@ -419,9 +419,9 @@ export default function PortfolioGrid({ onScrollTo }) {
             handlePrev()
           }}
           aria-label="Previous project card"
-          className="cursor-pointer inline-flex items-center justify-center p-2 rounded-full border border-[#D99B38]/45 bg-[#FCF9F4] hover:border-[#3E2212] text-[#3E2212] transition-colors"
+          className="cursor-pointer inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2.5 rounded-full border border-[#D99B38]/45 bg-[#FCF9F4] hover:border-[#3E2212] text-[#3E2212] transition-colors"
         >
-          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
         </button>
 
         <button
@@ -432,9 +432,9 @@ export default function PortfolioGrid({ onScrollTo }) {
             handleNext()
           }}
           aria-label="Next project card"
-          className="cursor-pointer inline-flex items-center justify-center p-2 rounded-full border border-[#D99B38]/45 bg-[#FCF9F4] hover:border-[#3E2212] text-[#3E2212] transition-colors"
+          className="cursor-pointer inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2.5 rounded-full border border-[#D99B38]/45 bg-[#FCF9F4] hover:border-[#3E2212] text-[#3E2212] transition-colors"
         >
-          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </button>
 
         <button
@@ -445,7 +445,7 @@ export default function PortfolioGrid({ onScrollTo }) {
             e.stopPropagation()
             handleInspectActive()
           }}
-          className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#D99B38]/45 bg-[#FCF9F4] hover:border-[#3E2212] text-[#3E2212] text-xs font-semibold transition-colors"
+          className="cursor-pointer min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full border border-[#D99B38]/45 bg-[#FCF9F4] hover:border-[#3E2212] text-[#3E2212] text-xs font-semibold transition-colors"
         >
           <Eye className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Inspect Project</span>
@@ -459,7 +459,7 @@ export default function PortfolioGrid({ onScrollTo }) {
             onPointerDown={(e) => e.stopPropagation()}
             onMouseDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
-            className="pointer-events-auto relative z-50 cursor-pointer bg-[#1B3A63] text-white hover:bg-[#B8252A] transition rounded-full px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs"
+            className="pointer-events-auto relative z-50 cursor-pointer flex-1 sm:flex-initial min-h-[44px] bg-[#1B3A63] text-white hover:bg-[#B8252A] transition rounded-full px-4 py-2 text-xs font-semibold inline-flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap"
           >
             <span>Visit Website</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -476,13 +476,13 @@ export default function PortfolioGrid({ onScrollTo }) {
           title="Scroll to next section"
           aria-label="Continue to next section"
           className={cn(
-            'cursor-pointer inline-flex items-center justify-center p-2 rounded-full text-xs font-semibold transition-colors',
+            'cursor-pointer inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2.5 rounded-full text-xs font-semibold transition-colors',
             isNearEnd
               ? 'bg-[#F2B705]/30 text-[#3E2212] border border-[#F2B705]/60'
               : 'text-[#4A2C1D]/75 hover:text-[#3E2212] hover:bg-[#F4E9D6]/70'
           )}
         >
-          <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+          <ArrowDown className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
     </div>
@@ -520,7 +520,7 @@ export default function PortfolioGrid({ onScrollTo }) {
                 label="PROJECTS"
                 reverse={false}
                 staggerDuration={0.03}
-                className="font-['Cinzel','Cormorant_Garamond',serif] font-bold uppercase text-[clamp(3.6rem,9.5vw,8.2rem)] leading-[0.92] tracking-[0.04em] text-[#3E2212]"
+                className="font-['Cinzel','Cormorant_Garamond',serif] font-bold uppercase text-[clamp(2.45rem,12.5vw,4.5rem)] lg:text-[clamp(3.6rem,9.5vw,8.2rem)] leading-[0.92] tracking-[0.04em] text-[#3E2212]"
               />
             </span>
             <span
@@ -531,7 +531,7 @@ export default function PortfolioGrid({ onScrollTo }) {
                 label="WE'VE BUILT."
                 reverse={true}
                 staggerDuration={0.03}
-                className="font-['Cinzel','Cormorant_Garamond',serif] font-bold uppercase text-[clamp(1.7rem,4.4vw,3.9rem)] leading-[1.05] tracking-[0.06em] text-[#D99B38]"
+                className="font-['Cinzel','Cormorant_Garamond',serif] font-bold uppercase text-[clamp(1.2rem,5.6vw,2.2rem)] lg:text-[clamp(1.7rem,4.4vw,3.9rem)] leading-[1.05] tracking-[0.06em] text-[#D99B38]"
               />
             </span>
           </h2>
@@ -543,7 +543,7 @@ export default function PortfolioGrid({ onScrollTo }) {
             ref={filtersWrapRef}
             role="group"
             aria-label="Filter projects by industry"
-            className="flex flex-wrap items-center justify-center gap-2.5 mt-5"
+            className="flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center overflow-x-auto sm:overflow-visible no-scrollbar w-full px-1 sm:px-0 gap-2 sm:gap-2.5 mt-5 pb-1 sm:pb-0"
           >
             {FILTER_GROUPS.map((group) => {
               const isActive = activeFilter === group
@@ -557,7 +557,7 @@ export default function PortfolioGrid({ onScrollTo }) {
                   aria-pressed={isActive}
                   onClick={() => handleSelectFilter(group)}
                   className={cn(
-                    'portfolio-filter-btn cursor-pointer px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 will-change-transform',
+                    'portfolio-filter-btn shrink-0 min-h-[40px] cursor-pointer px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 will-change-transform',
                     isActive
                       ? 'bg-[#3E2212] text-[#FAF6F0] border border-[#3E2212] shadow-[0_6px_18px_-6px_rgba(62,34,18,0.45)]'
                       : 'bg-[#FCF9F4] text-[#4A2C1D] border border-[#D99B38]/45 hover:bg-[#F4E9D6] hover:border-[#3E2212] hover:text-[#3E2212]'
@@ -581,7 +581,10 @@ export default function PortfolioGrid({ onScrollTo }) {
               {activeProject.category}
             </span>
             <span aria-hidden="true">·</span>
-            <span>Drag, scroll, click or use ← → keys</span>
+            <span className="sm:hidden">Swipe or tap arrows to explore</span>
+            <span className="hidden sm:inline">
+              Drag, scroll, click or use ← → keys
+            </span>
           </p>
         </div>
       </div>

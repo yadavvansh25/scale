@@ -170,19 +170,19 @@ export default function Navbar({ onScrollTo }) {
 
       {/* Top Announcement Bar */}
       {bannerVisible && (
-        <div className="relative bg-[#1B3A63] text-white py-2 px-10">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center">
-            <span className="bg-[#F2B705] text-[#111827] font-semibold px-2.5 py-0.5 rounded text-xs">
+        <div className="relative bg-[#1B3A63] text-white py-2 pl-3 pr-10 sm:px-10">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center">
+            <span className="bg-[#F2B705] text-[#111827] font-semibold px-2 py-0.5 rounded text-[11px] sm:text-xs">
               Limited projects
             </span>
-            <span className="text-xs sm:text-[13px] text-white/95 font-medium">
+            <span className="text-[11px] sm:text-[13px] text-white/95 font-medium leading-snug">
               We take on a limited number of projects at a time
             </span>
             <a
               href={startProjectUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-full text-xs font-semibold transition-colors"
+              className="hidden sm:inline-block bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-full text-xs font-semibold transition-colors"
             >
               Start Your Project →
             </a>
@@ -192,7 +192,7 @@ export default function Navbar({ onScrollTo }) {
             type="button"
             onClick={() => setBannerVisible(false)}
             aria-label="Dismiss announcement"
-            className="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 h-7 w-7 inline-flex items-center justify-center rounded text-white/75 hover:text-white hover:bg-white/10 transition-colors"
+            className="cursor-pointer absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 h-8 w-8 inline-flex items-center justify-center rounded text-white/75 hover:text-white hover:bg-white/10 transition-colors"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -279,16 +279,16 @@ export default function Navbar({ onScrollTo }) {
           </nav>
 
           {/* Right Rectangular CTA + Mobile Hamburger */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <a
               href={startProjectUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group hidden sm:inline-flex items-center gap-2 bg-[#1B3A63] hover:bg-[#132B4A] text-white px-5 py-2.5 rounded-md text-sm font-medium transition-all duration-200 shadow-xs"
+              className="group inline-flex items-center gap-1.5 sm:gap-2 bg-[#1B3A63] hover:bg-[#132B4A] text-white px-3 sm:px-5 min-h-[44px] sm:min-h-0 sm:py-2.5 rounded-md text-xs sm:text-sm font-semibold transition-all duration-200 shadow-xs whitespace-nowrap"
             >
               <span>Start Your Project</span>
               <ArrowRight
-                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </a>
@@ -299,7 +299,7 @@ export default function Navbar({ onScrollTo }) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-              className="cursor-pointer md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] p-2 rounded-md border border-[#1B3A63]/20 bg-white text-[#1B3A63] hover:bg-[#FAF8F5] transition-colors"
+              className="cursor-pointer md:hidden inline-flex items-center justify-center w-11 h-11 p-2 rounded-md border border-[#1B3A63]/20 bg-white text-[#1B3A63] hover:bg-[#FAF8F5] transition-colors"
             >
               {mobileOpen ? (
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -394,7 +394,7 @@ export default function Navbar({ onScrollTo }) {
             <a
               href="#work"
               onClick={(e) => handleAnchor(e, '#work')}
-              className="block px-3 py-2.5 rounded-md text-base font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8"
+              className="min-h-[44px] flex items-center px-3 py-2.5 rounded-md text-base font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8"
             >
               Our Portfolio
             </a>
@@ -404,7 +404,7 @@ export default function Navbar({ onScrollTo }) {
                 type="button"
                 onClick={() => setMobileServicesOpen((prev) => !prev)}
                 aria-expanded={mobileServicesOpen}
-                className="cursor-pointer w-full flex items-center justify-between px-3 py-2.5 rounded-md text-base font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8"
+                className="cursor-pointer w-full min-h-[44px] flex items-center justify-between px-3 py-2.5 rounded-md text-base font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8"
               >
                 <span>Our Services</span>
                 <ChevronDown
@@ -417,13 +417,13 @@ export default function Navbar({ onScrollTo }) {
               </button>
 
               {mobileServicesOpen && (
-                <div className="mt-1 ml-3 pl-3 border-l border-[#1B3A63]/20 space-y-2 py-1">
+                <div className="mt-1 ml-3 pl-3 border-l border-[#1B3A63]/20 space-y-1.5 py-1">
                   {MEGA_MENU_SERVICES.map((item) => (
                     <a
                       key={item.id}
                       href={item.href}
                       onClick={(e) => handleAnchor(e, item.href)}
-                      className="block py-1.5"
+                      className="min-h-[44px] flex flex-col justify-center py-1.5"
                     >
                       <div className="text-sm font-semibold text-[#1B3A63]">
                         {item.title}
@@ -440,7 +440,7 @@ export default function Navbar({ onScrollTo }) {
             <a
               href="#industries"
               onClick={(e) => handleAnchor(e, '#industries')}
-              className="block px-3 py-2.5 rounded-md text-base font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8"
+              className="min-h-[44px] flex items-center px-3 py-2.5 rounded-md text-base font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8"
             >
               Who We Work With
             </a>
@@ -448,7 +448,7 @@ export default function Navbar({ onScrollTo }) {
             <a
               href="#founder"
               onClick={(e) => handleAnchor(e, '#founder')}
-              className="block px-3 py-2.5 rounded-md text-base font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8"
+              className="min-h-[44px] flex items-center px-3 py-2.5 rounded-md text-base font-medium text-[#1B3A63] hover:bg-[#1B3A63]/8"
             >
               Founders
             </a>
@@ -458,7 +458,7 @@ export default function Navbar({ onScrollTo }) {
                 href={startProjectUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-md bg-[#1B3A63] hover:bg-[#132B4A] text-white text-sm font-semibold"
+                className="min-h-[44px] flex items-center justify-center gap-2 w-full px-5 py-3 rounded-md bg-[#1B3A63] hover:bg-[#132B4A] text-white text-sm font-semibold"
               >
                 Start Your Project
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

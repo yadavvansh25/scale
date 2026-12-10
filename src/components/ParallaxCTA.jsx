@@ -181,20 +181,20 @@ export default function ParallaxCTA({ onOpenWhatsApp }) {
       </div>
 
       {/* Center Foreground Content */}
-      <div className="relative z-10 text-center max-w-3xl mx-auto px-6">
+      <div className="relative z-10 text-center max-w-3xl mx-auto px-4 sm:px-6">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#F2B705]">
           READY TO SCALE?
         </p>
 
         <h2
           ref={headlineRef}
-          className="font-['Archivo_Black'] uppercase text-4xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-tight mt-4 will-change-transform"
+          className="font-['Archivo_Black'] uppercase text-[clamp(2rem,8.5vw,3.75rem)] leading-[1.06] tracking-tight mt-4 will-change-transform"
         >
           LET&apos;S BUILD SOMETHING{' '}
           <span className="text-[#F2B705]">THAT WORKS.</span>
         </h2>
 
-        <p className="text-white/75 text-base sm:text-lg mt-5 max-w-xl mx-auto leading-relaxed">
+        <p className="text-white/75 text-sm sm:text-base lg:text-lg mt-4 sm:mt-5 max-w-xl mx-auto leading-relaxed">
           Tell us about your business. We&apos;ll tell you exactly what it needs
           — no fluff, no bloated quotes.
         </p>
@@ -210,7 +210,7 @@ export default function ParallaxCTA({ onOpenWhatsApp }) {
             y: shouldReduceMotion ? 0 : magY,
           }}
           whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-          className="cursor-pointer bg-[#B8252A] hover:bg-[#991B1F] text-white px-8 py-4 rounded-md font-semibold text-base mt-8 inline-flex items-center gap-2 transition-colors duration-200 shadow-lg will-change-transform"
+          className="cursor-pointer min-h-[48px] w-full sm:w-auto justify-center bg-[#B8252A] hover:bg-[#991B1F] text-white px-6 sm:px-8 py-4 rounded-md font-semibold text-base mt-8 inline-flex items-center gap-2 transition-colors duration-200 shadow-lg will-change-transform"
         >
           <span>Start Your Project</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />

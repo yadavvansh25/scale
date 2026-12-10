@@ -35,7 +35,7 @@ export default function ScaleFacilitiesDeal({ id = 'services' }) {
   const cardNodes = DEAL_FACILITIES.map((item) => (
     <article
       key={item.num}
-      className="w-full h-full [container-type:size] bg-[var(--deal-bg,#FAF8F5)] text-[var(--deal-ink,#1B3A63)] border border-[#1B3A63]/10 p-[6cqw] flex flex-col justify-between select-none"
+      className="w-full h-full [container-type:size] bg-[var(--deal-bg,#FAF8F5)] text-[var(--deal-ink,#1B3A63)] border border-[#1B3A63]/10 p-4 sm:p-[6cqw] flex flex-col justify-between select-none"
     >
       {/* Top Row: Numbered Tag + Subtle Pill */}
       <div className="flex items-center justify-between gap-2">
@@ -120,7 +120,7 @@ export default function ScaleFacilitiesDeal({ id = 'services' }) {
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#F2B705] mb-3">
             WHO WE ARE · WHAT WE BUILD
           </p>
-          <h2 className="font-['Archivo_Black'] uppercase text-[clamp(2.2rem,5.5vw,4.4rem)] leading-[1.04] tracking-tight text-white max-w-4xl">
+          <h2 className="font-['Archivo_Black'] uppercase text-[clamp(1.85rem,7.2vw,4.4rem)] leading-[1.04] tracking-tight text-white max-w-4xl">
             FOUR CORE FACILITIES.
             <span className="block text-white/55">SCROLL TO DEAL THEM.</span>
           </h2>
@@ -128,7 +128,7 @@ export default function ScaleFacilitiesDeal({ id = 'services' }) {
       </CardDeal>
 
       {/* Short Transition Strip Below CardDeal */}
-      <div className="bg-[#FAF8F5] py-16 px-4 sm:px-6 text-center border-b border-[#E5DFD3]">
+      <div className="bg-[#FAF8F5] py-12 sm:py-16 px-4 sm:px-6 text-center border-b border-[#E5DFD3]">
         <p className="font-['Archivo_Black'] uppercase text-2xl sm:text-3xl text-[#1B3A63] tracking-tight">
           Built in India. Engineered to{' '}
           <span className="text-[#B8252A]">Scale.</span>

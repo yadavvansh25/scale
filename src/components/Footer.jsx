@@ -56,20 +56,20 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
     <footer
       data-snap-section="true"
       ref={footerRef}
-      className="bg-[#FAF8F5] pt-20 pb-8 border-t border-[#E5DFD3] overflow-hidden"
+      className="bg-[#FAF8F5] pt-14 sm:pt-20 pb-8 border-t border-[#E5DFD3] overflow-hidden"
     >
       {/* 4-Column Navigation Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-10 max-w-7xl mx-auto px-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 max-w-7xl mx-auto px-4 sm:px-6">
         <div>
           <h3 className="font-heading text-xs font-bold uppercase tracking-widest text-[#1B3A63]">
             Web &amp; Software
           </h3>
-          <ul className="mt-4 space-y-2.5 text-sm text-[#475569]">
+          <ul className="mt-3 sm:mt-4 space-y-0.5 sm:space-y-2.5 text-sm text-[#475569]">
             <li>
               <a
                 href="#services"
                 onClick={(e) => handleAnchor(e, '#services')}
-                className="hover:text-[#1B3A63] transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Custom-Coded Websites
               </a>
@@ -78,7 +78,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
               <a
                 href="#services"
                 onClick={(e) => handleAnchor(e, '#services')}
-                className="hover:text-[#1B3A63] transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Booking &amp; Admin Dashboards
               </a>
@@ -87,7 +87,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
               <a
                 href="#services"
                 onClick={(e) => handleAnchor(e, '#services')}
-                className="hover:text-[#1B3A63] transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 E-Commerce Platforms
               </a>
@@ -96,7 +96,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
               <a
                 href="#services"
                 onClick={(e) => handleAnchor(e, '#services')}
-                className="hover:text-[#1B3A63] transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Custom SaaS &amp; MVPs
               </a>
@@ -108,12 +108,12 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
           <h3 className="font-heading text-xs font-bold uppercase tracking-widest text-[#1B3A63]">
             Mobile &amp; AI
           </h3>
-          <ul className="mt-4 space-y-2.5 text-sm text-[#475569]">
+          <ul className="mt-3 sm:mt-4 space-y-0.5 sm:space-y-2.5 text-sm text-[#475569]">
             <li>
               <a
                 href="#services"
                 onClick={(e) => handleAnchor(e, '#services')}
-                className="hover:text-[#1B3A63] transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Android &amp; Cross-Platform Apps
               </a>
@@ -122,7 +122,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
               <a
                 href="#services"
                 onClick={(e) => handleAnchor(e, '#services')}
-                className="hover:text-[#1B3A63] transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 React Native &amp; Jetpack Compose
               </a>
@@ -131,7 +131,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
               <a
                 href="#services"
                 onClick={(e) => handleAnchor(e, '#services')}
-                className="hover:text-[#1B3A63] transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 AI Assistants &amp; Automation
               </a>
@@ -140,7 +140,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
               <a
                 href="#services"
                 onClick={(e) => handleAnchor(e, '#services')}
-                className="hover:text-[#1B3A63] transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Cloud Hosting &amp; AMC
               </a>
@@ -152,12 +152,12 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
           <h3 className="font-heading text-xs font-bold uppercase tracking-widest text-[#1B3A63]">
             Who We Work With
           </h3>
-          <ul className="mt-4 space-y-2.5 text-sm text-[#475569]">
+          <ul className="mt-3 sm:mt-4 space-y-0.5 sm:space-y-2.5 text-sm text-[#475569]">
             <li>
               <a
                 href="#portfolio"
                 onClick={(e) => handleAnchor(e, '#portfolio')}
-                className="hover:text-[#1B3A63] transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Clinics &amp; Healthcare
               </a>
@@ -166,7 +166,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
               <a
                 href="#portfolio"
                 onClick={(e) => handleAnchor(e, '#portfolio')}
-                className="hover:text-[#1B3A63] transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Hotels &amp; Hospitality
               </a>
@@ -175,7 +175,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
               <a
                 href="#portfolio"
                 onClick={(e) => handleAnchor(e, '#portfolio')}
-                className="hover:text-[#1B3A63] transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Local Brands &amp; Retail
               </a>
@@ -184,7 +184,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
               <a
                 href="#portfolio"
                 onClick={(e) => handleAnchor(e, '#portfolio')}
-                className="hover:text-[#1B3A63] transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Fast-Growing Startups
               </a>
@@ -196,12 +196,12 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
           <h3 className="font-heading text-xs font-bold uppercase tracking-widest text-[#1B3A63]">
             Company
           </h3>
-          <ul className="mt-4 space-y-2.5 text-sm text-[#475569]">
+          <ul className="mt-3 sm:mt-4 space-y-0.5 sm:space-y-2.5 text-sm text-[#475569]">
             <li>
               <a
                 href="#portfolio"
                 onClick={(e) => handleAnchor(e, '#portfolio')}
-                className="hover:text-[#1B3A63] transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Our Portfolio
               </a>
@@ -210,7 +210,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
               <a
                 href="#services"
                 onClick={(e) => handleAnchor(e, '#services')}
-                className="hover:text-[#1B3A63] transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Our Services
               </a>
@@ -219,7 +219,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
               <a
                 href="#founder"
                 onClick={(e) => handleAnchor(e, '#founder')}
-                className="hover:text-[#1B3A63] transition-colors"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
               >
                 Founders
               </a>
@@ -228,7 +228,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
               <a
                 href="#contact"
                 onClick={(e) => handleAnchor(e, '#contact')}
-                className="font-semibold text-[#B8252A] hover:underline underline-offset-4"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center font-semibold text-[#B8252A] hover:underline underline-offset-4"
               >
                 Start Your Project
               </a>
@@ -238,7 +238,7 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
       </div>
 
       {/* Middle Bar */}
-      <div className="max-w-7xl mx-auto px-6 mt-14 pt-8 border-t border-[#E5DFD3] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#475569]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-10 sm:mt-14 pt-8 border-t border-[#E5DFD3] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#475569]">
         <p className="font-semibold text-[#1B3A63]">
           Built in India. Engineered for scale.
         </p>
@@ -247,14 +247,14 @@ export default function Footer({ onScrollTo, onOpenWhatsApp }) {
           <a
             href="#top"
             onClick={(e) => handleAnchor(e, '#top')}
-            className="hover:text-[#1B3A63] transition-colors"
+            className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
           >
             Privacy Policy
           </a>
           <a
             href="#top"
             onClick={(e) => handleAnchor(e, '#top')}
-            className="hover:text-[#1B3A63] transition-colors"
+            className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#1B3A63] transition-colors"
           >
             Terms
           </a>

@@ -246,7 +246,7 @@ export default function Founder() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
 
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
         applyTypographyStyles()
 
         ScrollTrigger.create({
@@ -267,6 +267,28 @@ export default function Founder() {
         })
 
         gsap.ticker.add(stepSequence)
+        return () => {
+          gsap.ticker.remove(stepSequence)
+        }
+      })
+
+      mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
+        ScrollTrigger.create({
+          trigger: pinWrap,
+          start: 'top 85%',
+          end: 'bottom 20%',
+          scrub: 0.35,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const p = clamp01(self.progress)
+            targetFrame = Math.round(p * (total - 1))
+          },
+        })
+
+        gsap.ticker.add(stepSequence)
+        return () => {
+          gsap.ticker.remove(stepSequence)
+        }
       })
     }, sectionRef)
 
@@ -296,10 +318,10 @@ export default function Founder() {
       />
       <div
         ref={pinWrapRef}
-        className="relative h-svh w-full flex items-center justify-center bg-black py-8 sm:py-12 px-4 sm:px-8 overflow-hidden isolate"
+        className="relative w-full bg-black py-12 px-4 md:h-svh md:py-12 md:px-8 flex flex-col md:flex-row items-center justify-center gap-7 md:gap-0 overflow-hidden isolate"
       >
-        {/* z-10: Typography Overlay Sitting Behind the Founders */}
-        <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+        {/* z-10: Desktop Typography Overlay Sitting Behind the Founders */}
+        <div className="hidden md:block pointer-events-none absolute inset-0 z-10 overflow-hidden">
           {/* Left Block — Tucked Beside/Behind Vansh's Left Shoulder */}
           <div className="absolute left-[3%] sm:left-[5%] top-[42%] sm:top-[44%] max-w-[44vw] sm:max-w-[30vw] text-left">
             <div
@@ -365,27 +387,60 @@ export default function Founder() {
           </div>
         </div>
 
-        {/* z-[15]: Subtle Silhouette Occlusion Mask Behind Utsav's Dark Blazer (Prevents Red Bleed Through Dark Jacket) */}
+        {/* z-[15]: Desktop Silhouette Occlusion Mask Behind Utsav's Dark Blazer */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[15]"
+          className="hidden md:block pointer-events-none absolute inset-0 z-[15]"
           style={{
             background:
               'radial-gradient(ellipse 17% 44% at 66% 68%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 55%, rgba(0,0,0,0) 100%)',
           }}
         />
 
-        {/* z-20: Canvas Stage with mix-blend-mode: lighten so Bright Text Shines Through Black Backdrop */}
+        {/* z-20: Canvas Stage */}
         <div
           ref={stageRef}
           style={{ mixBlendMode: 'lighten' }}
-          className="relative z-20 w-full h-full flex items-center justify-center overflow-hidden"
+          className="relative z-20 w-full aspect-[4/3] max-h-[48svh] rounded-2xl md:aspect-auto md:max-h-none md:rounded-none md:h-full flex items-center justify-center overflow-hidden bg-black"
         >
           <canvas
             ref={canvasRef}
             aria-label="SCALE founders leadership showcase sequence"
             className="w-full h-full block"
           />
+        </div>
+
+        {/* Clean Unpinned Mobile Leadership Stack (< 768px) */}
+        <div className="md:hidden w-full grid grid-cols-1 gap-4 pt-1">
+          <div className="rounded-xl border border-white/15 bg-white/[0.04] px-4 py-4 flex items-stretch gap-3.5">
+            <span
+              aria-hidden="true"
+              className="w-1.5 shrink-0 bg-[#F2B705] rounded-full"
+            />
+            <div>
+              <p className="font-['Montserrat',sans-serif] text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2B705]">
+                CO-FOUNDER
+              </p>
+              <h2 className="font-['Bebas_Neue','Archivo_Black',sans-serif] uppercase text-3xl leading-[0.95] text-[#FAF8F5] mt-1">
+                VANSH <span className="text-[#F2B705]">YADAV</span>
+              </h2>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-white/15 bg-white/[0.04] px-4 py-4 flex items-stretch gap-3.5">
+            <span
+              aria-hidden="true"
+              className="w-1.5 shrink-0 bg-[#D92B32] rounded-full"
+            />
+            <div>
+              <p className="font-['Montserrat',sans-serif] text-[11px] font-bold uppercase tracking-[0.22em] text-[#D92B32]">
+                FOUNDER
+              </p>
+              <h2 className="font-['Bebas_Neue','Archivo_Black',sans-serif] uppercase text-3xl leading-[0.95] text-white mt-1">
+                UTSAV <span className="text-[#C8232C]">TRIPATHI</span>
+              </h2>
+            </div>
+          </div>
         </div>
       </div>
     </section>

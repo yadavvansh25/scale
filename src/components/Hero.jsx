@@ -30,15 +30,24 @@ function HeroCollageCard({ project, isDuplicate = false }) {
         className="w-full h-full object-cover [backface-visibility:hidden] transition-transform duration-500 group-hover:scale-105 select-none"
       />
 
-      {/* Fast GPU Opacity Scrim & Centered "Visit ↗" Pill (no backdrop-blur tile eviction) */}
+      {/* Desktop GPU Opacity Scrim & Centered "Visit ↗" Pill */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#1B3A63]/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        className="hidden lg:flex pointer-events-none absolute inset-0 items-center justify-center bg-[#1B3A63]/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
       >
         <span className="bg-[#1B3A63] text-white border border-white/20 shadow-lg rounded-full px-3.5 py-2 flex items-center gap-1.5 text-xs font-semibold tracking-wide transform scale-90 group-hover:scale-100 transition-transform duration-300">
           <span>Visit</span>
           <ArrowUpRight className="w-3.5 h-3.5 text-[#F2B705]" />
         </span>
+      </div>
+
+      {/* Subtle Mobile Tap Pill Badge */}
+      <div
+        aria-hidden="true"
+        className="lg:hidden pointer-events-none absolute bottom-2 right-2 bg-[#1B3A63]/90 text-white border border-white/20 shadow-md rounded-full px-2.5 py-1 flex items-center gap-1 text-[11px] font-semibold"
+      >
+        <span>Visit</span>
+        <ArrowUpRight className="w-3 h-3 text-[#F2B705]" />
       </div>
     </a>
   )
@@ -253,7 +262,7 @@ export default function Hero({ onScrollTo }) {
       id="top"
       data-snap-section="true"
       ref={heroSectionRef}
-      className="hero-bg relative w-full min-h-[88svh] lg:h-svh overflow-hidden"
+      className="hero-bg relative w-full min-h-0 lg:h-svh overflow-hidden"
     >
       {/* Subtle translucent light overlay for crisp headline & sub-text legibility */}
       <div
@@ -261,11 +270,11 @@ export default function Hero({ onScrollTo }) {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full min-h-[88svh] lg:h-full flex flex-col lg:block">
+      <div className="relative z-10 w-full min-h-0 lg:h-full flex flex-col lg:block">
         {/* Left Editorial Column */}
         <div
           ref={leftColRef}
-          className="relative z-20 w-full lg:w-[44%] lg:h-full flex flex-col justify-center px-4 sm:px-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-8 pt-14 pb-12 sm:pt-16 sm:pb-16 lg:py-20 will-change-transform"
+          className="relative z-20 w-full lg:w-[44%] lg:h-full flex flex-col justify-center px-4 sm:px-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-8 pt-6 pb-6 sm:pt-12 sm:pb-10 lg:py-20 will-change-transform"
         >
           <motion.h1
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
@@ -274,7 +283,7 @@ export default function Hero({ onScrollTo }) {
               duration: 0.55,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="font-['Archivo_Black'] uppercase text-4xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tight text-[#1B3A63]"
+            className="font-['Archivo_Black'] uppercase text-[clamp(2.15rem,8.8vw,3.4rem)] lg:text-[52px] leading-[1.06] lg:leading-[1.08] tracking-tight text-[#1B3A63]"
           >
             WEBSITES, SOFTWARE &amp; APPS THAT BRING YOU{' '}
             <span className="text-[#B8252A]">BUSINESS.</span>
@@ -284,7 +293,7 @@ export default function Hero({ onScrollTo }) {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.12 }}
-            className="text-[#2C251D] text-base sm:text-lg font-medium max-w-md mt-5 leading-relaxed"
+            className="text-[#2C251D] text-sm sm:text-base lg:text-lg font-medium max-w-md mt-4 sm:mt-5 leading-relaxed"
           >
             Custom websites, software, cloud dashboards and mobile apps. One
             engineering team, built in India.
@@ -295,13 +304,13 @@ export default function Hero({ onScrollTo }) {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.2 }}
-            className="flex flex-wrap items-center gap-3.5 mt-7"
+            className="flex flex-wrap items-center gap-3 mt-6 sm:mt-7"
           >
             <a
               href={startProjectUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2 bg-[#1B3A63] hover:bg-[#132B4A] text-white px-6 py-3 rounded-md text-sm sm:text-base font-semibold transition-all duration-200 shadow-sm"
+              className="group flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#1B3A63] hover:bg-[#132B4A] text-white px-4 sm:px-6 py-3 rounded-md text-sm sm:text-base font-semibold transition-all duration-200 shadow-sm whitespace-nowrap"
             >
               <span>Start Your Project</span>
               <ArrowRight
@@ -316,7 +325,7 @@ export default function Hero({ onScrollTo }) {
                 e.preventDefault()
                 onScrollTo?.('#work')
               }}
-              className="inline-flex items-center justify-center border-2 border-[#1B3A63] text-[#1B3A63] bg-transparent hover:bg-[#1B3A63]/10 px-6 py-3 rounded-md text-sm sm:text-base font-semibold transition-colors duration-200"
+              className="flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center border-2 border-[#1B3A63] text-[#1B3A63] bg-transparent hover:bg-[#1B3A63]/10 px-4 sm:px-6 py-3 rounded-md text-sm sm:text-base font-semibold transition-colors duration-200 whitespace-nowrap"
             >
               See Our Work
             </a>
@@ -326,27 +335,29 @@ export default function Hero({ onScrollTo }) {
             initial={shouldReduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.3 }}
-            className="text-sm text-[#3A3126] mt-6 font-medium"
+            className="text-xs sm:text-sm text-[#3A3126] mt-5 sm:mt-6 font-medium"
           >
             Trusted by clinics, hospitality brands &amp; fast-growing startups.
           </motion.p>
         </div>
 
-        {/* 6-Column Vertical Collage (Zoomed 1.28x at left: 46% on rest -> zooms out to full 100vw wall) */}
+        {/* 6-Column Vertical Collage (Mobile: 2-column strip; Desktop >= lg: Zoomed 1.28x at left: 46% -> zooms out to 100vw wall) */}
         <div
           id="collage-showcase"
           ref={collageRef}
           onMouseEnter={handleCollageMouseEnter}
           onMouseLeave={handleCollageMouseLeave}
-          className="pointer-events-auto relative z-10 w-full h-[500px] sm:h-[580px] px-3 pb-10 overflow-hidden lg:absolute lg:top-0 lg:bottom-0 lg:h-full lg:w-[100vw] lg:px-4 lg:pb-0 will-change-transform"
+          className="pointer-events-auto relative z-10 w-full h-[340px] sm:h-[400px] px-4 pb-12 overflow-hidden lg:absolute lg:top-0 lg:bottom-0 lg:h-full lg:w-[100vw] lg:px-4 lg:pb-0 will-change-transform"
         >
-          <div className="flex gap-3.5 sm:gap-4 lg:grid lg:grid-cols-6 lg:gap-4 h-full pointer-events-auto">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-6 lg:gap-4 h-full pointer-events-auto">
             {HERO_COLLAGE_COLUMNS.map((columnProjects, colIndex) => (
               <div
                 key={colIndex}
                 onMouseEnter={() => handleColumnMouseEnter(colIndex)}
                 onMouseLeave={() => handleColumnMouseLeave(colIndex)}
-                className="pointer-events-auto w-[190px] sm:w-[215px] lg:w-auto shrink-0 overflow-hidden h-full"
+                className={`pointer-events-auto w-full lg:w-auto overflow-hidden h-full ${
+                  colIndex >= 2 ? 'hidden lg:block' : ''
+                }`}
               >
                 <div
                   ref={(el) => {

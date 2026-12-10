@@ -91,7 +91,7 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
   {
     cards = [],
     depth = 5,
-    aspect = 16 / 9,
+    aspect: _aspect = 16 / 9,
     onActiveChange,
     onInspectActive,
     topSlot,
@@ -108,7 +108,19 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
   const scrollBaseRef = useRef(0)
   const manualOffsetRef = useRef(0)
   const dragRef = useRef(null)
+  const touchSwipeRef = useRef(null)
   const lastClickDraggedRef = useRef(false)
+  const [isMobileViewport, setIsMobileViewport] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 768
+  )
+
+  useEffect(() => {
+    const syncViewport = () => {
+      setIsMobileViewport(window.innerWidth < 768)
+    }
+    window.addEventListener('resize', syncViewport, { passive: true })
+    return () => window.removeEventListener('resize', syncViewport)
+  }, [])
   const activeEmitRef = useRef(0)
 
   const [renderBase, setRenderBase] = useState(0)
@@ -157,7 +169,7 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
     [stepBy]
   )
 
-  // GSAP ScrollTrigger scrub driving targetPos quickly and responsively across compact wrapper
+  // GSAP ScrollTrigger scrub on >= 768px; unpinned swipe/tap on mobile (< 768px)
   useEffect(() => {
     const wrapper = wrapperRef.current
     if (!wrapper || len <= 1 || reducedMotion) {
@@ -168,39 +180,44 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
     const maxIndex = Math.max(1, len - 1)
     let lastProgress = -1
 
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: wrapper,
-        start: () => (window.innerWidth < 640 ? 'top 64px' : 'top 72px'),
-        end: 'bottom bottom',
-        scrub: true,
-        invalidateOnRefresh: true,
-        refreshPriority: 3,
-        onUpdate: (self) => {
-          const p = self.progress
-          if (Math.abs(p - lastProgress) < 0.0001) return
-          lastProgress = p
+    const mm = gsap.matchMedia()
+    mm.add('(min-width: 768px)', () => {
+      const ctx = gsap.context(() => {
+        ScrollTrigger.create({
+          trigger: wrapper,
+          start: () => (window.innerWidth < 640 ? 'top 64px' : 'top 72px'),
+          end: 'bottom bottom',
+          scrub: true,
+          invalidateOnRefresh: true,
+          refreshPriority: 3,
+          onUpdate: (self) => {
+            const p = self.progress
+            if (Math.abs(p - lastProgress) < 0.0001) return
+            lastProgress = p
 
-          const scrollTarget = p * maxIndex
-          scrollBaseRef.current = scrollTarget
+            const scrollTarget = p * maxIndex
+            scrollBaseRef.current = scrollTarget
 
-          // At start or end boundaries, release manual offset so scroll stays true
-          if (p <= 0.005 || p >= 0.995) {
-            manualOffsetRef.current = 0
-          }
+            // At start or end boundaries, release manual offset so scroll stays true
+            if (p <= 0.005 || p >= 0.995) {
+              manualOffsetRef.current = 0
+            }
 
-          if (!dragRef.current) {
-            targetRef.current = scrollTarget + manualOffsetRef.current
-          }
-        },
-      })
-    }, wrapperRef)
+            if (!dragRef.current) {
+              targetRef.current = scrollTarget + manualOffsetRef.current
+            }
+          },
+        })
+      }, wrapperRef)
+
+      return () => ctx.revert()
+    })
 
     const raf = requestAnimationFrame(() => ScrollTrigger.refresh())
 
     return () => {
       cancelAnimationFrame(raf)
-      ctx.revert()
+      mm.revert()
     }
   }, [len, reducedMotion])
 
@@ -261,6 +278,7 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
   }, [depth, len, onActiveChange, pool, reducedMotion])
 
   const handlePointerDown = (e) => {
+    if (e.pointerType === 'touch') return
     if (e.button !== 0 && e.pointerType === 'mouse') return
     if (
       e.target instanceof Element &&
@@ -309,6 +327,42 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
     manualOffsetRef.current = snapped - scrollBaseRef.current
   }
 
+  const handleTouchStart = (e) => {
+    if (
+      e.target instanceof Element &&
+      e.target.closest('a, button, input, select, textarea, [data-no-drag]')
+    ) {
+      touchSwipeRef.current = null
+      return
+    }
+    const touch = e.touches[0]
+    if (!touch) return
+    touchSwipeRef.current = {
+      x: touch.clientX,
+      y: touch.clientY,
+    }
+  }
+
+  const handleTouchEnd = (e) => {
+    if (!touchSwipeRef.current) return
+    const touch = e.changedTouches[0]
+    if (!touch) {
+      touchSwipeRef.current = null
+      return
+    }
+    const dx = touch.clientX - touchSwipeRef.current.x
+    const dy = touch.clientY - touchSwipeRef.current.y
+    touchSwipeRef.current = null
+
+    // Clean horizontal swipe threshold (40px) without interfering with vertical scroll
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+      lastClickDraggedRef.current = true
+      stepBy(dx < 0 ? 1 : -1)
+    } else {
+      lastClickDraggedRef.current = false
+    }
+  }
+
   const handleKeyDown = (e) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
       e.preventDefault()
@@ -348,43 +402,44 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
   const runwayFactor =
     len <= 1 ? 1 : Math.min(2.6, Math.max(1.8, 1.3 + len * 0.12))
 
+  const isUnpinnedStage = reducedMotion || isMobileViewport
+
   return (
     <div
       ref={wrapperRef}
-      data-snap-hold="true"
+      data-snap-hold={isUnpinnedStage ? undefined : 'true'}
       style={{
-        height: reducedMotion ? 'auto' : `calc(${runwayFactor} * 100svh)`,
+        height: isUnpinnedStage ? 'auto' : `calc(${runwayFactor} * 100svh)`,
         '--color-background': '#FAF8F5',
         '--color-foreground': '#1B3A63',
         '--color-primary': '#B8252A',
       }}
       className={cn('relative z-20 w-full', className)}
     >
-      {/* Full-Screen Sticky Stage Aligned Right Below Navbar & Tight Under Header */}
+      {/* Full-Screen Sticky Stage on Desktop/Tablet; Clean Unpinned Swipe Stage on Mobile */}
       <div
         ref={stageRef}
         tabIndex={0}
         role="region"
         aria-roledescription="interactive 3D card deck"
-        aria-label="Interactive 3D project showcase deck. Scroll, drag, click, or use arrow keys to flip cards."
+        aria-label="Interactive 3D project showcase deck. Scroll, drag, swipe, click, or use arrow keys to flip cards."
         onKeyDown={handleKeyDown}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
         className={cn(
-          'w-full bg-[#FAF8F5] overflow-hidden flex flex-col justify-start items-center px-4 sm:px-8 select-none touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-[#1B3A63] focus-visible:ring-inset cursor-grab active:cursor-grabbing',
-          reducedMotion
-            ? 'min-h-[80svh] py-6'
-            : 'sticky top-16 sm:top-[72px] h-[calc(100svh-4rem)] sm:h-[calc(100svh-72px)] pt-2 sm:pt-3 pb-4'
+          'w-full bg-[#FAF8F5] overflow-hidden flex flex-col justify-start items-center select-none touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-[#1B3A63] focus-visible:ring-inset md:cursor-grab md:active:cursor-grabbing',
+          isUnpinnedStage
+            ? 'py-6 px-4'
+            : 'sticky top-16 sm:top-[72px] h-[calc(100svh-4rem)] sm:h-[calc(100svh-72px)] px-4 sm:px-8 pt-2 sm:pt-3 pb-4'
         )}
       >
         <div className="w-full flex flex-col items-center justify-start">
           {topSlot && (
-            <div
-              style={{ width: `min(86vw, 760px, calc(52svh * ${aspect}))` }}
-              className="pointer-events-auto relative z-50 mx-auto shrink-0 mb-3 sm:mb-4"
-            >
+            <div className="pointer-events-auto relative z-50 w-[92vw] max-w-[760px] lg:w-[min(86vw,760px,calc(52svh*1.7778))] mx-auto shrink-0 mb-3 sm:mb-4">
               {topSlot}
             </div>
           )}
@@ -397,13 +452,7 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
               perspectiveOrigin: '50% 48%',
             }}
           >
-            <div
-              style={{
-                width: `min(86vw, 760px, calc(52svh * ${aspect}))`,
-                aspectRatio: String(aspect),
-              }}
-              className="relative [transform-style:preserve-3d]"
-            >
+            <div className="relative [transform-style:preserve-3d] w-[92vw] max-w-[760px] h-[240px] sm:h-[360px] lg:h-auto lg:w-[min(86vw,760px,calc(52svh*1.7778))] lg:aspect-video">
               {slots.map(({ poolSlot, card, virtualIndex }) => (
                 <div
                   key={poolSlot}
@@ -438,10 +487,7 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
           </div>
 
           {/* Frameless Bottom HUD Slot Aligned Flush to Cover Card Width with Clean Separation */}
-          <div
-            style={{ width: `min(86vw, 760px, calc(52svh * ${aspect}))` }}
-            className="pointer-events-auto relative z-50 mx-auto shrink-0 mt-9 sm:mt-11"
-          >
+          <div className="pointer-events-auto relative z-50 w-[92vw] max-w-[760px] lg:w-[min(86vw,760px,calc(52svh*1.7778))] mx-auto shrink-0 mt-6 sm:mt-9 lg:mt-11">
             {bottomSlot}
           </div>
         </div>

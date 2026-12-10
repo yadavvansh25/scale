@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const PIXEL_SIZE = 16
 const CELL_GAP = 2
@@ -13,21 +13,34 @@ function mixChannel(a, b, t) {
   return Math.round(a + (b - a) * t)
 }
 
+function isDesktopFinePointer() {
+  if (typeof window === 'undefined') return false
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches
+  const isTouchOrMobile =
+    window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768
+  return !reducedMotion && !isTouchOrMobile
+}
+
 export default function FluidCursor() {
   const canvasRef = useRef(null)
+  const [enabled, setEnabled] = useState(isDesktopFinePointer)
 
   useEffect(() => {
+    const syncAvailability = () => {
+      setEnabled(isDesktopFinePointer())
+    }
+    window.addEventListener('resize', syncAvailability, { passive: true })
+    return () => window.removeEventListener('resize', syncAvailability)
+  }, [])
+
+  useEffect(() => {
+    if (!enabled) return undefined
     const canvas = canvasRef.current
     if (!canvas) return undefined
 
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
-    const coarseOnly =
-      window.matchMedia('(pointer: coarse)').matches &&
-      !window.matchMedia('(any-pointer: fine)').matches
-
-    if (reducedMotion || coarseOnly) return undefined
+    if (!isDesktopFinePointer()) return undefined
 
     const ctx = canvas.getContext('2d', { alpha: true })
     if (!ctx) return undefined
@@ -161,7 +174,9 @@ export default function FluidCursor() {
       window.removeEventListener('mousemove', onMouseMove)
       window.removeEventListener('resize', syncCanvasSize)
     }
-  }, [])
+  }, [enabled])
+
+  if (!enabled) return null
 
   return (
     <canvas
