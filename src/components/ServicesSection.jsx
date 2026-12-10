@@ -27,6 +27,51 @@ const SERVICE_ICONS = {
   Rocket,
 }
 
+const CARD_ARTWORK = {
+  'website-redesign': {
+    gradientClass: 'bg-gradient-to-br from-[#0284C7] via-[#1D4ED8] to-[#F59E0B]',
+    orbA: 'radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.85), transparent 58%)',
+    orbB: 'radial-gradient(circle at 86% 82%, rgba(251, 191, 36, 0.78), transparent 56%)',
+    wavePrimary: 'rgba(255, 255, 255, 0.22)',
+    waveSecondary: 'rgba(245, 158, 11, 0.34)',
+  },
+  'custom-software': {
+    gradientClass: 'bg-gradient-to-br from-[#059669] via-[#0D9488] to-[#34D399]',
+    orbA: 'radial-gradient(circle at 82% 16%, rgba(167, 243, 208, 0.82), transparent 56%)',
+    orbB: 'radial-gradient(circle at 18% 82%, rgba(45, 212, 191, 0.75), transparent 60%)',
+    wavePrimary: 'rgba(255, 255, 255, 0.2)',
+    waveSecondary: 'rgba(110, 231, 183, 0.35)',
+  },
+  'web-mobile-apps': {
+    gradientClass: 'bg-gradient-to-br from-[#4F46E5] via-[#9333EA] to-[#EC4899]',
+    orbA: 'radial-gradient(circle at 22% 20%, rgba(192, 132, 252, 0.82), transparent 56%)',
+    orbB: 'radial-gradient(circle at 84% 78%, rgba(244, 114, 182, 0.8), transparent 58%)',
+    wavePrimary: 'rgba(255, 255, 255, 0.22)',
+    waveSecondary: 'rgba(236, 72, 153, 0.34)',
+  },
+  'wedding-websites': {
+    gradientClass: 'bg-gradient-to-br from-[#BE123C] via-[#F43F5E] to-[#FBBF24]',
+    orbA: 'radial-gradient(circle at 78% 18%, rgba(253, 230, 138, 0.82), transparent 54%)',
+    orbB: 'radial-gradient(circle at 20% 80%, rgba(253, 164, 175, 0.72), transparent 58%)',
+    wavePrimary: 'rgba(255, 255, 255, 0.22)',
+    waveSecondary: 'rgba(251, 191, 36, 0.36)',
+  },
+  'booking-dashboards': {
+    gradientClass: 'bg-gradient-to-br from-[#1E40AF] via-[#06B6D4] to-[#FB7185]',
+    orbA: 'radial-gradient(circle at 20% 24%, rgba(103, 232, 249, 0.82), transparent 55%)',
+    orbB: 'radial-gradient(circle at 84% 80%, rgba(251, 113, 133, 0.78), transparent 58%)',
+    wavePrimary: 'rgba(255, 255, 255, 0.22)',
+    waveSecondary: 'rgba(34, 211, 238, 0.34)',
+  },
+  'startup-mvp': {
+    gradientClass: 'bg-gradient-to-br from-[#312E81] via-[#7C3AED] to-[#F59E0B]',
+    orbA: 'radial-gradient(circle at 80% 20%, rgba(252, 211, 77, 0.78), transparent 54%)',
+    orbB: 'radial-gradient(circle at 22% 82%, rgba(167, 139, 250, 0.82), transparent 58%)',
+    wavePrimary: 'rgba(255, 255, 255, 0.22)',
+    waveSecondary: 'rgba(245, 158, 11, 0.34)',
+  },
+}
+
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
 const FAR_Z = -1600
 const NEAR_Z = 480
@@ -78,8 +123,95 @@ function getSpiralCoordinates(index) {
   }
 }
 
-function TunnelServiceCard({ service, index, smoothProgress, onSelectService }) {
+function ServiceCardSurface({ service, onSelectService }) {
   const IconComponent = SERVICE_ICONS[service.iconName] || Globe
+  const artwork =
+    CARD_ARTWORK[service.id] || CARD_ARTWORK['website-redesign']
+
+  return (
+    <div className="relative h-full w-full flex flex-col justify-between p-6 text-left">
+      {/* Colourful Fluid-Mesh Gradient & Flowing SVG Artwork */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 ${artwork.gradientClass} transition-transform duration-700 ease-out group-hover:scale-105 will-change-transform`}
+      >
+        <div
+          className="absolute inset-0"
+          style={{ background: artwork.orbA }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{ background: artwork.orbB }}
+        />
+        <svg
+          viewBox="0 0 320 280"
+          preserveAspectRatio="none"
+          className="absolute inset-0 w-full h-full opacity-90"
+        >
+          <path
+            d="M-20 140 C 55 60, 145 205, 225 110 C 268 62, 305 85, 340 48 L 340 295 L -20 295 Z"
+            fill={artwork.wavePrimary}
+          />
+          <path
+            d="M-20 198 C 72 135, 168 242, 260 154 C 292 124, 315 134, 340 112 L 340 295 L -20 295 Z"
+            fill={artwork.waveSecondary}
+          />
+        </svg>
+      </div>
+
+      {/* Smooth Readability Contrast Scrim */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070D19]/92 via-[#070D19]/50 to-black/15"
+      />
+
+      {/* Crisp Foreground Content */}
+      <div className="relative z-10 flex flex-col h-full justify-between">
+        <div>
+          <div className="flex items-center justify-between gap-2.5">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-black/35 text-[#F2B705] border border-white/25 shadow-sm">
+              <IconComponent className="w-5 h-5" aria-hidden="true" />
+            </span>
+
+            <div className="flex items-center gap-2">
+              <span className="px-2.5 py-0.5 rounded-full bg-black/35 border border-white/20 text-white text-[11px] font-semibold">
+                {service.tag}
+              </span>
+              <span className="font-mono text-xs font-bold text-[#F2B705] drop-shadow-xs">
+                {service.num}
+              </span>
+            </div>
+          </div>
+
+          <h3 className="font-['Archivo_Black'] uppercase text-lg leading-snug tracking-tight text-white mt-5 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+            {service.title}
+          </h3>
+
+          <p className="text-sm text-white/85 leading-relaxed mt-2">
+            {service.description}
+          </p>
+        </div>
+
+        <div className="mt-5 pt-4 border-t border-white/20 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => onSelectService?.(service.enquiryValue)}
+            className="cursor-pointer min-h-[44px] inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#F2B705] hover:text-white hover:underline underline-offset-4 transition-colors"
+          >
+            <span>Request Quote</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+
+          <span className="text-[11px] font-mono text-white/65">
+            {service.num} / 06
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function TunnelServiceCard({ service, index, smoothProgress, onSelectService }) {
   const { x, y } = getSpiralCoordinates(index)
 
   // Stagger 6 cards evenly across [0, 1] so Card 01 enters near start and Card 06 exits near 1
@@ -115,45 +247,12 @@ function TunnelServiceCard({ service, index, smoothProgress, onSelectService }) 
         pointerEvents,
         transformStyle: 'preserve-3d',
       }}
-      className="absolute w-[270px] sm:w-[320px] rounded-2xl bg-[#13294B]/95 border border-[#F2B705]/30 shadow-[0_24px_60px_rgba(4,10,22,0.7)] p-6 text-left will-change-transform backdrop-blur-sm"
+      className="group absolute w-[270px] sm:w-[320px] rounded-2xl overflow-hidden ring-1 ring-white/25 hover:ring-white/60 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] transition-shadow duration-300 will-change-transform"
     >
-      <div className="flex items-center justify-between gap-2.5">
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F2B705]/15 text-[#F2B705] border border-[#F2B705]/25">
-          <IconComponent className="w-5 h-5" aria-hidden="true" />
-        </span>
-
-        <div className="flex items-center gap-2">
-          <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-white/90 text-[11px] font-semibold">
-            {service.tag}
-          </span>
-          <span className="font-mono text-xs font-bold text-[#F2B705]">
-            {service.num}
-          </span>
-        </div>
-      </div>
-
-      <h3 className="font-['Archivo_Black'] uppercase text-lg leading-snug tracking-tight text-white mt-5">
-        {service.title}
-      </h3>
-
-      <p className="text-sm text-white/75 leading-relaxed mt-2">
-        {service.description}
-      </p>
-
-      <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-        <button
-          type="button"
-          onClick={() => onSelectService?.(service.enquiryValue)}
-          className="cursor-pointer min-h-[44px] inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#F2B705] hover:underline underline-offset-4 transition-colors"
-        >
-          <span>Request Quote</span>
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </button>
-
-        <span className="text-[11px] font-mono text-white/45">
-          {service.num} / 06
-        </span>
-      </div>
+      <ServiceCardSurface
+        service={service}
+        onSelectService={onSelectService}
+      />
     </motion.article>
   )
 }
@@ -309,55 +408,17 @@ function MobileAndReducedServices({ id, onSelectService }) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {CORE_SERVICES.map((service) => {
-            const IconComponent = SERVICE_ICONS[service.iconName] || Globe
-            return (
-              <article
-                key={service.id}
-                className="rounded-2xl bg-[#13294B]/95 border border-[#F2B705]/30 shadow-xl p-5 sm:p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2.5">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F2B705]/15 text-[#F2B705] border border-[#F2B705]/25">
-                      <IconComponent className="w-5 h-5" aria-hidden="true" />
-                    </span>
-
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-white/90 text-[11px] font-semibold">
-                        {service.tag}
-                      </span>
-                      <span className="font-mono text-xs font-bold text-[#F2B705]">
-                        {service.num}
-                      </span>
-                    </div>
-                  </div>
-
-                  <h3 className="font-['Archivo_Black'] uppercase text-lg leading-snug tracking-tight text-white mt-5">
-                    {service.title}
-                  </h3>
-
-                  <p className="text-sm text-white/75 leading-relaxed mt-2">
-                    {service.description}
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => onSelectService?.(service.enquiryValue)}
-                    className="cursor-pointer min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-[#F2B705] hover:underline underline-offset-4 transition-colors"
-                  >
-                    <span>Request Quote</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-
-                  <span className="text-[11px] font-mono text-white/45">
-                    {service.num} / 06
-                  </span>
-                </div>
-              </article>
-            )
-          })}
+          {CORE_SERVICES.map((service) => (
+            <article
+              key={service.id}
+              className="group relative rounded-2xl overflow-hidden ring-1 ring-white/25 hover:ring-white/60 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] transition-all duration-500"
+            >
+              <ServiceCardSurface
+                service={service}
+                onSelectService={onSelectService}
+              />
+            </article>
+          ))}
         </div>
       </div>
     </section>
