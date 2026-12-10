@@ -27,51 +27,6 @@ const SERVICE_ICONS = {
   Rocket,
 }
 
-const CARD_ARTWORK = {
-  'website-redesign': {
-    gradientClass: 'bg-gradient-to-br from-[#0284C7] via-[#1D4ED8] to-[#F59E0B]',
-    orbA: 'radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.85), transparent 58%)',
-    orbB: 'radial-gradient(circle at 86% 82%, rgba(251, 191, 36, 0.78), transparent 56%)',
-    wavePrimary: 'rgba(255, 255, 255, 0.22)',
-    waveSecondary: 'rgba(245, 158, 11, 0.34)',
-  },
-  'custom-software': {
-    gradientClass: 'bg-gradient-to-br from-[#059669] via-[#0D9488] to-[#34D399]',
-    orbA: 'radial-gradient(circle at 82% 16%, rgba(167, 243, 208, 0.82), transparent 56%)',
-    orbB: 'radial-gradient(circle at 18% 82%, rgba(45, 212, 191, 0.75), transparent 60%)',
-    wavePrimary: 'rgba(255, 255, 255, 0.2)',
-    waveSecondary: 'rgba(110, 231, 183, 0.35)',
-  },
-  'web-mobile-apps': {
-    gradientClass: 'bg-gradient-to-br from-[#4F46E5] via-[#9333EA] to-[#EC4899]',
-    orbA: 'radial-gradient(circle at 22% 20%, rgba(192, 132, 252, 0.82), transparent 56%)',
-    orbB: 'radial-gradient(circle at 84% 78%, rgba(244, 114, 182, 0.8), transparent 58%)',
-    wavePrimary: 'rgba(255, 255, 255, 0.22)',
-    waveSecondary: 'rgba(236, 72, 153, 0.34)',
-  },
-  'wedding-websites': {
-    gradientClass: 'bg-gradient-to-br from-[#BE123C] via-[#F43F5E] to-[#FBBF24]',
-    orbA: 'radial-gradient(circle at 78% 18%, rgba(253, 230, 138, 0.82), transparent 54%)',
-    orbB: 'radial-gradient(circle at 20% 80%, rgba(253, 164, 175, 0.72), transparent 58%)',
-    wavePrimary: 'rgba(255, 255, 255, 0.22)',
-    waveSecondary: 'rgba(251, 191, 36, 0.36)',
-  },
-  'booking-dashboards': {
-    gradientClass: 'bg-gradient-to-br from-[#1E40AF] via-[#06B6D4] to-[#FB7185]',
-    orbA: 'radial-gradient(circle at 20% 24%, rgba(103, 232, 249, 0.82), transparent 55%)',
-    orbB: 'radial-gradient(circle at 84% 80%, rgba(251, 113, 133, 0.78), transparent 58%)',
-    wavePrimary: 'rgba(255, 255, 255, 0.22)',
-    waveSecondary: 'rgba(34, 211, 238, 0.34)',
-  },
-  'startup-mvp': {
-    gradientClass: 'bg-gradient-to-br from-[#312E81] via-[#7C3AED] to-[#F59E0B]',
-    orbA: 'radial-gradient(circle at 80% 20%, rgba(252, 211, 77, 0.78), transparent 54%)',
-    orbB: 'radial-gradient(circle at 22% 82%, rgba(167, 139, 250, 0.82), transparent 58%)',
-    wavePrimary: 'rgba(255, 255, 255, 0.22)',
-    waveSecondary: 'rgba(245, 158, 11, 0.34)',
-  },
-}
-
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
 const FAR_Z = -1600
 const NEAR_Z = 480
@@ -174,70 +129,53 @@ function CrimsonPaperBackdrop() {
 
 function ServiceCardSurface({ service, onSelectService }) {
   const IconComponent = SERVICE_ICONS[service.iconName] || Globe
-  const artwork =
-    CARD_ARTWORK[service.id] || CARD_ARTWORK['website-redesign']
 
   return (
-    <div className="relative h-full w-full flex flex-col justify-between p-6 text-left bg-[#140709]/92">
-      {/* Subtle Inner Fluid-Mesh Tint & Warm Gold / Crimson Glow Accents */}
+    <div className="relative h-full w-full flex flex-col justify-between p-6 text-left bg-[#FAF6F0] text-[#2A150B]">
+      {/* Subtle Paper Sheen Accent along Top Edge */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 ${artwork.gradientClass} opacity-25 group-hover:opacity-40 transition-all duration-700 ease-out group-hover:scale-105 will-change-transform`}
-      >
-        <div
-          className="absolute inset-0"
-          style={{ background: artwork.orbA }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{ background: artwork.orbB }}
-        />
-      </div>
-
-      {/* Warm Gold & Crimson Obsidian Glass Scrim */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_15%_0%,rgba(250,204,21,0.12)_0%,transparent_50%),radial-gradient(110%_80%_at_90%_100%,rgba(185,28,28,0.28)_0%,transparent_55%)] bg-gradient-to-t from-[#140709]/95 via-[#140709]/72 to-[#140709]/45"
+        className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#2A150B] via-[#B91C1C] to-[#FFE047]"
       />
 
       {/* Crisp Foreground Content */}
       <div className="relative z-10 flex flex-col h-full justify-between">
         <div>
           <div className="flex items-center justify-between gap-2.5">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30 shadow-sm">
+            <span className="inline-flex items-center justify-center bg-[#2A150B] text-[#FFE047] rounded-xl p-2.5 shadow-xs">
               <IconComponent className="w-5 h-5" aria-hidden="true" />
             </span>
 
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-[#FACC15]/25 text-[#FFFBF5] text-[11px] font-semibold">
+              <span className="px-2.5 py-1 rounded-full bg-[#F3E5C8] text-[#6B3A10] text-[11px] font-semibold">
                 {service.tag}
               </span>
-              <span className="font-mono text-xs font-bold text-[#FACC15] drop-shadow-xs">
+              <span className="font-mono text-xs font-bold text-[#B91C1C]">
                 {service.num}
               </span>
             </div>
           </div>
 
-          <h3 className="font-['Archivo_Black'] uppercase text-lg leading-snug tracking-tight text-white mt-5 drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+          <h3 className="font-['Archivo_Black'] uppercase text-lg leading-snug tracking-tight text-[#241108] font-extrabold mt-5">
             {service.title}
           </h3>
 
-          <p className="text-sm text-white/80 leading-relaxed mt-2">
+          <p className="text-sm text-[#4A2C1D] font-medium leading-relaxed mt-2">
             {service.description}
           </p>
         </div>
 
-        <div className="mt-5 pt-4 border-t border-[#FACC15]/20 flex items-center justify-between">
+        <div className="mt-5 pt-4 border-t border-[#E6D5B8] flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => onSelectService?.(service.enquiryValue)}
-            className="cursor-pointer min-h-[44px] inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#FACC15] hover:text-[#FFFBF5] hover:underline underline-offset-4 transition-colors"
+            className="cursor-pointer min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#2A150B] text-[#FFE047] text-xs font-bold tracking-wide hover:bg-[#B91C1C] hover:text-white transition-colors shadow-xs"
           >
             <span>Request Quote</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
 
-          <span className="text-[11px] font-mono text-[#FDE68A]/70">
+          <span className="text-[11px] font-mono font-bold text-[#6B3A10]/70">
             {service.num} / 06
           </span>
         </div>
@@ -282,7 +220,7 @@ function TunnelServiceCard({ service, index, smoothProgress, onSelectService }) 
         pointerEvents,
         transformStyle: 'preserve-3d',
       }}
-      className="group absolute w-[270px] sm:w-[320px] rounded-2xl overflow-hidden border border-[#FACC15]/35 hover:border-[#FACC15]/80 shadow-[0_25px_60px_-15px_rgba(25,2,5,0.75)] transition-[box-shadow,border-color] duration-300 will-change-transform"
+      className="group absolute w-[270px] sm:w-[320px] bg-[#FAF6F0] text-[#2A150B] rounded-2xl overflow-hidden border-2 border-[#E6D5B8] shadow-[0_28px_65px_-12px_rgba(28,2,5,0.88)] hover:border-[#FFE047] hover:shadow-[0_32px_75px_-10px_rgba(255,224,71,0.35)] transition-[box-shadow,border-color] duration-300 will-change-transform"
     >
       <ServiceCardSurface
         service={service}
@@ -339,23 +277,23 @@ function DesktopTunnelServices({ id, onSelectService }) {
           <div className="absolute h-[76vmin] w-[76vmin] rounded-full border border-dashed border-white/20" />
         </motion.div>
 
-        {/* Central Anchor Typography */}
+        {/* Central Anchor Typography with Readability Backdrop Halo */}
         <motion.div
           style={{ scale: anchorScale, opacity: anchorOpacity }}
-          className="pointer-events-none relative z-[5] flex flex-col items-center text-center px-6 select-none"
+          className="pointer-events-none relative z-[5] flex flex-col items-center text-center bg-[radial-gradient(circle_at_center,rgba(28,3,6,0.72)_0%,rgba(28,3,6,0.35)_45%,transparent_72%)] px-8 py-10 rounded-3xl select-none"
         >
-          <p className="text-xs font-mono uppercase tracking-[0.32em] text-[#FDE68A] mb-3">
+          <p className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#1F0407]/90 border border-[#FFE047]/60 text-[#FFE047] text-[11px] font-mono uppercase tracking-[0.26em] shadow-lg mb-4">
             WHAT WE ENGINEER · 6 CORE SERVICES
           </p>
           <h2 className="font-['Archivo_Black'] uppercase text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[0.95] max-w-4xl">
-            <span className="block text-[#FFFBF5] drop-shadow-[0_4px_24px_rgba(40,4,8,0.45)]">
+            <span className="block text-[#FFFFFF] drop-shadow-[0_4px_20px_rgba(20,2,4,0.9)]">
               DESIGNED FOR CLARITY.
             </span>
-            <span className="block text-[#FACC15] drop-shadow-[0_4px_24px_rgba(40,4,8,0.45)] mt-1">
+            <span className="block text-[#FFE047] drop-shadow-[0_4px_20px_rgba(20,2,4,0.9)] mt-1">
               BUILT TO PERFORM.
             </span>
           </h2>
-          <p className="text-sm sm:text-base text-[#FFFBF5]/85 max-w-[42ch] mt-4 leading-relaxed drop-shadow-[0_2px_10px_rgba(40,4,8,0.4)]">
+          <p className="text-sm sm:text-base text-[#FFFDF9] font-normal max-w-[42ch] mt-4 leading-relaxed drop-shadow-[0_2px_10px_rgba(20,2,4,0.85)]">
             Scroll to fly through our 6 core engineering capabilities—custom-scoped
             around your business workflow.
           </p>
@@ -394,10 +332,10 @@ function DesktopTunnelServices({ id, onSelectService }) {
           style={{ opacity: scrollCueOpacity }}
           className="pointer-events-none absolute bottom-6 inset-x-0 z-10 flex flex-col items-center gap-2.5"
         >
-          <span className="text-[11px] font-mono uppercase tracking-[0.24em] text-[#FFFBF5]/85">
+          <span className="text-[11px] font-mono uppercase tracking-[0.24em] text-[#FFE047] drop-shadow-[0_2px_10px_rgba(20,2,4,0.85)]">
             Scroll to Explore Services
           </span>
-          <div className="w-px h-9 bg-gradient-to-b from-[#FACC15] to-transparent" />
+          <div className="w-px h-9 bg-gradient-to-b from-[#FFE047] to-transparent" />
         </motion.div>
       </div>
     </section>
@@ -409,24 +347,24 @@ function MobileAndReducedServices({ id, onSelectService }) {
     <section
       id={id}
       data-snap-section="true"
-      className="relative w-full bg-[#991B1B] text-[#FFFBF5] py-16 px-4 sm:px-6 overflow-hidden border-b border-white/15"
+      className="relative w-full bg-[#991B1B] text-[#FFFDF9] py-16 px-4 sm:px-6 overflow-hidden border-b border-white/15"
     >
       <CrimsonPaperBackdrop />
 
       <div className="relative z-10 max-w-6xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-xs font-mono uppercase tracking-[0.28em] text-[#FDE68A] mb-3">
+        <div className="text-center max-w-2xl mx-auto mb-10 bg-[radial-gradient(circle_at_center,rgba(28,3,6,0.72)_0%,rgba(28,3,6,0.35)_48%,transparent_76%)] px-4 py-7 rounded-3xl">
+          <p className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#1F0407]/90 border border-[#FFE047]/60 text-[#FFE047] text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.24em] shadow-lg mb-4">
             WHAT WE ENGINEER · 6 CORE SERVICES
           </p>
           <h2 className="font-['Archivo_Black'] uppercase text-3xl sm:text-5xl font-extrabold tracking-tight leading-[0.98]">
-            <span className="block text-[#FFFBF5] drop-shadow-[0_4px_24px_rgba(40,4,8,0.45)]">
+            <span className="block text-[#FFFFFF] drop-shadow-[0_4px_20px_rgba(20,2,4,0.9)]">
               DESIGNED FOR CLARITY.
             </span>
-            <span className="block text-[#FACC15] drop-shadow-[0_4px_24px_rgba(40,4,8,0.45)] mt-1">
+            <span className="block text-[#FFE047] drop-shadow-[0_4px_20px_rgba(20,2,4,0.9)] mt-1">
               BUILT TO PERFORM.
             </span>
           </h2>
-          <p className="text-sm sm:text-base text-[#FFFBF5]/85 mt-3.5 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#FFFDF9] font-normal mt-3.5 leading-relaxed drop-shadow-[0_2px_10px_rgba(20,2,4,0.85)]">
             Explore our 6 core engineering capabilities—custom-scoped around
             your exact business workflow.
           </p>
@@ -436,7 +374,7 @@ function MobileAndReducedServices({ id, onSelectService }) {
           {CORE_SERVICES.map((service) => (
             <article
               key={service.id}
-              className="group relative rounded-2xl overflow-hidden border border-[#FACC15]/35 hover:border-[#FACC15]/80 shadow-[0_25px_60px_-15px_rgba(25,2,5,0.75)] transition-all duration-300"
+              className="group relative bg-[#FAF6F0] text-[#2A150B] rounded-2xl overflow-hidden border-2 border-[#E6D5B8] shadow-[0_28px_65px_-12px_rgba(28,2,5,0.88)] hover:border-[#FFE047] hover:shadow-[0_32px_75px_-10px_rgba(255,224,71,0.35)] transition-all duration-300"
             >
               <ServiceCardSurface
                 service={service}
