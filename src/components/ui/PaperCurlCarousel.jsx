@@ -436,7 +436,7 @@ export default function PaperCurlCarousel({
       const rect = container.getBoundingClientRect()
       const w = Math.max(1, rect.width)
       const h = Math.max(1, rect.height)
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(h * dpr)
       state.aspect = w / h
@@ -449,41 +449,64 @@ export default function PaperCurlCarousel({
     const ro = new ResizeObserver(syncSize)
     ro.observe(container)
 
-    // Preload and upload all sheet images into WebGL textures
-    const imageObjs = items.map((item, idx) => {
-      const img = new Image()
-      img.decoding = 'async'
-      img.onload = () => {
-        if (state.disposed) return
-        const entry = state.textures[idx]
-        if (!entry) return
-        entry.aspect =
-          img.naturalWidth && img.naturalHeight
-            ? img.naturalWidth / img.naturalHeight
-            : 4 / 3
-        entry.loaded = true
+    let imageObjs = []
+    let texturesStarted = false
 
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
-        gl.bindTexture(gl.TEXTURE_2D, entry.tex)
-        gl.texImage2D(
-          gl.TEXTURE_2D,
-          0,
-          gl.RGBA,
-          gl.RGBA,
-          gl.UNSIGNED_BYTE,
-          img
-        )
+    const startTextureLoad = () => {
+      if (texturesStarted || state.disposed) return
+      texturesStarted = true
+      imageObjs = items.map((item, idx) => {
+        const img = new Image()
+        img.decoding = 'async'
+        img.onload = () => {
+          if (state.disposed) return
+          const entry = state.textures[idx]
+          if (!entry) return
+          entry.aspect =
+            img.naturalWidth && img.naturalHeight
+              ? img.naturalWidth / img.naturalHeight
+              : 4 / 3
+          entry.loaded = true
 
-        const cur = animStateRef.current
-        drawFrame(cur.currIdx, cur.nextIdx, cur.t)
-      }
-      img.src = item.src
-      return img
-    })
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
+          gl.bindTexture(gl.TEXTURE_2D, entry.tex)
+          gl.texImage2D(
+            gl.TEXTURE_2D,
+            0,
+            gl.RGBA,
+            gl.RGBA,
+            gl.UNSIGNED_BYTE,
+            img
+          )
+
+          const cur = animStateRef.current
+          drawFrame(cur.currIdx, cur.nextIdx, cur.t)
+        }
+        img.src = item.src
+        return img
+      })
+    }
+
+    let io = null
+    if (typeof IntersectionObserver !== 'undefined') {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            startTextureLoad()
+            io?.disconnect()
+          }
+        },
+        { rootMargin: '500px 0px' }
+      )
+      io.observe(container)
+    } else {
+      startTextureLoad()
+    }
 
     return () => {
       state.disposed = true
       ro.disconnect()
+      io?.disconnect()
       imageObjs.forEach((img) => {
         img.onload = null
       })
@@ -653,6 +676,8 @@ export default function PaperCurlCarousel({
         <img
           src={fallbackItem.src}
           alt={fallbackItem.title}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover block"
         />
       )}

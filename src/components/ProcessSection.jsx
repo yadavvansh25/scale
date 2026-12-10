@@ -42,14 +42,14 @@ function WoodenClothespin() {
   )
 }
 
-function PolaroidPhoto({ item }) {
+function PolaroidPhoto({ item, isPriority = false }) {
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#FAF6F0]">
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#F2EFE9]">
       <img
         src={item.posterSrc}
         alt={item.title}
         draggable={false}
-        loading="eager"
+        loading={isPriority ? 'eager' : 'lazy'}
         decoding="async"
         className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
       />
@@ -138,7 +138,7 @@ function HangingPolaroidCard({
       >
         <WoodenClothespin />
 
-        <PolaroidPhoto item={item} />
+        <PolaroidPhoto item={item} isPriority={isActive || absOffset <= 1} />
 
         <div className="pt-3 px-0.5 flex items-center justify-between gap-2 text-left">
           <span className="tabular-nums text-[11px] font-semibold tracking-wide text-[#4A2C1D] truncate">

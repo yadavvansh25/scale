@@ -466,11 +466,13 @@ const TumbleDeckShowcase = forwardRef(function TumbleDeckShowcase(
                     backfaceVisibility: 'hidden',
                     '--td-shade': '0',
                   }}
-                  className="absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_24px_60px_rgba(27,58,99,0.22)] ring-1 ring-[#1B3A63]/15 will-change-transform bg-[#1B3A63]"
+                  className="absolute inset-0 rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_24px_60px_rgba(27,58,99,0.22)] ring-1 ring-[#1B3A63]/15 will-change-transform bg-[#F2EFE9]"
                 >
                   <img
                     src={card.src}
                     alt={card.alt}
+                    loading={Math.abs(virtualIndex - renderBase) <= 2 ? 'eager' : 'lazy'}
+                    decoding="async"
                     draggable={false}
                     className="w-full h-full object-cover block pointer-events-none select-none"
                   />

@@ -135,12 +135,13 @@ export default function ServiceDetailPage({
 
             {/* Right Service Studio Photograph (7 cols, clean architectural frame) */}
             <div className="lg:col-span-7">
-              <div className="w-full aspect-[4/3] sm:aspect-auto sm:h-[420px] lg:h-[620px] rounded-xl overflow-hidden border border-[#3E2212]/10 shadow-sm bg-[#EFECE6]">
+              <div className="w-full aspect-[4/3] sm:aspect-auto sm:h-[420px] lg:h-[620px] rounded-xl overflow-hidden border border-[#3E2212]/10 shadow-sm bg-[#F2EFE9]">
                 <img
                   src={service.heroImage}
                   alt={service.title}
                   loading="eager"
                   decoding="async"
+                  fetchPriority="high"
                   className="w-full h-full object-cover block"
                 />
               </div>
@@ -225,13 +226,13 @@ export default function ServiceDetailPage({
                   className={`w-full aspect-[4/3] sm:aspect-auto sm:h-[420px] lg:h-[620px] rounded-xl overflow-hidden shadow-sm border ${
                     isDarkNavyBand
                       ? 'bg-[#0F2A42] border-white/15'
-                      : 'bg-[#EFECE6] border-[#3E2212]/10'
+                      : 'bg-[#F2EFE9] border-[#3E2212]/10'
                   }`}
                 >
                   <img
                     src={posterSrc}
                     alt={`${band.heading} — ${service.title}`}
-                    loading="eager"
+                    loading={index === 0 ? 'eager' : 'lazy'}
                     decoding="async"
                     className="w-full h-full object-cover block"
                   />

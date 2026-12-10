@@ -119,10 +119,12 @@ function ProjectPreviewModal({ project, onClose, onOpenEnquiry }) {
           style={{ backgroundColor: project.cardBg }}
           className="p-3.5 sm:p-6 border-b border-[#E5DFD3]"
         >
-          <div className="w-full aspect-video rounded-xl overflow-hidden shadow-xl">
+          <div className="w-full aspect-video rounded-xl overflow-hidden shadow-xl bg-[#F2EFE9]">
             <img
               src={project.landscapeCover}
               alt={project.title}
+              loading="eager"
+              decoding="async"
               className="w-full h-full object-cover block"
             />
           </div>

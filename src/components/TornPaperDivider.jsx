@@ -46,7 +46,10 @@ export default function TornPaperDivider({ triggerRef }) {
       <img
         src="/torn-border.png.webp"
         alt=""
-        className="w-full h-[65px] md:h-[95px] object-cover object-center block select-none pointer-events-none drop-shadow-[0_-6px_12px_rgba(0,0,0,0.18)]"
+        loading="eager"
+        decoding="async"
+        fetchPriority="high"
+        className="w-full h-[65px] md:h-[95px] object-cover object-center block select-none pointer-events-none"
       />
     </div>
   )

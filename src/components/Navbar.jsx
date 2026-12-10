@@ -266,11 +266,11 @@ export default function Navbar({ onScrollTo, onNavigate, onOpenEnquiry }) {
                       onClick={(e) => handleServiceLink(e, item.slug)}
                       className="group rounded-xl border border-[#1B3A63]/12 bg-white hover:border-[#1B3A63]/35 p-3.5 transition-all duration-200 flex flex-col shadow-2xs"
                     >
-                      <div className="h-32 sm:h-36 w-full overflow-hidden rounded-lg mb-3.5 bg-[#EFECE6]">
+                      <div className="h-32 sm:h-36 w-full overflow-hidden rounded-lg mb-3.5 bg-[#F2EFE9]">
                         <img
                           src={item.thumbnailSrc}
                           alt={item.title}
-                          loading="eager"
+                          loading="lazy"
                           decoding="async"
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />

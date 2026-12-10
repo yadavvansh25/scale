@@ -151,7 +151,7 @@ export default function ParallaxCTA({ onOpenEnquiry }) {
           <div
             key={project.id}
             style={{ backgroundColor: project.cardBg }}
-            className={`parallax-left-card absolute w-44 lg:w-52 aspect-[3/4] rounded-2xl p-1.5 shadow-2xl border border-white/15 will-change-transform ${pos}`}
+            className={`parallax-left-card absolute w-44 lg:w-52 aspect-[3/4] rounded-2xl p-1.5 shadow-2xl border border-white/15 bg-[#F2EFE9]/10 will-change-transform ${pos}`}
           >
             <img
               src={project.portraitCover}
@@ -167,7 +167,7 @@ export default function ParallaxCTA({ onOpenEnquiry }) {
           <div
             key={project.id}
             style={{ backgroundColor: project.cardBg }}
-            className={`parallax-right-card absolute w-44 lg:w-52 aspect-[3/4] rounded-2xl p-1.5 shadow-2xl border border-white/15 will-change-transform ${pos}`}
+            className={`parallax-right-card absolute w-44 lg:w-52 aspect-[3/4] rounded-2xl p-1.5 shadow-2xl border border-white/15 bg-[#F2EFE9]/10 will-change-transform ${pos}`}
           >
             <img
               src={project.portraitCover}

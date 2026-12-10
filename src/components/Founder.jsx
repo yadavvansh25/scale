@@ -116,7 +116,7 @@ export default function Founder() {
     const syncCanvasSize = () => {
       if (!stage || !canvas) return
       const rect = stage.getBoundingClientRect()
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       const nextW = Math.max(1, Math.round(rect.width * dpr))
       const nextH = Math.max(1, Math.round(rect.height * dpr))
       if (canvas.width !== nextW || canvas.height !== nextH) {

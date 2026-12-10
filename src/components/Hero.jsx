@@ -104,7 +104,7 @@ function HoverRollHeroHeadline({ shouldReduceMotion }) {
   )
 }
 
-function HeroCollageCard({ project, isDuplicate = false }) {
+function HeroCollageCard({ project, isDuplicate = false, isPriority = false }) {
   return (
     <a
       href={project.liveUrl}
@@ -113,14 +113,14 @@ function HeroCollageCard({ project, isDuplicate = false }) {
       tabIndex={isDuplicate ? -1 : undefined}
       aria-label={`Visit ${project.title} (${project.category}) website`}
       title={`${project.title} — ${project.category}`}
-      style={{ backgroundColor: project.cardBg }}
-      className="group relative block overflow-hidden rounded-2xl aspect-[3/4] shadow-lg cursor-pointer pointer-events-auto"
+      className="group relative block overflow-hidden rounded-2xl aspect-[3/4] bg-[#F2EFE9] shadow-lg cursor-pointer pointer-events-auto"
     >
       <img
         src={project.portraitCover}
         alt={`${project.title} — ${project.category}`}
-        loading="eager"
+        loading={isPriority ? 'eager' : 'lazy'}
         decoding="async"
+        fetchPriority={isPriority ? 'high' : undefined}
         className="w-full h-full object-cover [backface-visibility:hidden] transition-transform duration-500 group-hover:scale-105 select-none"
       />
 
@@ -470,6 +470,7 @@ export default function Hero({ onScrollTo, onOpenEnquiry }) {
                       <HeroCollageCard
                         project={project}
                         isDuplicate={idx >= columnProjects.length}
+                        isPriority={colIndex <= 2 && idx < 2}
                       />
                     </div>
                   ))}

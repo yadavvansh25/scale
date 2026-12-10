@@ -248,10 +248,12 @@ export default function CaseStudyHorizontal({
                     </div>
 
                     {/* Live Website Screenshot (Top Chrome Cropped Cleanly) */}
-                    <div className="overflow-hidden aspect-[16/9] bg-white relative">
+                    <div className="overflow-hidden aspect-[16/9] bg-[#F2EFE9] relative">
                       <img
                         src="/case-studies/skinoneclinic.jpg"
                         alt="Skin One Clinic — Dr. Ankita Agrawal Website"
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-bottom block select-none"
                       />
                     </div>
